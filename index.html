@@ -163,6 +163,7 @@ a{color:inherit}
 @media(max-width:900px){.heroin,.howhero{grid-template-columns:minmax(0,1fr)}.teampick{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.rules,.three{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.grid4,.grid2,.formgrid,.shops,.gl{grid-template-columns:minmax(0,1fr)}.mhead{grid-template-columns:minmax(0,1fr)}.mhead .pic{max-width:320px}.thead{grid-template-columns:auto minmax(0,1fr)}.thead .meters{grid-column:1/-1}.facts{grid-template-columns:minmax(0,1fr)}.flow .tr{grid-template-columns:minmax(0,1fr)}.taskr{grid-template-columns:minmax(0,1fr) 120px 56px}.brand small{display:none}}
 /* v1.2 additions */
+.recb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .ant-btn{max-width:100%;white-space:normal!important;height:auto!important;min-height:32px;text-align:center}
 .ant-btn-sm{min-height:24px}.ant-btn-lg{min-height:40px}
 .ant-btn>span{white-space:normal}
@@ -243,7 +244,7 @@ const TURNS=[
  {code:'T5',t:['ふりかえり','Nhìn lại'],short:['ふりかえり','Nhìn lại'],d:0,min:20}
 ];
 const MISSION=[
- {img:'h-open',t:['チームを選んで、主賓カードを読む','Chọn đội và đọc thẻ khách mời'],how:[['上の帯から自分のチームを押す','Bấm tên đội mình ở thanh trên'],['主賓とミッションを読む','Đọc khách mời và nhiệm vụ'],['役割の名前を入れる','Nhập tên cho các vai trò']]},
+ {img:'h-open',t:['チームを選んで、主賓とミッションを読む','Chọn đội, đọc về khách mời và nhiệm vụ'],how:[['上の帯から自分のチームを押す','Bấm tên đội mình ở thanh trên'],['主賓とミッションを読む','Đọc khách mời và nhiệm vụ'],['役割の名前を入れる','Nhập tên cho các vai trò']]},
  {img:'g-plan',t:['店を選んで、計画を提出する','Chọn quán và nộp kế hoạch'],how:[['店を1つ選ぶ','Chọn 1 quán'],['作業と役割を確かめる','Xem lại công việc và vai trò'],['成功条件を書いて提出','Viết điều kiện thành công rồi nộp']]},
  {img:'g-check',t:['トラブルに対応して、状況を報告する','Xử lý sự cố và báo cáo tình hình'],how:[['トラブルカードを読む','Đọc thẻ sự cố'],['人数や会費の数字を直す','Sửa số người, phí'],['色を選んで1行で報告','Chọn màu và báo cáo 1 dòng']]},
  {img:'h-boss',t:['部長に、4項目で判断を頼む','Nhờ trưởng phòng quyết định bằng 4 mục'],how:[['状況と影響を書く','Viết tình hình và tác động'],['案を2つ書く','Viết 2 phương án'],['いつまでに決めてほしいか書く','Viết hạn cần quyết định']]},
@@ -488,7 +489,7 @@ function HowTo(){
  <div className="wrap page">
   <div className="sech"><h2>${P(['遊びかたは3つだけ','Chỉ có 3 bước'])}</h2></div>
   <div className="three">
-   <div className="st"><span className="n">1</span><${Pic} k="h-open"/><b>${P(['自分のチームのページを開く','Mở trang của đội mình'])}</b><span className="note">${P(['画面の上の帯で、チーム名を押します。全部で4チームあります','Bấm tên đội ở thanh trên cùng. Có 4 đội'])}</span></div>
+   <div className="st"><span className="n">1</span><${Pic} k="h-open"/><b>${P(['自分のチームのページを開く','Mở trang của đội mình'])}</b><span className="note">${P(['チームは講師が決めます。画面の上の帯で、自分のチーム名を押します','Giảng viên chia đội. Bấm tên đội mình ở thanh trên cùng'])}</span></div>
    <div className="st"><span className="n">2</span><${Pic} k="h-ask"/><b>${P(['「いまやること」を1つだけやる','Làm 1 việc trong “Việc cần làm bây giờ”'])}</b><span className="note">${P(['ページのいちばん上の太い枠です。ターンごとに中身が変わります','Khung đậm trên cùng trang. Nội dung đổi theo từng lượt'])}</span></div>
    <div className="st"><span className="n">3</span><${Pic} k="g-call"/><b>${P(['投稿して、返事を待つ','Đăng bài và chờ trả lời'])}</b><span className="note">${P(['部長や同僚（どちらも講師）の返事は、右の「チームの記録」に出ます','Trả lời của trưởng phòng hoặc đồng nghiệp (đều là giảng viên) hiện ở “Nhật ký của đội” bên phải'])}</span></div>
   </div>
@@ -751,22 +752,23 @@ function T2Action({t}){
   <div style=${{marginTop:10,maxWidth:460}}><${Field} label=${['店','Quán']}><${Select} value=${c.tm.shop||undefined} placeholder=${tx(['店を選ぶ','Chọn quán'])} options=${SHOPS.map(s=>({value:s.id,label:tx(s.name)+'｜'+yen(s.price)+'｜'+tx(['定員','Sức chứa'])+' '+s.cap}))} onChange=${v=>chooseShop(t,v)} disabled=${!canInput()}/><//></div>
   ${c.over?html`<${Alert} type="error" showIcon style=${{marginTop:10}} message=${tx(['人数が店の定員を超えています','Số người vượt sức chứa của quán'])}/>`:null}
   <p className="flab" style=${{marginTop:16}}>${P(['2. 上のメーター（オーバー度と予備）を見る','2. Xem đồng hồ ở trên (mức vượt và dự phòng)'])}</p>
-  ${rb===2||vb===2?html`<${Alert} type="error" showIcon message=${tx(['部長に相談しよう','Hãy bàn với trưởng phòng'])} description=${tx(['数字が大きく外れています。状況報告で「相談したい」を選び、次のターンで4項目の相談を出しましょう','Số liệu lệch nhiều. Chọn “Cần bàn” khi báo cáo, rồi gửi đề nghị 4 mục ở lượt sau'])}/>`
+  ${rb===2||vb===2?html`<${Alert} type="error" showIcon message=${tx(['部長に相談しよう','Hãy bàn với trưởng phòng'])} description=${tx(['数字が大きく外れています。早く相談するほど、選べる案が残ります','Số liệu lệch nhiều. Bàn càng sớm, càng còn nhiều phương án'])} action=${html`<${Button} size="small" danger onClick=${()=>{uget(t).esc=true;emit()}} disabled=${!canInput()}>${tx(['部長に相談する','Bàn với trưởng phòng'])}<//>`}/>`
    :rb===1||vb===1?html`<${Alert} type="warning" showIcon message=${tx(['少し外れています。理由と対策を1行で書きましょう','Hơi lệch. Viết lý do và cách xử lý trong 1 dòng'])}/>`
    :html`<${Alert} type="success" showIcon message=${tx(['計画の範囲内です','Trong phạm vi kế hoạch'])}/>`}
   <p className="flab" style=${{marginTop:16}}>${P(['3. 色を選んで、1行で報告する','3. Chọn màu và báo cáo 1 dòng'])}</p>
   <${StatusForm} t=${t}/>
  </div>`;
 }
-function T3Action({t}){
+function EscForm({t,onSent}){
  const F=[['sit',['1. 状況：何が起きたか','1. Tình hình: chuyện gì xảy ra']],['imp',['2. 影響：このままだとどうなるか','2. Tác động: nếu để vậy thì sao']],['a',['3. 案A','3. Phương án A']],['b',['3. 案B','3. Phương án B']],['req',['4. 判断の依頼：いつまでに何を決めてほしいか','4. Đề nghị: cần quyết gì, trước khi nào']]];
  return html`<div>
   <${Alert} type="info" showIcon style=${{marginBottom:12}} message=${tx(['期限の前に相談すると、部長は選択肢をくれます','Bàn trước hạn thì trưởng phòng sẽ đưa ra lựa chọn'])} description=${tx(['案は2つ以上。どちらを選んでも困らない案にします','Ít nhất 2 phương án, chọn cái nào cũng ổn'])}/>
   <div className="formgrid">${F.map(([f,l])=>html`<div key=${f} style=${f==='sit'||f==='imp'||f==='req'?{gridColumn:'1/-1'}:null}><${Field} label=${l}><${DInput} t=${t} k="ESC" f=${f} area/><//></div>`)}</div>
-  <${Space} wrap style=${{marginTop:10}}><${Button} type="primary" danger onClick=${()=>sendPost(t,'ESC')} disabled=${!canInput()} loading=${!!busy['post'+t]}>${tx(['部長に相談する','Gửi cho trưởng phòng'])}<//><${ExampleBtn} onClick=${()=>fillAll(t,'ESC',EX.esc)}/><//>
-  <p className="note" style=${{marginTop:10}}>${P(['相談のあとで数字が変わったら、上の「計画の詳細」で直して、計画を立てなおします','Sau khi bàn, nếu số liệu đổi thì sửa ở “Chi tiết kế hoạch” và lập lại kế hoạch'])}</p>
+  <${Space} wrap style=${{marginTop:10}}><${Button} type="primary" danger onClick=${async()=>{if(await sendPost(t,'ESC'))onSent&&onSent()}} disabled=${!canInput()} loading=${!!busy['post'+t]}>${tx(['部長に相談する','Gửi cho trưởng phòng'])}<//><${ExampleBtn} onClick=${()=>fillAll(t,'ESC',EX.esc)}/><//>
+  <p className="note" style=${{marginTop:10}}>${P(['相談のあとで数字が変わったら、「計画の詳細」で直して、計画を立てなおします','Sau khi bàn, nếu số liệu đổi thì sửa ở “Chi tiết kế hoạch” và lập lại kế hoạch'])}</p>
  </div>`;
 }
+function T3Action({t}){return html`<${EscForm} t=${t}/>`}
 function T4Action({t}){return html`<div>
  <${Field} label=${['当夜の流れ（乾杯から締めまで、時刻つき）','Trình tự đêm tiệc (từ nâng ly đến kết thúc, có giờ)']}><${DInput} t=${t} k="FINAL" f="flow" area rows=${5}/><//>
  <div style=${{marginTop:10}}><${Field} label=${['解散の時刻と、そのあと','Giờ giải tán và sau đó']}><${DInput} t=${t} k="FINAL" f="end"/><//></div>
@@ -789,11 +791,14 @@ function T5Action({t}){
 function Record({t}){
  const ps=POSTS.filter(p=>p.team===t).slice().reverse(),u=uget(t),left=Math.max(0,3-POSTS.filter(p=>p.team===t&&p.kind==='Q').length);
  return html`<${Card} size="small" className="rec" title=${I(['チームの記録','Nhật ký của đội'])}>
-  <${Button} block style=${{marginBottom:10}} onClick=${()=>{u.q=true;emit()}} disabled=${!canInput()||!left}>${tx(['同僚に質問する','Hỏi đồng nghiệp'])}（${left}/3）<//>
+  <div className="recb"><${Button} onClick=${()=>{u.q=true;emit()}} disabled=${!canInput()||!left}>${tx(['同僚に質問','Hỏi đồng nghiệp'])}（${left}/3）<//>${G().turn>=1?html`<${Button} danger onClick=${()=>{u.esc=true;emit()}} disabled=${!canInput()}>${tx(['部長に相談','Bàn với trưởng phòng'])}<//>`:null}</div>
   ${ps.length?html`<div className="feed">${ps.map(p=>html`<${PostItem} key=${p.id} p=${p}/>`)}</div>`:html`<${Empty} image=${Empty.PRESENTED_IMAGE_SIMPLE} description=${tx(['投稿と、講師からの返事がここに並びます','Bài đăng và trả lời của giảng viên hiện ở đây'])}/>`}
   <${Modal} open=${!!u.q} onCancel=${()=>{u.q=false;emit()}} footer=${null} title=${tx(['同僚（講師）に質問する','Hỏi đồng nghiệp (giảng viên)'])} destroyOnClose>
    <p className="note" style=${{marginBottom:8}}>${P(['主賓のことを知っている同僚が答えます。チームで3回まで','Đồng nghiệp hiểu khách mời sẽ trả lời. Tối đa 3 lần mỗi đội'])}</p>
    <${QForm} t=${t} onSent=${()=>{u.q=false;emit()}}/>
+  <//>
+  <${Modal} open=${!!u.esc} onCancel=${()=>{u.esc=false;emit()}} footer=${null} width=${680} title=${tx(['部長（講師）に4項目で相談する','Bàn với trưởng phòng bằng 4 mục'])} destroyOnClose>
+   <${EscForm} t=${t} onSent=${()=>{u.esc=false;emit()}}/>
   <//>
  <//>`;
 }
@@ -870,9 +875,18 @@ function HostLogin(){
   :html`<div><${Alert} type="warning" showIcon message=${tx(['このアカウントは講師として登録されていません','Tài khoản này chưa được đăng ký giảng viên'])} description=${tx(['最初に登録したGoogleアカウントでログインしなおしてください','Hãy đăng nhập lại bằng tài khoản Google đã đăng ký'])}/><${Button} style=${{marginTop:10}} onClick=${logout}>${tx(['ログアウト','Đăng xuất'])}<//></div>`}
  <//></div>`;
 }
+const HOSTDO=[
+ ['チーム分けをして、各チームに自分のページを開いてもらう。質問には「隠し情報」のボタンで答える','Chia đội, cho mỗi đội mở trang của mình. Trả lời câu hỏi bằng nút “Ẩn”'],
+ ['TR1を全チームに配る。計画が届いたら、受信箱で返事する','Phát TR1 cho tất cả đội. Khi có kế hoạch, trả lời trong hộp thư'],
+ ['TR2からTR5を、各チームに1枚ずつ配る。状況報告で「相談したい」を選んだチームに声をかける','Phát TR2 đến TR5, mỗi đội 1 thẻ. Hỏi thăm đội chọn “Cần bàn”'],
+ ['食べ物を同僚に聞いていないチームにTR6、どこか1チームにTR7を配る。相談には「選択肢を出す」、期限後なら「期限後の同情」で返す','Phát TR6 cho đội chưa hỏi về món ăn, TR7 cho 1 đội. Trả lời bằng “Đưa lựa chọn”, sau hạn thì “Cảm thông sau hạn”'],
+ ['TR8を全チームに配る。各チームの段取りを、全体画面で紹介する','Phát TR8 cho tất cả đội. Giới thiệu trình tự của các đội trên trang tổng quan'],
+ ['各チームに主賓からのひとことを書き、スイッチを入れて公開する','Viết lời của khách mời cho từng đội rồi bật công tắc để công khai']
+];
 function HostTurn(){
  const g=G();
  return html`<${Card} title=${I(['1. ターンとタイマー','1. Lượt và hẹn giờ'])}>
+  <${Alert} type="warning" showIcon style=${{marginBottom:12}} message=${html`<b>${tx(['このターンで講師がすること','Việc của giảng viên ở lượt này'])}</b>`} description=${tx(HOSTDO[g.turn]||HOSTDO[0])}/>
   <${Radio.Group} optionType="button" buttonStyle="solid" value=${g.turn} onChange=${e=>patch('game/state',{turn:e.target.value},0)} options=${TURNS.map((tn,i)=>({value:i,label:tn.code+' '+tx(tn.short)}))}/>
   <div style=${{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap',marginTop:14}}>
    ${[3,5,10,12,15,20].map(m=>html`<${Button} key=${m} onClick=${()=>patch('game/state',{timer:{end:Date.now()+m*60000,min:m}},0)}>${m}${tx(['分',' phút'])}<//>`)}
@@ -886,15 +900,15 @@ function HostTurn(){
 function HostCards(){
  const g=G(),all=SEC?.cards||[],dealtIds=new Set((g.dealt||[]).map(x=>x.id));
  const cards=H.cf==='turn'?all.filter(c=>c.turn===g.turn):all;
- const sel=c=>H.dealSel[c.id]??=(c.target==='ALL'?TEAMS.map(x=>x.id):[c.target]);
- const deal=(c,list)=>{if(!list.length){say(['配るチームを選んでください','Hãy chọn đội nhận thẻ'],'warning');return false}
+ const sel=c=>H.dealSel[c.id]??=(c.target==='ALL'?TEAMS.map(x=>x.id):TEAM[c.target]?[c.target]:[]);
+ const deal=(c,list)=>{list=list.filter(x=>TEAM[x]);if(!list.length){say(['配るチームを選んでください','Hãy chọn đội nhận thẻ'],'warning');return false}
   patch('game/state',{dealt:[...(G().dealt||[]),{id:c.id,turn:G().turn,teams:TEAMS.map(x=>x.id).filter(x=>list.includes(x)),ja:c.ja,vi:c.vi||'',at:Date.now()}]},0);say(['カードを配りました','Đã phát thẻ']);return true};
  const topts=TEAMS.map(x=>({value:x.id,label:x.name}));
  return html`<${Card} title=${I(['2. トラブルカード','2. Thẻ sự cố'])} extra=${html`<${Segmented} size="small" value=${H.cf} onChange=${v=>{H.cf=v;emit()}} options=${[{value:'turn',label:tx(['このターン','Lượt này'])},{value:'all',label:tx(['すべて','Tất cả'])}]}/>`}>
   ${!secLoaded?html`<p className="note">${tx(['読みこみ中','Đang tải'])}</p>`:!all.length?html`<${Alert} type="info" showIcon message=${tx(['カードと隠し情報が未登録です','Chưa đăng ký thẻ và thông tin ẩn'])} description=${tx(['下の「5. データ」で、配布されたJSONを貼りつけて登録します。自由カードは登録なしで使えます','Dán JSON ở mục “5. Dữ liệu” bên dưới. Thẻ tự do dùng được ngay'])}/>`:null}
   ${all.length&&!cards.length?html`<p className="note">${P(['このターンに配るカードはありません','Lượt này không có thẻ'])}</p>`:null}
   <div className="grid2">${cards.map(c=>html`<div key=${c.id} className="hcard">
-   <div style=${{display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}}><${Tag} color="#d00a2c">${c.id}<//><span className="note">${TURNS[c.turn]?.code||''}｜${TEAM[c.target]?.name||tx(['全チーム','Tất cả đội'])}</span>${dealtIds.has(c.id)?html`<${Tag} color="green">${tx(['配布済み','Đã phát'])}<//>`:null}</div>
+   <div style=${{display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}}><${Tag} color="#d00a2c">${c.id}<//><span className="note">${TURNS[c.turn]?.code||''}｜${c.target==='ALL'?tx(['全チーム','Tất cả đội']):TEAM[c.target]?.name||c.target}</span>${dealtIds.has(c.id)?html`<${Tag} color="green">${tx(['配布済み','Đã phát'])}<//>`:null}</div>
    <p style=${{fontWeight:700,margin:'6px 0'}}>${L(c.ja,c.vi||'')}</p>
    <p className="note">${tx(['期待する動き','Hành động mong đợi'])}：${c.hint||''}</p>
    <div style=${{marginTop:6}}><${Checkbox.Group} options=${topts} value=${sel(c)} onChange=${v=>{H.dealSel[c.id]=v;emit()}}/></div>
