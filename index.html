@@ -4,229 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Day2 幹事ゲーム v1.1</title>
+<title>Day2 幹事ゲーム v1.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@5.21.6/dist/reset.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c111b);--ink:light-dark(#101418,#edf0f6);--mute:light-dark(#596272,#a4adbd);
---line:light-dark(#d7dce5,#29334a);--soft:light-dark(#f3f5f9,#141b29);--card:light-dark(#ffffff,#111827);
---ind:light-dark(#1e3a72,#9fbaf2);--indbg:light-dark(#0f2044,#09142c);--pale:light-dark(#e6edfb,#1a2948);
---red:light-dark(#d00a2c,#ff7085);--redpale:light-dark(#fff0f2,#3a1620);--amb:light-dark(#9a5b00,#f2c066);--ambpale:light-dark(#fff4dc,#36290f);
+:root{--ind:#1e3a72;--deep:#0f2044;--red:#d00a2c;--amb:#a15c00;--ink:#1f1f1f;--mute:#6b7280;--line:#e5e7eb;--soft:#f5f7fb;--pale:#e8eefc;--redpale:#fff1f0;--ambpale:#fff7e6;
 --jp:"Noto Sans JP",system-ui,sans-serif;--vi:"Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:130px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--jp);overflow-x:clip}
-body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--indbg);z-index:21}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:.01em}
-h2{font-size:clamp(20px,2.4vw,26px);line-height:1.25;font-weight:800}
-h3{font-size:17px;line-height:1.35;font-weight:700}
+html{scroll-padding-top:140px}
+body{margin:0;background:#f3f5f9;color:var(--ink);font:15px/1.65 var(--jp);overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
 a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-.ja{display:block}.vi{display:block;font-family:var(--vi);font-size:.84em;color:var(--mute);line-height:1.45}
-.il .ja,.il .vi{display:inline}.il .vi{font-size:.86em}.il .vi::before{content:" / ";color:var(--mute)}
+.ja{display:block}.vi{display:block;font-family:var(--vi);font-size:.86em;color:var(--mute);line-height:1.45;font-weight:400}
+.il .ja,.il .vi{display:inline}.il .vi::before{content:" / ";color:#9ca3af}
 :root[data-lang=ja] .vi{display:none!important}
 :root[data-lang=vi] .ja{display:none!important}
-:root[data-lang=vi] .vi{font-size:1em;color:inherit}
+:root[data-lang=vi] .vi{font-size:1em;color:inherit;font-weight:inherit}
 :root[data-lang=vi] .il .vi::before{content:""}
-.band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--indbg);color:#fff;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.boot{padding:40px;text-align:center;color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--deep);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .top .vi{color:#b9c6e4}
-.bar1{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px 6px;max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
-.brand b{font-size:19px;font-weight:900;letter-spacing:.04em}
-.brand small{font-size:13px;opacity:.8}
-.tchip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px}
-.tchip b{background:#fff;color:#0f2044;border-radius:999px;padding:1px 9px;font-weight:800}
-.clock{font:800 20px/1 "Noto Sans JP",system-ui;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 4px}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto;text-decoration:none}
+.brand b{font-size:20px;font-weight:900;letter-spacing:.05em}
+.brand small{font-size:12px;opacity:.75}
+.turnchip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 14px 4px 5px;font-size:14px}
+.turnchip b{background:#fff;color:var(--deep);border-radius:999px;padding:0 9px;font-weight:800}
+.clock{font-weight:800;font-variant-numeric:tabular-nums;font-size:20px;letter-spacing:.02em}
 .clock.zero{color:#ffb3bf}
-.nav a[aria-current=page] .vi{color:#596272}
-button .vi{color:inherit!important;opacity:.78}
-.langs{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden}
-.langs button{background:none;border:0;padding:6px 11px;font-size:13px;color:#fff;cursor:pointer;min-height:34px}
-.langs button[aria-pressed=true]{background:#fff;color:#0f2044;font-weight:700}
-.nav{display:flex;gap:6px;overflow-x:auto;padding-block:4px 10px;max-width:1240px;margin:0 auto;scrollbar-width:none}
-.nav a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;color:#dfe6f5;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;min-height:40px}
-.nav a[aria-current=page]{background:#fff;color:#0f2044}
-.nav a svg{width:24px;height:24px;background:#fff;border-radius:50%;padding:2px}
-.conn{font-size:12px;opacity:.85}
-.flash{max-width:1240px;margin:0 auto 10px;background:#fff;color:#0f2044;border-radius:10px;padding:8px 14px;font-size:14px;display:flex;gap:10px;align-items:center}
-.flash button{margin-left:auto;background:none;border:0;cursor:pointer;font-size:18px;min-width:44px;min-height:36px}
-.eyebrow{font-size:13px;font-weight:700;color:var(--ind);letter-spacing:.06em}
-.muted{color:var(--mute)}
-.small{font-size:14px}
-.note{font-size:14px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.sec{display:flex;flex-direction:column;gap:14px}
-.sech{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.sech .fmt{font-size:13px;font-weight:700;background:var(--pale);color:var(--ind);border-radius:6px;padding:2px 9px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--ind);background:var(--ind);color:light-dark(#fff,#0c111b);font-weight:700;cursor:pointer;text-align:center}
-.btn.ghost{background:transparent;color:var(--ind)}
-.btn.red{background:var(--red);border-color:var(--red);color:light-dark(#fff,#0c111b)}
-.btn.sm{min-height:38px;padding:5px 12px;font-size:14px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
-textarea{min-height:76px;resize:vertical;line-height:1.5}
-input[type=number]{font-variant-numeric:tabular-nums;text-align:right;padding-right:6px}
-input[readonly]{background:var(--soft)}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
-label.f .vi{font-weight:400}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
-.b0{color:var(--ind)}.b1{color:var(--amb)}.b2{color:var(--red)}
-.bg0{background:var(--ind)}.bg1{background:var(--amb)}.bg2{background:var(--red)}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--soft);white-space:nowrap}
-.pill.p0{background:var(--pale);color:var(--ind)}.pill.p1{background:var(--ambpale);color:var(--amb)}.pill.p2{background:var(--redpale);color:var(--red)}
-.ico svg{width:46px;height:46px;display:block}
+.clock.big{font-size:clamp(40px,6vw,64px);line-height:1;font-weight:900;color:var(--deep)}
+.clock.big.zero{color:var(--red)}
+.nav{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:4px max(4vw,16px) 10px;scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#dfe6f5;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;min-height:38px}
+.nav a.on{background:#fff;color:var(--deep)}
+.nav a.on .vi{color:#596272}
+.nav a.how{border:1px solid rgba(255,255,255,.45)}
+.nico svg{width:22px;height:22px;display:block;background:#fff;border-radius:50%;padding:2px}
+.conn{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 8px;font-size:13px;color:#ffd7dd}
+.strip{background:#fff;border-bottom:1px solid var(--line);padding:12px 0}
+.strip .ant-steps-item-description{font-size:12px!important;color:var(--red)!important;font-weight:700}
+.page{padding-top:22px;padding-bottom:60px}
 /* hero */
-.hero{background:var(--indbg);color:#fff;padding-top:clamp(24px,3.6vw,48px)}
-.hero .vi{color:#b9c6e4}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
-.hero .eyebrow{color:#ffb3bf}
-.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;counter-increment:s}
-.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:14px}
-.bigclock{font:900 clamp(56px,9vw,104px)/1 "Noto Sans JP",system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.bigclock.zero{color:#ffb3bf}
-.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;position:relative}
-.track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:3px;background:rgba(255,255,255,.25)}
-.stop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative;font-size:14px}
-.stop i{width:29px;height:29px;border-radius:50%;background:#0f2044;border:3px solid rgba(255,255,255,.4)}
-.stop.on i{background:var(--red);border-color:#fff}
-.stop.done i{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.55)}
-.rules{display:grid;gap:10px;margin-top:6px}
-.rules p{padding-left:16px;position:relative}
-.rules p::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--red)}
-/* fee board */
+.hero{background:linear-gradient(180deg,#fff 0%,#f3f5f9 100%);border-bottom:1px solid var(--line);padding:26px 0}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.pic{display:block;width:100%;height:auto;border-radius:14px;background:#fff;border:1px solid var(--line);aspect-ratio:3/2;object-fit:cover}
+.kicker{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.08em;margin:10px 0 2px}
+.kicker .vi{color:#e0667a}
+.mtitle{font-size:clamp(24px,3.4vw,38px);line-height:1.2;font-weight:900;color:var(--deep)}
+.mtitle .vi{font-size:.58em;margin-top:4px;color:#45506a;font-weight:600}
+.hint{margin-top:8px;color:#374151}
+.heromet{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.teampick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;transition:border-color .15s,transform .15s}
+.pick:hover{border-color:var(--ind);transform:translateY(-2px)}
+.pick svg{width:48px;height:48px}
+.pick b{font-size:15px}
+.pick small{font-size:12px;color:var(--mute)}
+.sec{margin-top:22px}
+.sech{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sech h2{font-size:20px;font-weight:800}
+.note{font-size:13px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.rule .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:900}
+.trouble{border:2px solid var(--red);background:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.trouble .tid{flex:none;background:var(--red);color:#fff;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px}
+.trouble .txt{font-weight:700;font-size:17px;line-height:1.45}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tcard .ant-card-body{padding:16px}
+.tch{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.tch svg{width:44px;height:44px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.big{font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.b0{color:var(--ind)}.b1{color:var(--amb)}.b2{color:var(--red)}
 .fb{overflow-x:auto}
 .fb table{border-collapse:separate;border-spacing:4px;width:100%;min-width:520px}
-.fb th{font-size:13px;font-weight:700;text-align:center;padding:4px;color:var(--mute)}
-.fb th.on{color:var(--red)}
-.fb td{text-align:center;border-radius:8px;padding:8px 4px;font-weight:700;font-size:15px}
-.fb td.sh{text-align:left;font-weight:600;font-size:14px;padding-left:2px}
-.fb .f0{background:var(--soft);color:var(--mute);font-weight:500}
-.fb .f50{background:var(--redpale);color:var(--red)}
-.fb .f100{background:var(--red);color:#fff}
-.fb td.on{outline:3px solid var(--ind);outline-offset:-3px}
-/* trouble cards */
-.tc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;gap:6px}
-.tc .tid{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tc .tid b{background:var(--red);color:#fff;border-radius:6px;padding:1px 9px;font-size:14px}
-.tc .txt{font-size:18px;font-weight:700;line-height:1.45}
-/* tiles */
-.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
-.tile:hover{border-color:var(--ind)}
-.tile-h{display:flex;gap:12px;align-items:center}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;align-items:baseline}
-.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.ratio{font:900 34px/1 "Noto Sans JP",system-ui;font-variant-numeric:tabular-nums}
+.fb th{font-size:12px;font-weight:700;text-align:center;color:var(--mute);padding:2px}
+.fb td{text-align:center;border-radius:8px;padding:8px 4px;font-weight:700}
+.fb td.sh{text-align:left;font-weight:600;font-size:13px}
+.f0{background:var(--soft);color:var(--mute)}.f50{background:var(--redpale);color:var(--red)}.f100{background:var(--red);color:#fff}
+.cur{outline:3px solid var(--ind);outline-offset:-3px}
 /* team */
-.thead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
-.thead .ico svg{width:72px;height:72px}
-.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:18px}
-.meter{border-radius:12px;background:var(--soft);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.meter .lab{font-size:13px;color:var(--mute);font-weight:600}
-.meter .val{font:900 28px/1.05 "Noto Sans JP",system-ui;font-variant-numeric:tabular-nums}
-.meter .act{font-size:13px;font-weight:600}
-.meter.key{background:var(--pale)}
-.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
-.side{position:sticky;top:128px;max-height:calc(100vh - 140px);overflow:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
-.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
-.shop{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);cursor:pointer;min-height:44px}
-.shop[aria-pressed=true]{border:2px solid var(--ind);background:var(--pale);padding:11px 13px}
-.shop .sn{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.shop .pr{font-weight:900;font-variant-numeric:tabular-nums}
-.shop .ft{font-size:13px}
-.minifee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:2px}
-.minifee span{font-size:12px;text-align:center;border-radius:5px;padding:2px 0;font-weight:700}
-.minifee .f0{background:var(--soft);color:var(--mute)}.minifee .f50{background:var(--redpale);color:var(--red)}.minifee .f100{background:var(--red);color:#fff}
-.minifee .on{outline:2px solid var(--ind)}
-.ask{border:2px solid var(--red);border-radius:12px;padding:12px 14px;background:var(--redpale);display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
-.lrow,.lhead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 118px 44px;gap:8px;align-items:center}
-.trow,.thd{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr) 56px 56px 56px 52px 44px;gap:6px;align-items:center}
-.lhead,.thd{font-size:12px;color:var(--mute);font-weight:700}
-.thd span,.lhead span{display:block}
-.ev{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:18px;color:var(--mute)}
-.stack{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.stack div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
-.sM{background:var(--ind)}.sS{background:color-mix(in srgb,var(--ind) 62%,var(--bg))}.sC{background:color-mix(in srgb,var(--ind) 32%,var(--bg));color:var(--ink)!important}.sF{background:var(--red)}.sR{background:var(--soft);color:var(--mute)!important}.sD{background:repeating-linear-gradient(45deg,var(--red) 0 6px,var(--redpale) 6px 12px)}
-.loads{display:grid;gap:6px}
-.load{display:grid;grid-template-columns:100px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
-.load .tr{height:14px;border-radius:7px;background:var(--soft);position:relative;overflow:hidden}
-.load .tr i{position:absolute;inset:0 auto 0 0;background:var(--ind);border-radius:7px}
-.load .tr i.over{background:var(--red)}
-.load b{text-align:right;font-variant-numeric:tabular-nums}
-.chk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-top:1px solid var(--line)}
-.chk:first-child{border-top:0}
-.yn{font-size:13px;font-weight:800;border-radius:6px;text-align:center;padding:2px 0}
-.yn.y{background:var(--pale);color:var(--ind)}.yn.n{background:var(--soft);color:var(--mute)}
-.grp{font-size:13px;font-weight:800;color:var(--ind);margin-top:8px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
-.tabs button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:light-dark(#fff,#0c111b)}
-.tabs button.rec{border-color:var(--red)}
-.colors{display:flex;gap:8px;flex-wrap:wrap}
-.colors button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:44px;font-weight:700}
-.colors button[aria-pressed=true]{border:2px solid var(--ink);padding:5px 11px}
-.hints{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
-/* posts */
-.feed{display:flex;flex-direction:column;gap:10px}
-.post{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px}
-.post header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
-.post header .tm{font-weight:800}
-.post header time{margin-left:auto;color:var(--mute)}
-.k{font-size:12px;font-weight:800;border-radius:5px;padding:1px 7px;background:var(--soft)}
-.k.ESC{background:var(--red);color:#fff}.k.STATUS{background:var(--pale);color:var(--ind)}.k.Q{background:var(--ambpale);color:var(--amb)}.k.PLAN{background:var(--ind);color:#fff}.k.FINAL{background:var(--ink);color:var(--bg)}
-.pb{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.pf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:15px}
-.pf dt{color:var(--mute);font-size:13px;font-weight:700;padding-top:2px}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.thead svg{width:64px;height:64px}
+.thead h1{font-size:26px;font-weight:900;line-height:1.15}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin-top:8px;font-size:13px}
+.facts p.l{color:var(--mute);font-size:12px}
+.facts p.v{font-weight:700}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.meter{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.meter .lab{font-size:12px;color:var(--mute);font-weight:600}
+.meter .val{font-size:26px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.meter .act{font-size:12px;font-weight:600}
+.mission{border:2px solid var(--deep)!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(15,32,68,.08)}
+.mission>.ant-card-body{padding:18px 20px}
+.mhead{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center}
+.mhead .pic{aspect-ratio:3/2}
+.howto-steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.hs{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px 12px 3px 4px;font-size:13px;font-weight:600}
+.hs i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.fld{display:flex;flex-direction:column;gap:4px}
+.flab{font-size:13px;font-weight:700}
+.flab .vi{font-weight:400}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shop{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.shop:hover{border-color:#94a3c7}
+.shop.on{border-color:var(--ind);box-shadow:0 0 0 3px rgba(30,58,114,.15)}
+.shop .pic{border:0;border-radius:0;aspect-ratio:16/9}
+.shopb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.shopt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.price{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.price small{font-size:12px;color:var(--mute);font-weight:600}
+.feerow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.fee{font-size:11px;text-align:center;border-radius:5px;padding:2px 0;font-weight:700}
+.shop .chk{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:900}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tags .ant-tag{margin:0}
+.taskr{display:grid;grid-template-columns:minmax(0,1fr) 150px 84px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.stack{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
+.sM{background:var(--ind)}.sS{background:#5b74a8}.sC{background:#a9b8d6;color:var(--ink)!important}.sF{background:var(--red)}.sR{background:#eef1f6;color:var(--mute)!important}.sD{background:repeating-linear-gradient(45deg,var(--red) 0 6px,#ffd6dc 6px 12px)}
+.chkl{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:5px 0;font-size:13px;align-items:start}
+.chkl .y{color:var(--ind);font-weight:900}.chkl .n{color:#c0c4cc;font-weight:900}
+.post{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.post .ph{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;margin-bottom:4px}
+.post time{margin-left:auto;color:var(--mute)}
+.pb{white-space:pre-wrap;overflow-wrap:anywhere}
+.pf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px}
+.pf dt{color:var(--mute);font-size:12px;font-weight:700;padding-top:2px}
 .pf dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.reply{border-left:3px solid var(--ind);background:var(--soft);border-radius:0 10px 10px 0;padding:8px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.reply b{display:block;font-size:13px;color:var(--ind)}
-.wait{font-size:13px;color:var(--mute)}
-/* host */
-.hostgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-.turnbtns{display:flex;gap:6px;flex-wrap:wrap}
-.turnbtns button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:44px;font-weight:700;text-align:left;font-size:14px}
-.turnbtns button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:light-dark(#fff,#0c111b)}
-.tsel{display:flex;gap:6px;flex-wrap:wrap}
-.tsel label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 10px;min-height:40px;font-size:14px;font-weight:700;cursor:pointer}
-.tsel input{width:18px;height:18px;min-height:0}
-.hid li{margin-bottom:4px}
-.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.score label{font-size:12px}
-.sbar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}
-.sbar i{display:block;height:100%;background:var(--red)}
-.big{font:900 44px/1 "Noto Sans JP",system-ui;font-variant-numeric:tabular-nums}
-.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
-.ro{border-radius:12px;background:var(--ambpale);color:var(--amb);padding:10px 14px;font-size:14px;font-weight:600}
-@media(max-width:999px){.cols,.hostgrid{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;overflow:visible;order:-1}.hero-in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){
-.trow{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1fr) 44px}
-.trow>.tn{grid-column:1/-1}
-.thd{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1fr) 44px}.thd>.tn{display:none}
-.lrow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px}.lrow>.ln{grid-column:1/-1}
-.lhead{display:none}
-.score{grid-template-columns:repeat(3,minmax(0,1fr))}
-.load{grid-template-columns:80px minmax(0,1fr) 84px}
-.bar1{gap:8px}.brand small{display:none}
-}
-@media(prefers-reduced-motion:no-preference){.tile,.shop{transition:border-color .15s}}
+.reply{margin-top:6px;border-left:3px solid var(--ind);background:var(--soft);border-radius:0 10px 10px 0;padding:6px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.reply b{display:block;font-size:12px;color:var(--ind)}
+.wait{font-size:12px;color:var(--mute);margin-top:4px}
+.feed{display:flex;flex-direction:column;gap:8px}
+.guide{background:#fff;border:1px dashed #94a3c7;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:13px}
+/* howto */
+.howhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+.howhero h1{font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.2;color:var(--deep)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three .st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.three .st .n{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.flow{display:flex;flex-direction:column;gap:12px}
+.flow .tr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;align-items:center}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gl .g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gl .g b{color:var(--deep)}
+.mock{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.mock .bx{border:2px dashed #94a3c7;border-radius:12px;padding:12px;position:relative;min-height:90px}
+.mock .bx.main{border-color:var(--deep);border-style:solid}
+.mock .lbl{position:absolute;top:-12px;left:10px;background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 10px}
+@media(max-width:900px){.heroin,.howhero{grid-template-columns:minmax(0,1fr)}.teampick{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.rules,.three{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.grid4,.grid2,.formgrid,.shops,.gl{grid-template-columns:minmax(0,1fr)}.mhead{grid-template-columns:minmax(0,1fr)}.mhead .pic{max-width:320px}.thead{grid-template-columns:auto minmax(0,1fr)}.thead .meters{grid-column:1/-1}.facts{grid-template-columns:minmax(0,1fr)}.flow .tr{grid-template-columns:minmax(0,1fr)}.taskr{grid-template-columns:minmax(0,1fr) 120px 56px}.brand small{display:none}}
+/* v1.2 additions */
+.ant-btn{max-width:100%;white-space:normal!important;height:auto!important;min-height:32px;text-align:center}
+.ant-btn-sm{min-height:24px}.ant-btn-lg{min-height:40px}
+.ant-btn>span{white-space:normal}
+.ant-tag{white-space:normal;max-width:100%;height:auto}
+.ant-space-item{max-width:100%}
+.ant-card-head-title{white-space:normal!important;overflow:visible!important}
+.ant-card-head{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.ant-card-head-wrapper{flex-wrap:wrap;gap:6px}
+.ant-btn-primary .vi,.ant-btn-dangerous.ant-btn-primary .vi{color:rgba(255,255,255,.82)!important}
+.ant-radio-button-wrapper-checked .vi{color:rgba(255,255,255,.85)!important}
+.flab .il .vi,.fld>.note .il .vi{font-size:.9em}
+.strip .ant-steps-item-title{font-size:14px!important;white-space:nowrap}
+.pic.ph{display:flex;align-items:center;justify-content:center;gap:6%;background:linear-gradient(135deg,var(--pale),#fff)}
+.pic.ph span{width:16%;max-width:56px}.pic.ph svg{width:100%;height:auto;display:block}
+.mt2{font-size:clamp(21px,2.4vw,28px)}
+.formgrid.four{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;margin-top:16px;align-items:start}
+.tside{position:sticky;top:132px;max-height:calc(100vh - 150px);overflow:auto;border-radius:12px}
+.thead .meters{grid-column:1/-1;margin-top:4px}
+.liner{display:grid;grid-template-columns:minmax(0,1fr) 120px 100px 36px;gap:6px;align-items:center;margin-top:6px}
+.taskh,.taskd{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 62px 110px 44px 32px;gap:6px;align-items:center}
+.taskh{margin-top:8px;font-weight:700}.taskd{padding:5px 0;border-bottom:1px dashed var(--line)}
+.taskd .tn{font-size:14px}
+.loads{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.details h3{font-size:16px;font-weight:800;color:var(--deep);margin-bottom:4px}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.hid{margin:6px 0 8px;padding-left:18px;font-size:13px}
+.dl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.inbox{border-bottom:1px solid var(--line);padding-bottom:12px}
+.hstack{display:flex;flex-direction:column;gap:16px}
+.foot{border-top:1px solid var(--line);padding:18px 0 28px;font-size:12px;color:var(--mute);background:#fff}
+.stt{font-size:13px}
+.mission .ant-steps-item-title{line-height:1.35!important}
+@media(max-width:1080px){.tgrid{grid-template-columns:minmax(0,1fr)}.tside{position:static;max-height:none}}
+@media(max-width:900px){.formgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.taskh{display:none}.taskd{grid-template-columns:repeat(3,minmax(0,1fr)) 32px}.taskd>:first-child{grid-column:1/-1}.taskd>.ant-select{grid-column:1/3}}
+@media(max-width:640px){.strip{display:none}.mhead>.pic{display:none}.heroin>.pic{order:2;max-height:200px}.howhero>.pic{max-height:220px}.thead{padding:12px;gap:10px}.thead>span svg{width:44px;height:44px}.thead h1{font-size:22px}.meters{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.meter{padding:8px}.meter .val{font-size:20px}.meter .lab,.meter .act{font-size:11px}.meter .act .vi{display:none}.mission>.ant-card-body{padding:14px}.conn{font-size:12px}.liner{grid-template-columns:minmax(0,1fr) 100px 36px}.liner>.ant-select{grid-column:1/2}.html{}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/antd@5.21.6/dist/antd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 </head>
 <body>
-<header class="top" id="top"></header>
-<main id="main"><section class="band"><div class="wrap"><p>読みこみ中です。<br>Đang tải.</p></div></section></main>
-
+<div id="root"><p class="boot">読みこみ中です｜Đang tải</p></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc as fDoc,collection as fCol,getDoc,setDoc,deleteDoc,addDoc,onSnapshot as fSnap} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -234,7 +215,13 @@ import {getAuth,onAuthStateChanged,signInAnonymously,signInWithPopup,GoogleAuthP
 /* Firebase の設定値（コンソールの「プロジェクトの設定」から貼る） */
 const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
 {
-/* ---------- game content (public) ---------- */
+const {React,ReactDOM,antd,htm}=window;
+const html=htm.bind(React.createElement);
+const {useState,useEffect,useSyncExternalStore}=React;
+const {ConfigProvider,App:AntApp,Button,Card,Tag,Steps,Segmented,Input,InputNumber,Select,Row,Col,Alert,Modal,Collapse,Progress,Result,Divider,Popconfirm,Empty,Tooltip,Space,Switch,Radio,Checkbox}=antd;
+const {TextArea}=Input;
+
+/* ---------- game content ---------- */
 const TEAMS=[
  {id:'NABE',name:'Team Nabe',ev:['送別会','Tiệc chia tay'],guest:['ハノイへ帰任するBrSE','BrSE trở về Hà Nội'],when:['3週間後の金曜 19:00（主賓の最終出社日）','19:00 thứ Sáu sau 3 tuần (ngày làm việc cuối của khách mời)'],heads:15,fee:4000,mission:['主賓が「日本での最後の夜」として覚えて帰れる会にする','Một buổi tối cuối ở Nhật mà khách mời sẽ nhớ mãi']},
  {id:'YAKI',name:'Team Yakitori',ev:['歓迎会','Tiệc chào mừng'],guest:['着任2週目のオフショアメンバー2名','2 thành viên offshore mới đến tuần thứ 2'],when:['3週間後の金曜 19:00','19:00 thứ Sáu sau 3 tuần'],heads:12,fee:4000,mission:['2人が「このチームに来てよかった」と思える会にする','Hai người thấy “thật vui vì đã đến đội này”']},
@@ -242,22 +229,30 @@ const TEAMS=[
  {id:'BIA',name:'Team Bia Hơi',ev:['リリースの打ちあげ','Tiệc mừng phát hành'],guest:['リリースを終えたチーム全員','Cả đội vừa phát hành xong'],when:['3週間後の金曜 18:30','18:30 thứ Sáu sau 3 tuần'],heads:10,fee:4000,mission:['全員が「次もこのメンバーで」と言える会にする','Ai cũng muốn “lần sau vẫn làm cùng đội này”']}
 ];
 const SHOPS=[
- {id:'A',name:['居酒屋A','Izakaya A'],price:3000,cap:20,feat:['飲み放題2時間。刺身と焼き物が中心。にぎやかで個室はない','Uống thoải mái 2 giờ. Chủ yếu sashimi và đồ nướng. Ồn ào, không có phòng riêng'],line:['人数の確定は3日前。前日まで±2名は無料','Chốt số người trước 3 ngày. Đến hôm trước được đổi ±2 người miễn phí'],fee:d=>d>=2?0:d===1?50:100},
- {id:'B',name:['レストランB','Nhà hàng B'],price:3800,cap:30,feat:['個室のコース。写真撮影ができ、辛さと食材を選べる','Phòng riêng, thực đơn set. Được chụp ảnh, chọn độ cay và nguyên liệu'],line:['コースの確定は7日前','Chốt thực đơn trước 7 ngày'],fee:d=>d>=8?0:d>=1?50:100},
- {id:'C',name:['ビアホールC','Bia hơi C'],price:2500,cap:40,feat:['立食で2時間。ノンアルコールも豊富。オンライン配信は難しい','Đứng 2 giờ. Nhiều đồ không cồn. Khó phát trực tuyến'],line:['前日まで無料で変更できる','Đổi miễn phí đến hôm trước'],fee:d=>d>=1?0:100},
- {id:'D',name:['会議室＋ケータリング','Phòng họp + catering'],price:2000,cap:25,feat:['オンライン配信が簡単。持ちこみ自由。設営と片づけは幹事が担当する','Dễ phát trực tuyến. Được mang đồ vào. Ban tổ chức tự bố trí và dọn dẹp'],line:['3日前に確定する','Chốt trước 3 ngày'],fee:d=>d>=3?0:100}
+ {id:'A',img:'shop-a',name:['居酒屋A','Izakaya A'],price:3000,cap:20,tags:[['飲み放題','Uống thoải mái'],['刺身と焼き物','Sashimi, đồ nướng'],['個室なし','Không phòng riêng']],line:['人数の確定は3日前。前日まで±2名は無料','Chốt số người trước 3 ngày. Đến hôm trước được đổi ±2 người'],fee:d=>d>=2?0:d===1?50:100},
+ {id:'B',img:'shop-b',name:['レストランB','Nhà hàng B'],price:3800,cap:30,tags:[['個室','Phòng riêng'],['写真OK','Chụp ảnh được'],['辛さと食材を選べる','Chọn độ cay, nguyên liệu']],line:['コースの確定は7日前','Chốt thực đơn trước 7 ngày'],fee:d=>d>=8?0:d>=1?50:100},
+ {id:'C',img:'shop-c',name:['ビアホールC','Bia hơi C'],price:2500,cap:40,tags:[['立食','Đứng'],['ノンアルコールが豊富','Nhiều đồ không cồn'],['オンライン配信は難しい','Khó phát trực tuyến']],line:['前日まで無料で変更できる','Đổi miễn phí đến hôm trước'],fee:d=>d>=1?0:100},
+ {id:'D',img:'shop-d',name:['会議室＋ケータリング','Phòng họp + catering'],price:2000,cap:25,tags:[['オンライン配信が簡単','Dễ phát trực tuyến'],['持ちこみOK','Mang đồ vào được'],['設営と片づけは自分たち','Tự bố trí, dọn dẹp']],line:['3日前に確定する','Chốt trước 3 ngày'],fee:d=>d>=3?0:100}
 ];
 const TURNS=[
- {code:'T0',t:['ブリーフィング','Giới thiệu'],d:null,min:6,fmt:0,steps:[['チームのページを開く','Mở trang của đội'],['主賓カードを読む','Đọc thẻ khách mời'],['役割を決める','Phân vai']]},
- {code:'T1',t:['3週間前｜計画','3 tuần trước | Lập kế hoạch'],d:21,min:12,fmt:1,steps:[['同僚に主賓のことを質問する（3回まで）','Hỏi đồng nghiệp về khách mời (tối đa 3 lần)'],['店を選び、予算を配分する','Chọn quán, phân bổ ngân sách'],['作業を洗いだし、三点見積を入れる','Liệt kê công việc, ước tính ba điểm'],['3つの点検を通して、計画を提出する','Qua 3 điểm kiểm tra rồi nộp kế hoạch']]},
- {code:'T2',t:['1週間前｜点検','1 tuần trước | Kiểm tra'],d:7,min:11,fmt:2,steps:[['トラブルカードを読む','Đọc thẻ sự cố'],['人数と予算を更新し、判定値と予備を見る','Cập nhật số người, ngân sách; xem giá trị đánh giá và dự phòng'],['STATUSを投稿する','Đăng STATUS'],['困ったら、期限の前にESCALATEする','Nếu gặp khó, ESCALATE trước hạn']]},
- {code:'T3',t:['前日｜期限','Hôm trước | Hạn chót'],d:1,min:11,fmt:3,steps:[['自分の店のキャンセル料を確認する','Kiểm tra phí hủy của quán mình'],['4項目報告で、部長に判断を依頼する','Đề nghị trưởng phòng quyết định bằng báo cáo 4 mục'],['STATUSを投稿する','Đăng STATUS']]},
- {code:'T4',t:['当夜','Đêm tiệc'],d:0,min:11,fmt:0,steps:[['トラブルカードを読む','Đọc thẻ sự cố'],['乾杯から締めまでの段取りを決める','Định trình tự từ nâng ly đến kết thúc'],['FINALを投稿する。終電は動かない','Đăng FINAL. Chuyến tàu cuối không đổi']]},
- {code:'T5',t:['採点とふりかえり','Chấm điểm và nhìn lại'],d:0,min:20,fmt:0,steps:[['主賓のよろこびを発表する','Công bố niềm vui của khách mời'],['各自のふりかえりを投稿する','Mỗi người đăng phần nhìn lại']]}
+ {code:'T0',t:['はじめに','Bắt đầu'],short:['はじめに','Bắt đầu'],d:null,min:6},
+ {code:'T1',t:['3週間前｜計画','3 tuần trước | Kế hoạch'],short:['計画','Kế hoạch'],d:21,min:12,fmt:1},
+ {code:'T2',t:['1週間前｜点検','1 tuần trước | Kiểm tra'],short:['点検','Kiểm tra'],d:7,min:11,fmt:2},
+ {code:'T3',t:['前日｜相談','Hôm trước | Xin quyết định'],short:['相談','Xin quyết định'],d:1,min:11,fmt:3},
+ {code:'T4',t:['当夜','Đêm tiệc'],short:['当夜','Đêm tiệc'],d:0,min:11},
+ {code:'T5',t:['ふりかえり','Nhìn lại'],short:['ふりかえり','Nhìn lại'],d:0,min:20}
+];
+const MISSION=[
+ {img:'h-open',t:['チームを選んで、主賓カードを読む','Chọn đội và đọc thẻ khách mời'],how:[['上の帯から自分のチームを押す','Bấm tên đội mình ở thanh trên'],['主賓とミッションを読む','Đọc khách mời và nhiệm vụ'],['役割の名前を入れる','Nhập tên cho các vai trò']]},
+ {img:'g-plan',t:['店を選んで、計画を提出する','Chọn quán và nộp kế hoạch'],how:[['店を1つ選ぶ','Chọn 1 quán'],['作業と役割を確かめる','Xem lại công việc và vai trò'],['成功条件を書いて提出','Viết điều kiện thành công rồi nộp']]},
+ {img:'g-check',t:['トラブルに対応して、状況を報告する','Xử lý sự cố và báo cáo tình hình'],how:[['トラブルカードを読む','Đọc thẻ sự cố'],['人数や会費の数字を直す','Sửa số người, phí'],['色を選んで1行で報告','Chọn màu và báo cáo 1 dòng']]},
+ {img:'h-boss',t:['部長に、4項目で判断を頼む','Nhờ trưởng phòng quyết định bằng 4 mục'],how:[['状況と影響を書く','Viết tình hình và tác động'],['案を2つ書く','Viết 2 phương án'],['いつまでに決めてほしいか書く','Viết hạn cần quyết định']]},
+ {img:'g-kanpai',t:['当夜の段取りを決めて、投稿する','Chốt trình tự đêm tiệc và đăng'],how:[['トラブルカードを読む','Đọc thẻ sự cố'],['乾杯から締めまでの流れを書く','Viết trình tự từ nâng ly đến kết thúc'],['解散時刻を書いて投稿','Ghi giờ giải tán rồi đăng']]},
+ {img:'h-note',t:['今日の学びを、自分の仕事に1行でつなぐ','Nối bài học hôm nay với công việc trong 1 dòng'],how:[['効いたトラブルを選ぶ','Chọn thẻ sự cố tác động nhất'],['自分の仕事で似たものを1語','1 từ về điều tương tự trong công việc'],['1人1件投稿','Mỗi người đăng 1 bài']]}
 ];
 const DAYL={21:['3週間前','3 tuần trước'],7:['1週間前','1 tuần trước'],1:['前日','Hôm trước'],0:['当日','Ngày tiệc']};
 const FMT={1:['フォーマット1｜着手前の3つの点検','Khuôn mẫu 1 | Kiểm tra 3 điểm trước khi bắt đầu'],2:['フォーマット2｜判定値の点検','Khuôn mẫu 2 | Kiểm tra bằng giá trị đánh giá'],3:['フォーマット3｜期限前の4項目報告','Khuôn mẫu 3 | Báo cáo 4 mục trước hạn']};
-const ROLES=[{k:'lead',t:['幹事長','Trưởng ban']},{k:'acct',t:['会計','Thủ quỹ']},{k:'coord',t:['調整役','Điều phối']},{k:'scribe',t:['書記','Thư ký']},{k:'sub',t:['補佐（引きつぎ先）','Phó ban (nhận bàn giao)'],s:['補佐','Phó ban']}];
+const ROLES=[{k:'lead',t:['幹事長','Trưởng ban'],d:['全体をまとめる','Điều phối chung']},{k:'acct',t:['会計','Thủ quỹ'],d:['お金を管理する','Quản lý tiền']},{k:'coord',t:['調整役','Điều phối'],d:['日程と出欠を集める','Lo lịch và danh sách tham dự']},{k:'scribe',t:['書記','Thư ký'],d:['この画面に入力する','Nhập liệu trên trang này']},{k:'sub',t:['補佐','Phó ban'],d:['幹事長の代わり','Thay trưởng ban khi vắng']}];
 const DEF_TASKS=[
  {name:'日程調整｜Chốt ngày giờ',o:2,m:4,p:10,owner:'coord'},
  {name:'店の下見と予約｜Xem và đặt quán',o:1,m:2,p:5,owner:'lead'},
@@ -266,26 +261,21 @@ const DEF_TASKS=[
  {name:'品・記念品の手配｜Chuẩn bị quà',o:2,m:4,p:7,owner:'acct'}
 ];
 const DEF_LINES=[{label:'品・記念品｜Quà',amt:0,tag:'S'},{label:'景品・余興｜Giải thưởng, tiết mục',amt:0,tag:'C'},{label:'デザート・装飾｜Tráng miệng, trang trí',amt:0,tag:'C'}];
-const KIND={Q:['質問','Câu hỏi'],STATUS:['STATUS','STATUS'],ESC:['ESCALATE','ESCALATE'],PLAN:['計画','Kế hoạch'],FINAL:['FINAL','FINAL'],WORK:['ふりかえり','Nhìn lại']};
-const REC=['Q','Q','STATUS','ESC','FINAL','WORK'];
-const COLORS=[['順調','Ổn'],['注意','Chú ý'],['要相談','Cần bàn']];
-const RB=[['継続する','Tiếp tục'],['原因と対策を記録する','Ghi nhận nguyên nhân và đối sách'],['計画を再策定し、部長と協議する','Lập lại kế hoạch, bàn với trưởng phòng']];
-const VB=[['予備は予算の10%以上ある','Dự phòng từ 10% ngân sách'],['予備が10%を下まわっている','Dự phòng dưới 10%'],['赤字になっている。Couldから削るか、部長に相談する','Đang thâm hụt. Cắt từ Could hoặc bàn với trưởng phòng']];
+const KIND={Q:['質問','Câu hỏi'],STATUS:['状況報告','Báo cáo'],ESC:['部長に相談','Xin quyết định'],PLAN:['計画','Kế hoạch'],FINAL:['当夜の段取り','Trình tự đêm tiệc'],WORK:['ふりかえり','Nhìn lại']};
+const KCOL={Q:'gold',STATUS:'blue',ESC:'red',PLAN:'geekblue',FINAL:'purple',WORK:'default'};
+const COLORS=[['順調','Ổn'],['注意','Chú ý'],['相談したい','Cần bàn']];
+const RB=[['計画どおり。このまま進める','Đúng kế hoạch. Cứ tiếp tục'],['少しオーバー。理由と対策をメモする','Hơi vượt. Ghi lý do và cách xử lý'],['大きくオーバー。部長に相談して計画を立てなおす','Vượt nhiều. Bàn với trưởng phòng, lập lại kế hoạch']];
+const VB=[['予備は十分ある（予算の10%以上）','Dự phòng đủ (từ 10% ngân sách)'],['予備が少ない（10%未満）','Dự phòng ít (dưới 10%)'],['赤字。何かを削るか、部長に相談する','Thâm hụt. Cắt bớt hoặc bàn với trưởng phòng']];
 const ICON={
-NABE:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 10c-1.6-1.8 1.6-2.6 0-5M24 9c-1.6-1.8 1.6-2.6 0-5M31 10c-1.6-1.8 1.6-2.6 0-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M12 22a12 8 0 0 1 24 0z" fill="var(--ind)"/><circle cx="24" cy="13.6" r="2.6" fill="var(--red)"/><rect x="7" y="22" width="34" height="5" rx="2.5" fill="var(--ink)"/><path d="M10 27h28v4a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="var(--ind)"/><path d="M15 31h18" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/></svg>',
-YAKI:'<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-35 24 24)"><path d="M1 20h46M1 31h46" stroke="currentColor" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/><rect x="9" y="15" width="8.5" height="10" rx="2.6" fill="var(--ind)"/><rect x="19.5" y="15" width="8.5" height="10" rx="2.6" fill="var(--red)"/><rect x="30" y="15" width="8.5" height="10" rx="2.6" fill="var(--ind)"/><rect x="11" y="26" width="8.5" height="10" rx="2.6" fill="var(--red)"/><rect x="21.5" y="26" width="8.5" height="10" rx="2.6" fill="var(--ind)"/><rect x="32" y="26" width="8.5" height="10" rx="2.6" fill="var(--red)"/></g></svg>',
-LAU:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M32 6c4.5 0 6.6 3.4 5.4 7.6-3.2-2.2-6.5-1.2-8.6 1.2 0-4.4 1-8.8 3.2-8.8z" fill="var(--red)"/><path d="M32.5 6.5c.2-1.6 1.2-2.6 2.4-2.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="22" rx="18" ry="5" fill="var(--red)"/><path d="M6 22h36v6a12 12 0 0 1-12 12H18A12 12 0 0 1 6 28z" fill="var(--ind)"/><path d="M2.5 24.5h4M41.5 24.5h4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="21" r="1.6" fill="#fff" opacity=".75"/><circle cx="27" cy="22.6" r="1.3" fill="#fff" opacity=".75"/><circle cx="31" cy="20.6" r="1" fill="#fff" opacity=".75"/></svg>',
-BIA:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 19h4a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-4" fill="none" stroke="var(--ind)" stroke-width="3.2"/><rect x="11" y="15" width="23" height="28" rx="3" fill="var(--ind)"/><path d="M16.5 22v15M22.5 22v15M28.5 22v15" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><path d="M10 16c-2-5 3-8 6-6 1-4 7-5 9-1 3-3 9-1 9 4 2 1 1 5-2 5H12c-1 0-2-1-2-2z" fill="#f6f2e6" stroke="#cfc7b0"/></svg>'
+NABE:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 10c-1.6-1.8 1.6-2.6 0-5M24 9c-1.6-1.8 1.6-2.6 0-5M31 10c-1.6-1.8 1.6-2.6 0-5" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22a12 8 0 0 1 24 0z" fill="#1e3a72"/><circle cx="24" cy="13.6" r="2.6" fill="#d00a2c"/><rect x="7" y="22" width="34" height="5" rx="2.5" fill="#1f1f1f"/><path d="M10 27h28v4a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#1e3a72"/><path d="M15 31h18" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/></svg>',
+YAKI:'<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-35 24 24)"><path d="M1 20h46M1 31h46" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round"/><rect x="9" y="15" width="8.5" height="10" rx="2.6" fill="#1e3a72"/><rect x="19.5" y="15" width="8.5" height="10" rx="2.6" fill="#d00a2c"/><rect x="30" y="15" width="8.5" height="10" rx="2.6" fill="#1e3a72"/><rect x="11" y="26" width="8.5" height="10" rx="2.6" fill="#d00a2c"/><rect x="21.5" y="26" width="8.5" height="10" rx="2.6" fill="#1e3a72"/><rect x="32" y="26" width="8.5" height="10" rx="2.6" fill="#d00a2c"/></g></svg>',
+LAU:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M32 6c4.5 0 6.6 3.4 5.4 7.6-3.2-2.2-6.5-1.2-8.6 1.2 0-4.4 1-8.8 3.2-8.8z" fill="#d00a2c"/><path d="M32.5 6.5c.2-1.6 1.2-2.6 2.4-2.8" stroke="#1f1f1f" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="22" rx="18" ry="5" fill="#d00a2c"/><path d="M6 22h36v6a12 12 0 0 1-12 12H18A12 12 0 0 1 6 28z" fill="#1e3a72"/><path d="M2.5 24.5h4M41.5 24.5h4" stroke="#1f1f1f" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="21" r="1.6" fill="#fff" opacity=".75"/><circle cx="27" cy="22.6" r="1.3" fill="#fff" opacity=".75"/></svg>',
+BIA:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 19h4a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-4" fill="none" stroke="#1e3a72" stroke-width="3.2"/><rect x="11" y="15" width="23" height="28" rx="3" fill="#1e3a72"/><path d="M16.5 22v15M22.5 22v15M28.5 22v15" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><path d="M10 16c-2-5 3-8 6-6 1-4 7-5 9-1 3-3 9-1 9 4 2 1 1 5-2 5H12c-1 0-2-1-2-2z" fill="#f6f2e6" stroke="#cfc7b0"/></svg>'
 };
 const TEAM=Object.fromEntries(TEAMS.map(t=>[t.id,t]));
 const SHOP=Object.fromEntries(SHOPS.map(s=>[s.id,s]));
 
 /* ---------- helpers ---------- */
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L=(a,b)=>`<span class="ja">${a}</span><span class="vi">${b}</span>`;
-const P=p=>L(p[0],p[1]);
-const I=p=>`<span class="il">${P(p)}</span>`;
 const yen=n=>(n<0?'−':'')+'¥'+Math.abs(Math.round(n||0)).toLocaleString('en-US');
 const num=v=>{const n=parseFloat(String(v??'').replace(/[,，¥円\s]/g,''));return isFinite(n)?n:0};
 const f1=n=>(Math.round(n*10)/10).toFixed(1);
@@ -298,26 +288,34 @@ const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const tx=p=>lang==='vi'?p[1]:lang==='ja'?p[0]:p[0]+' / '+p[1];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-const feeCls=p=>p===0?'f0':p===50?'f50':'f100';
-const feeTxt=p=>p===0?tx(['無料','Miễn phí']):p+'%';
 const dOf=n=>TURNS[n]?.d??21;
+const nest=(k,v)=>k.split('.').reduceRight((acc,part)=>({[part]:acc}),v);
+const getPath=(o,k)=>k.split('.').reduce((a,p)=>a==null?a:a[p],o);
+const L=(a,b)=>html`<span className="ja">${a}</span><span className="vi">${b}</span>`;
+const P=p=>L(p[0],p[1]);
+const I=p=>html`<span className="il">${P(p)}</span>`;
+const Ico=({id,size})=>html`<span className="ico" style=${size?{width:size,height:size,display:'inline-block'}:null} dangerouslySetInnerHTML=${{__html:ICON[id]}}/>`;
 
 /* ---------- state ---------- */
-let db=null,AUTH=null,ME=null,hostUid=undefined,owner=false,canW=null,ro=false,status='connecting',secLoaded=false,secSub=null,secretDraft='';
+let VER=0;const subs=new Set();
+function emit(){VER++;for(const f of subs)f()}
+const useStore=()=>useSyncExternalStore(f=>{subs.add(f);return()=>subs.delete(f)},()=>VER);
+let db=null,AUTH=null,ME=null,hostUid=undefined,owner=false,canW=null,ro=false,status='connecting',secLoaded=false,secSub=null,MSG=null,MODAL=null;
 const defGame=()=>({turn:0,dealt:[],timer:null,showScores:false});
 let G0=defGame(),TD={},POSTS=[],REP={},SC={},SEC=null;
-const Qw={},draft={},rdraft={},ktab={},shopAsk={},dealSel={},busy={};
-let view='all',lang='both',flash=null,resetAsk=false,focusKey=null,free={ja:'',vi:'',teams:[]};
-
+const Qw={},draft={},busy={};
+let view='howto',lang='both';
 const defTeam=id=>{const t=TEAM[id];return{heads:t.heads,undecided:0,fee:t.fee,subsidy:0,shop:'',wont:'',
  lines:Object.fromEntries(DEF_LINES.map((l,i)=>['l'+(i+1),{...l,ord:i+1}])),
  tasks:Object.fromEntries(DEF_TASKS.map((x,i)=>['t'+(i+1),{...x,ord:i+1}])),
  roles:{lead:'',acct:'',coord:'',scribe:'',sub:''},crit:{c1:'',c2:'',c3:''},base:null,fees:{}}};
-const defScore=()=>({host:0,mission:0,time:0,plan:0,report:0,note:''});
+const defScore=()=>({note:''});
 function defFor(path){const [c,id]=path.split('/');return c==='teams'?defTeam(id):c==='game'?defGame():c==='scores'?defScore():{}}
 const G=()=>merge(G0,Qw['game/state']?.pending);
 const team=id=>merge(merge(defTeam(id),TD[id]||{}),Qw['teams/'+id]?.pending);
 const score=id=>merge(merge(defScore(),SC[id]||{}),Qw['scores/'+id]?.pending);
+const canInput=()=>!!db&&!ro&&canW!==false&&status!=='setup';
+const say=(p,type='success')=>{MSG?MSG.open({type,content:tx(p)}):null};
 
 function calc(id){
  const tm=team(id),g=G(),d=dOf(g.turn),shop=SHOP[tm.shop];
@@ -344,302 +342,637 @@ function checks(id,c){
  const added=c.tasks.filter(t=>t.added&&String(t.name||'').trim()).length;
  const full=c.tasks.length>0&&c.tasks.every(t=>t.owner&&num(t.m)>0&&num(t.o)<=num(t.m)&&num(t.m)<=num(t.p));
  return[
- {g:1,ok:added>=1,t:['隠れ作業（準備・確認・管理など）を1件以上、WBSに追加した','Đã thêm ít nhất 1 việc ẩn (chuẩn bị, xác nhận, quản lý…) vào WBS']},
- {g:1,ok:full,t:['すべての作業に担当と三点見積がある（楽観≦最頻≦悲観）','Mọi việc đều có người phụ trách và ước tính ba điểm (lạc quan ≤ thường gặp ≤ bi quan)']},
  {g:1,ok:!!c.shop&&!c.over&&c.rr>=0.1,t:['店が定員内で決まり、予備が予算の10%以上ある','Đã chọn quán trong sức chứa, dự phòng từ 10% ngân sách']},
- {g:2,ok:['lead','acct','coord','scribe'].every(k=>String(ro_[k]||'').trim()),t:['4つの役割すべてに担当がいる','Cả 4 vai trò đều có người']},
- {g:2,ok:!!String(ro_.sub||'').trim(),t:['幹事長の補佐（引きつぎ先）がいる','Có phó ban (người nhận bàn giao)']},
+ {g:1,ok:added>=1,t:['忘れがちな作業を1つ以上足した','Đã thêm ít nhất 1 việc hay bị quên']},
+ {g:1,ok:full,t:['すべての作業に担当がいる','Mọi việc đều có người phụ trách']},
+ {g:2,ok:['lead','acct','coord','scribe'].every(k=>String(ro_[k]||'').trim()),t:['幹事長・会計・調整役・書記が決まった','Đã có trưởng ban, thủ quỹ, điều phối, thư ký']},
+ {g:2,ok:!!String(ro_.sub||'').trim(),t:['補佐（幹事長の代わり）が決まった','Đã có phó ban (thay trưởng ban)']},
  {g:3,ok:crit>=2,t:['成功条件を2つ以上書いた','Đã viết ít nhất 2 điều kiện thành công']},
  {g:3,ok:qn>=1,t:['主賓について、同僚に1回以上質問した','Đã hỏi đồng nghiệp về khách mời ít nhất 1 lần']}
  ]}
-const GRP={1:['1 成果物と工数','1 Sản phẩm và công số'],2:['2 要員とスキル','2 Nhân sự và kỹ năng'],3:['3 受入基準','3 Tiêu chí nghiệm thu']};
-
-/* ---------- morph renderer ---------- */
-const keyOf=n=>n.nodeType===1?(n.getAttribute('data-key')||n.id||null):null;
-function upd(a,b){
- if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
- for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
- for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
- const tag=a.tagName,foc=a===document.activeElement;
- if(tag==='INPUT'){if(!foc){if(a.type==='checkbox'||a.type==='radio')a.checked=b.hasAttribute('checked');else{const v=b.getAttribute('value')??'';if(a.value!==v)a.value=v}}return}
- if(tag==='TEXTAREA'){if(!foc){const v=b.textContent;if(a.value!==v)a.value=v}return}
- if(tag==='SELECT'){kids(a,b);if(!foc){const i=[...b.children].findIndex(o=>o.hasAttribute('selected'));if(i>=0&&a.selectedIndex!==i)a.selectedIndex=i}return}
- kids(a,b);
-}
-function kids(a,b){
- const keyed=new Map();for(const c of a.childNodes){const k=keyOf(c);if(k)keyed.set(k,c)}
- let cur=a.firstChild;
- for(const nb of [...b.childNodes]){
-  const k=keyOf(nb);let m=null;
-  if(k){const c=keyed.get(k);if(c&&c.tagName===nb.tagName){m=c;keyed.delete(k)}}
-  else if(cur&&!keyOf(cur)&&cur.nodeType===nb.nodeType&&(cur.nodeType!==1||cur.tagName===nb.tagName))m=cur;
-  if(m){if(m===cur)cur=cur.nextSibling;else a.insertBefore(m,cur);upd(m,nb)}
-  else a.insertBefore(nb,cur);
- }
- while(cur){const n=cur.nextSibling;a.removeChild(cur);cur=n}
-}
-function paint(el,html){const t=document.createElement('template');t.innerHTML=html;kids(el,t.content)}
-let rq=0;function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;draw()})}
-function draw(){
- document.documentElement.dataset.lang=lang;
- paint($('#top'),headerHTML());
- const v=view;
- paint($('#main'),v==='all'?allHTML():v==='host'?(owner?hostHTML():loginHTML()):TEAM[v]?teamHTML(v):allHTML());
- if(focusKey){const el=document.querySelector(`[data-fk="${focusKey}"]`);if(el){el.focus();focusKey=null}}
- tick();
-}
 
 /* ---------- clock ---------- */
 function clockText(){const t=G().timer;if(!t||!t.end)return null;const s=Math.max(0,Math.round((t.end-Date.now())/1000));return{txt:Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),zero:s===0}}
-function tick(){const c=clockText();for(const el of document.querySelectorAll('[data-clock]')){el.textContent=c?c.txt:'--:--';el.classList.toggle('zero',!!c&&c.zero)}}
-setInterval(tick,1000);
+
+/* ---------- writes ---------- */
+function patch(path,obj,delay=700){
+ if(!db||ro)return;
+ const q=Qw[path]??={pending:{},busy:false,t:0};
+ q.pending=merge(q.pending,obj);clearTimeout(q.t);q.t=setTimeout(()=>flush(path),delay);emit();
+}
+async function flush(path){
+ const q=Qw[path];if(!q||q.busy)return;clearTimeout(q.t);
+ const body=q.pending;if(!Object.keys(body).length)return;
+ q.busy=true;
+ try{await write(path,body);q.pending=diffOut(q.pending,body)}catch(e){q.pending={};werr(e)}
+ finally{q.busy=false;if(Object.keys(q.pending).length)flush(path);else emit()}
+}
+function diffOut(cur,sent){if(cur===sent)return{};const o={};for(const k in cur){if(!(k in sent))o[k]=cur[k];else if(isObj(cur[k])&&isObj(sent[k])){const d=diffOut(cur[k],sent[k]);if(Object.keys(d).length)o[k]=d}else if(cur[k]!==sent[k])o[k]=cur[k]}return o}
+async function write(path,body){
+ const ref=db.doc(path);
+ try{await ref.update(body)}catch(e){
+  if(e?.code==='unavailable'){await sleep(400+Math.random()*700);return ref.update(body)}
+  if(e?.code!=='invalid_argument')throw e;
+  const s=await ref.get();if(s.exists)throw e;
+  await ref.set(merge(defFor(path),body));
+ }
+}
+function werr(e){
+ const c=e?.code;
+ if(c==='invalid_argument'||c==='not_granted'){ro=true;say(['書きこみができませんでした。ページを再読みこみしても直らない場合は、講師に知らせてください','Không ghi được. Nếu tải lại trang vẫn không được, hãy báo giảng viên'],'error')}
+ else say(['保存できませんでした。少し待って、もう一度試してください','Chưa lưu được. Hãy thử lại sau một chút'],'warning');
+ emit();
+}
+async function addPost(t,kind,f){
+ const c=calc(t);
+ const snap={ratio:c.ratio,rr:c.rr,reserve:c.reserve,und:c.undR,fee:c.feeNow,shop:c.tm.shop||'',heads:c.heads,spend:c.spend};
+ try{await db.collection('posts').add({team:t,turn:G().turn,kind,at:Date.now(),f,snap});return true}catch(e){werr(e);return false}
+}
+const dget=(t,k)=>((draft[t]??={})[k]??={});
+const dset=(t,k,f,v)=>{dget(t,k)[f]=v;emit()};
+async function sendPost(t,k){
+ if(busy['post'+t])return;const d=dget(t,k),s=x=>String(d[x]||'').trim();
+ const need={STATUS:d.color!=null&&d.color!=='',ESC:s('sit')&&s('a')&&s('b'),Q:s('q'),FINAL:s('flow'),WORK:s('word')}[k];
+ if(!need){say({STATUS:['色を1つ選んでください','Hãy chọn 1 màu'],ESC:['状況と、案A・案Bを書いてください','Hãy viết tình hình và phương án A, B'],Q:['質問を書いてください','Hãy viết câu hỏi'],FINAL:['当夜の流れを書いてください','Hãy viết trình tự'],WORK:['自分の仕事の1語を書いてください','Hãy viết 1 từ về công việc của bạn']}[k],'warning');return false}
+ if(k==='Q'&&POSTS.filter(p=>p.team===t&&p.kind==='Q').length>=3)return false;
+ busy['post'+t]=1;emit();const f={};for(const x in d)f[x]=k==='STATUS'&&x==='color'?+d[x]:s(x);
+ const ok=await addPost(t,k,f);busy['post'+t]=0;if(ok){draft[t][k]={};say(['投稿しました。右の「チームの記録」に出ます','Đã đăng. Xem ở “Nhật ký của đội”'])}emit();return ok;
+}
+async function submitPlan(t){
+ if(busy['plan'+t])return;busy['plan'+t]=1;emit();const c=calc(t),ck=checks(t,c),n=num(c.tm.base?.n)+1;
+ patch('teams/'+t,{base:{spend:c.spend,budget:c.budget,heads:c.heads,fee:c.fee,turn:G().turn,n,at:Date.now()}},0);await flush('teams/'+t);
+ const ok=await addPost(t,'PLAN',{n,ok:ck.filter(x=>x.ok).length,of:ck.length});busy['plan'+t]=0;
+ if(ok)say(n>1?['新しい計画を記録しました。オーバー度は1.00に戻ります','Đã ghi kế hoạch mới. Mức vượt về 1,00']:['計画を提出しました。部長（講師）の返事を待ちましょう','Đã nộp kế hoạch. Chờ trưởng phòng trả lời']);emit();
+}
+function chooseShop(t,v){
+ const tm=team(t);if(tm.shop===v)return;const cur=SHOP[tm.shop];const p=cur?cur.fee(dOf(G().turn)):0;
+ if(cur&&p>0){const c=calc(t),amt=p/100*cur.price*c.heads;
+  MODAL?.confirm({title:tx(['店を変えますか','Đổi quán?']),content:tx([`今変えると、${cur.name[0]}のキャンセル料${p}%（${yen(amt)}）がかかります。予備から引かれます。`,`Nếu đổi bây giờ sẽ mất phí hủy ${p}% của ${cur.name[1]} (${yen(amt)}), trừ vào dự phòng.`]),okText:tx(['変更する','Đổi']),cancelText:tx(['やめる','Thôi']),okButtonProps:{danger:true},
+   onOk:()=>patch('teams/'+t,{shop:v,fees:{[nid('f')]:{turn:G().turn,shop:cur.id,pct:p,amt,ord:Date.now()}}},0)});return}
+ patch('teams/'+t,{shop:v},0);
+}
+function addTask(t,name,sug){const ord=Math.max(0,...sorted(team(t).tasks).map(x=>num(x.ord)))+1;patch('teams/'+t,{tasks:{[nid('x')]:{name,o:1,m:2,p:4,owner:'',added:true,sug:!!sug,ord}}},0)}
+
+/* ---------- small UI parts ---------- */
+const PIC_BAD=new Set();
+function Pic({k,alt,className}){const [,f]=useState(0);if(!k)return null;
+ if(PIC_BAD.has(k))return html`<div className=${'pic ph '+(className||'')} aria-hidden="true">${TEAMS.map(t=>html`<span key=${t.id} dangerouslySetInnerHTML=${{__html:ICON[t.id]}}/>`)}</div>`;
+ return html`<img className=${'pic '+(className||'')} src=${'img-'+k+'.webp'} alt=${alt||''} loading="lazy" onError=${()=>{PIC_BAD.add(k);f(x=>x+1)}}/>`}
+const nm=s=>{const [a,b]=String(s||'').split('｜');return b?L(a,b):(a||'')};
+const fx=p=>lang==='vi'?p[1]:lang==='ja'?p[0]:p[0]+'\n'+p[1];
+function Clock({big}){const [,f]=useState(0);useEffect(()=>{const t=setInterval(()=>f(x=>x+1),1000);return()=>clearInterval(t)},[]);const c=clockText();if(!c)return null;return html`<span className=${'clock'+(big?' big':'')+(c.zero?' zero':'')}>${c.txt}</span>`}
+function Bridge(){const a=AntApp.useApp();MSG=a.message;MODAL=a.modal;return null}
+function HowSteps({items}){return html`<div className="howto-steps">${items.map((x,i)=>html`<span className="hs" key=${i}><i>${i+1}</i>${I(x)}</span>`)}</div>`}
+function Field({label,help,children}){return html`<div className="fld"><span className="flab">${I(label)}</span>${children}${help?html`<span className="note">${I(help)}</span>`:null}</div>`}
+function DInput({t,k,f,ph,area,rows}){const d=dget(t,k);const v=d[f]||'';const on=e=>dset(t,k,f,e.target.value);
+ return area?html`<${TextArea} value=${v} onChange=${on} placeholder=${ph?tx(ph):''} autoSize=${{minRows:rows||2,maxRows:6}} disabled=${!canInput()}/>`:html`<${Input} value=${v} onChange=${on} placeholder=${ph?tx(ph):''} disabled=${!canInput()}/>`}
+function TInput({t,path,ph}){const v=getPath(team(t),path)??'';return html`<${Input} value=${v} placeholder=${ph?tx(ph):''} onChange=${e=>patch('teams/'+t,nest(path,e.target.value),900)} disabled=${!canInput()}/>`}
+function TNum({t,path,step,min,max}){const v=getPath(team(t),path);return html`<${InputNumber} value=${v===''||v==null?null:num(v)} min=${min??0} max=${max} step=${step||1} style=${{width:'100%'}} onChange=${x=>patch('teams/'+t,nest(path,x==null?'':x),500)} disabled=${!canInput()}/>`}
+function TroubleCard({c}){return html`<div className="trouble"><span className="tid">${c.id}</span><div><p className="note">${I(['トラブルカード','Thẻ sự cố'])}｜${TURNS[c.turn]?.code||''}</p><p className="txt">${L(c.ja,c.vi)}</p></div></div>`}
+function ExampleBtn({onClick}){return html`<${Button} size="small" type="dashed" onClick=${onClick} disabled=${!canInput()}>${I(['例文を入れる','Điền ví dụ'])}<//>`}
+const dealtFor=(id,turn)=>(G().dealt||[]).filter(x=>(x.teams||[]).includes(id)&&(turn==null||x.turn===turn));
 
 /* ---------- header ---------- */
-function headerHTML(){
+function Header(){
  const g=G(),tn=TURNS[g.turn]||TURNS[0];
- const conn=status==='live'?'':status==='setup'?tx(['Firebaseの設定が未完了です','Chưa cấu hình Firebase']):status==='connecting'?tx(['接続中','Đang kết nối']):status==='stale'?tx(['接続を待っています。表示が古い可能性があります','Đang chờ kết nối. Dữ liệu có thể chưa mới']):status==='nodb'?tx(['共有データに接続できません','Không kết nối được dữ liệu chung']):status==='revoked'?tx(['共有データとの接続が切れました','Mất kết nối dữ liệu chung']):status==='offline'?tx(['オフライン表示です','Đang xem ngoại tuyến']):tx(['接続に問題があります','Có lỗi kết nối']);
- const tabs=[['all',['全体','Tổng quan'],''],...TEAMS.map(t=>[t.id,[t.name,t.name],ICON[t.id]]),...(owner||view==='host'?[['host',['講師','Giảng viên'],'']]:[])];
- return `<div class="bar1"><div class="brand"><b>伝説の一夜</b><small>Day2 幹事ゲーム｜Trò chơi ban tổ chức</small></div>
- <div class="tchip"><b>${tn.code}</b>${I(tn.t)}</div>
- ${g.timer?`<div class="clock" data-clock aria-label="timer">--:--</div>`:''}
- <div class="langs" role="group" aria-label="language">${[['both','日越'],['ja','日本語'],['vi','Tiếng Việt']].map(([k,l])=>`<button data-act="lang" data-v="${k}" aria-pressed="${lang===k}">${l}</button>`).join('')}</div></div>
- <nav class="nav" aria-label="views">${tabs.map(([k,l,ic])=>`<a href="#${k}" data-key="nav-${k}" ${view===k?'aria-current="page"':''}>${ic}${ic?esc(l[0]):I(l)}</a>`).join('')}${conn?`<span class="conn" style="align-self:center;margin-left:auto">${esc(conn)}</span>`:''}</nav>
- ${flash?`<div class="flash" role="status"><span>${I(flash)}</span><button data-act="noflash" aria-label="close">×</button></div>`:''}`;
+ const conn=status==='live'?'':status==='setup'?tx(['Firebaseの設定がまだです。講師が設定すると入力できるようになります','Chưa cấu hình Firebase. Khi giảng viên cấu hình xong sẽ nhập được']):status==='connecting'?tx(['接続中…','Đang kết nối…']):status==='stale'?tx(['接続を待っています。表示が古いかもしれません','Đang chờ kết nối. Dữ liệu có thể chưa mới']):tx(['接続に問題があります。再読みこみしてください','Lỗi kết nối. Hãy tải lại trang']);
+ const items=[['howto',['あそびかた','Cách chơi']],['all',['全体','Tổng quan']],...TEAMS.map(t=>[t.id,[t.name,t.name]]),...(owner||view==='host'?[['host',['講師','Giảng viên']]]:[])];
+ return html`<header className="top"><div className="bar">
+  <a className="brand" href="#howto"><b>伝説の一夜</b><small>Day2 幹事ゲーム｜Trò chơi ban tổ chức</small></a>
+  <span className="turnchip"><b>${tn.code}</b>${I(tn.t)}</span>
+  <${Clock}/>
+  <${Segmented} size="small" value=${lang} onChange=${v=>{lang=v;ls('d2lang',v);document.documentElement.dataset.lang=v;emit()}} options=${[{label:'日越',value:'both'},{label:'日本語',value:'ja'},{label:'Tiếng Việt',value:'vi'}]}/>
+ </div>
+ <nav className="nav">${items.map(([k,l])=>html`<a key=${k} href=${'#'+k} className=${(view===k?'on ':'')+(k==='howto'?'how':'')}>${TEAM[k]?html`<span className="nico" dangerouslySetInnerHTML=${{__html:ICON[k]}}/>`:null}${TEAM[k]?l[0]:I(l)}</a>`)}</nav>
+ ${DEMO?html`<div className="conn demo">${tx(['練習モード：入力はこのブラウザだけに保存されます','Chế độ luyện tập: chỉ lưu trên trình duyệt này'])}</div>`:conn?html`<div className="conn">${conn}${status==='setup'?html` <a href=${'?demo=1'+(location.hash||'#howto')} style=${{color:'#fff',fontWeight:700,marginLeft:6}}>${tx(['練習モードで試す','Thử chế độ luyện tập'])}</a>`:null}</div>`:null}
+ </header>`;
+}
+function TurnStrip({clickable}){
+ const g=G();
+ return html`<div className="strip"><div className="wrap"><${Steps} size="small" current=${g.turn} onChange=${clickable?(v=>patch('game/state',{turn:v},0)):undefined}
+  items=${TURNS.map((t,i)=>({title:t.code+' '+(lang==='vi'?t.short[1]:t.short[0]),description:i===g.turn?(lang==='vi'?'Đang ở đây':'いまここ'):''}))}/></div></div>`;
 }
 
-/* ---------- shared bits ---------- */
-function feeBoard(cur){
- const g=G();
- return `<div class="fb"><table><thead><tr><th></th>${[1,2,3,4].map(n=>`<th class="${g.turn===n?'on':''}">${TURNS[n].code}<br>${I(DAYL[TURNS[n].d])}</th>`).join('')}</tr></thead><tbody>
- ${SHOPS.map(s=>`<tr><td class="sh">${P(s.name)}<span class="muted small">${yen(s.price)}｜${tx(['定員','Sức chứa'])} ${s.cap}</span></td>${[1,2,3,4].map(n=>{const p=s.fee(TURNS[n].d);return`<td class="${feeCls(p)} ${g.turn===n&&(!cur||cur===s.id)?'on':''}">${feeTxt(p)}</td>`}).join('')}</tr>`).join('')}
- </tbody></table></div>`;
-}
-function cardHTML(c){
- return `<div class="tc" data-key="tc-${esc(c.id)}-${esc(c.at)}"><div class="tid"><b>${esc(c.id)}</b><span class="muted small">${esc(TURNS[c.turn]?.code||'')}｜${(c.teams||[]).map(t=>esc(TEAM[t]?.name||t)).join('、')}</span></div><p class="txt">${L(esc(c.ja),esc(c.vi))}</p></div>`;
-}
-function postBody(p){
- const f=p.f||{},row=(lab,v)=>v?`<dt>${I(lab)}</dt><dd>${esc(v)}</dd>`:'';
- if(p.kind==='Q')return `<p class="pb">${esc(f.q)}</p>`;
- if(p.kind==='STATUS'){const c=[0,1,2].includes(+f.color)?+f.color:0,s=p.snap||{};return `<div class="row"><span class="pill p${c}"><span class="dot bg${c}"></span>${I(COLORS[c])}</span>${s.ratio!=null?`<span class="pill">${tx(['判定値','Giá trị'])} ${f2(s.ratio)}</span>`:''}<span class="pill">${tx(['予備','Dự phòng'])} ${pc(s.rr||0)}</span><span class="pill">${tx(['未確定','Chưa chốt'])} ${pc(s.und||0)}</span></div>${f.act?`<p class="pb">${esc(f.act)}</p>`:''}`}
- if(p.kind==='ESC')return `<dl class="pf">${row(['状況','Tình hình'],f.sit)}${row(['影響','Tác động'],f.imp)}${row(['案A','PA A'],f.a)}${row(['案B','PA B'],f.b)}${row(['判断の依頼','Đề nghị'],f.req)}</dl>`;
- if(p.kind==='PLAN'){const s=p.snap||{};return `<p class="pb">${esc(f.n>1?tx(['再計画','Lập lại kế hoạch'])+' '+f.n:tx(['計画を提出','Nộp kế hoạch']))}｜${tx(['点検','Kiểm tra'])} ${esc(f.ok)}/${esc(f.of)} ${tx(['はい','có'])}｜${tx(['支出','Chi'])} ${yen(s.spend)}｜${tx(['予備','Dự phòng'])} ${pc(s.rr||0)}</p>`}
- if(p.kind==='FINAL')return `<dl class="pf">${row(['段取り','Trình tự'],f.flow)}${row(['解散','Giải tán'],f.end)}</dl>`;
- if(p.kind==='WORK')return `<dl class="pf">${row(['効いたカード','Thẻ'],f.card)}${row(['自分の案件','Dự án mình'],f.word)}${row(['確定期限','Hạn chốt'],f.line)}</dl>`;
- return '';
-}
-function postHTML(p,showTeam=true){
- const r=REP[p.id],who=p.kind==='Q'?['同僚','Đồng nghiệp']:['部長','Trưởng phòng'],needs=['Q','ESC','PLAN'].includes(p.kind);
- const t=new Date(p.at||0).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
- return `<article class="post" data-key="p-${esc(p.id)}"><header>${showTeam?`<span class="tm">${esc(TEAM[p.team]?.name||p.team)}</span>`:''}<span class="k ${esc(p.kind)}">${esc(tx(KIND[p.kind]||[p.kind,p.kind]))}</span><span class="muted">${esc(TURNS[p.turn]?.code||'')}</span><time>${esc(t)}</time></header>${postBody(p)}
- ${r?`<div class="reply"><b>${I(who)}</b>${esc(r.text)}</div>`:needs?`<p class="wait">${I([who[0]+'の返答を待っています',who[1]+' sẽ trả lời'])}</p>`:''}</article>`;
+/* ---------- あそびかた ---------- */
+function HowTo(){
+ const glossary=[
+  [['主賓','Khách mời'],['会の主役。この人をよろこばせるのがゴール','Nhân vật chính của buổi tiệc. Mục tiêu là làm người này vui']],
+  [['同僚（講師）','Đồng nghiệp (giảng viên)'],['主賓をよく知る人。チームごとに3回まで質問できる','Người hiểu rõ khách mời. Mỗi đội được hỏi tối đa 3 lần']],
+  [['部長（講師）','Trưởng phòng (giảng viên)'],['お金と最終判断を持つ人。早めに相談すると選択肢をくれる','Người giữ tiền và quyết định. Bàn sớm thì có phương án']],
+  [['予算','Ngân sách'],['人数×会費＋部長の補助。使えるお金の合計','Số người × phí + hỗ trợ. Tổng tiền được dùng']],
+  [['予備','Dự phòng'],['予算から支出を引いた残り。10%以上あると安心','Ngân sách trừ chi. Từ 10% là yên tâm']],
+  [['予算オーバー度（判定値）','Mức vượt (giá trị đánh giá)'],['今の支出の見こみ÷計画の支出。1.00が計画どおり、1.2を超えたら部長に相談','Chi dự kiến ÷ chi kế hoạch. 1,00 là đúng kế hoạch; trên 1,2 thì bàn với trưởng phòng']],
+  [['キャンセル料','Phí hủy'],['期限を過ぎてから店を変えると払うお金。早く決めるほど安い','Tiền phải trả khi đổi quán sau hạn. Quyết sớm thì rẻ']],
+  [['Must / Should / Could','Must / Should / Could'],['ないと会が成り立たない／あるとよい／余裕があれば。お金が足りないときはCouldから削る','Bắt buộc / Nên có / Có thì tốt. Thiếu tiền thì cắt Could trước']],
+  [['見こみ日数','Số ngày dự kiến'],['早い・ふつう・遅いの3通りから出した日数（三点見積）','Số ngày tính từ 3 mức nhanh, thường, chậm (ước tính ba điểm)']],
+  [['4項目報告','Báo cáo 4 mục'],['状況・影響・案（2つ以上）・判断の依頼（いつまでに）の4つで相談する','Bàn bằng 4 mục: tình hình, tác động, phương án (≥2), đề nghị quyết định (hạn)']]
+ ];
+ const faq=[
+  [['何をすればいいかわからない','Không biết phải làm gì'],['チームのページの、いちばん上の太い枠「いまやること」だけを見ればOK。番号の順に進めます','Chỉ cần nhìn khung đậm “Việc cần làm bây giờ” trên cùng trang đội, làm theo số thứ tự']],
+  [['入力できない','Không nhập được'],['画面上部に「Firebaseの設定がまだです」と出ている間は入力できません。講師の準備を待ってください。出ていないのに入力できないときは、ページを再読みこみ','Khi trên cùng hiện “Chưa cấu hình Firebase” thì chưa nhập được. Nếu không có thông báo đó mà vẫn không nhập được, hãy tải lại trang']],
+  [['何を書けばいいかわからない','Không biết viết gì'],['入力欄の近くにある「例文を入れる」を押すと、例が入ります。書きかえて使ってください','Bấm “Điền ví dụ” gần ô nhập để có ví dụ, rồi sửa lại']],
+  [['間違えて投稿した','Lỡ đăng nhầm'],['もう一度、正しい内容で投稿すれば大丈夫。講師は新しいほうを読みます','Đăng lại nội dung đúng là được. Giảng viên đọc bài mới hơn']],
+  [['チームの全員が入力するの？','Cả đội đều nhập à?'],['同時に入力してもOK。ただし書記が代表して入力すると、話しあいに集中できます','Nhập cùng lúc cũng được. Nhưng để thư ký nhập thay thì cả đội tập trung bàn bạc hơn']],
+  [['点数はあるの？','Có chấm điểm không?'],['ありません。最後に主賓（講師）から、ひとこと感想があるだけです','Không. Cuối cùng chỉ có lời nhận xét từ khách mời (giảng viên)']]
+ ];
+ return html`<div>
+ <section className="hero"><div className="wrap howhero">
+  <div>
+   <p className="kicker">${I(['あそびかた','Cách chơi'])}</p>
+   <h1>${L('あなたのチームは、飲み会の幹事です。','Đội của bạn là ban tổ chức một buổi tiệc.')}</h1>
+   <p className="hint" style=${{fontSize:'16px'}}>${P(['主賓をよろこばせる会を、予算の中で、期限までに準備します。本物の店は予約しません。でも、判断は本物です。','Chuẩn bị buổi tiệc làm khách mời vui, trong ngân sách, đúng hạn. Không đặt quán thật, nhưng quyết định là thật.'])}</p>
+   <div className="heromet"><${Button} type="primary" size="large" href="#all">${I(['全体の画面へ','Đến trang tổng quan'])}<//></div>
+  </div>
+  <${Pic} k="g-kanpai" alt="乾杯するチーム"/>
+ </div></section>
+ <div className="wrap page">
+  <div className="sech"><h2>${P(['遊びかたは3つだけ','Chỉ có 3 bước'])}</h2></div>
+  <div className="three">
+   <div className="st"><span className="n">1</span><${Pic} k="h-open"/><b>${P(['自分のチームのページを開く','Mở trang của đội mình'])}</b><span className="note">${P(['画面の上の帯で、チーム名を押します。全部で4チームあります','Bấm tên đội ở thanh trên cùng. Có 4 đội'])}</span></div>
+   <div className="st"><span className="n">2</span><${Pic} k="h-ask"/><b>${P(['「いまやること」を1つだけやる','Làm 1 việc trong “Việc cần làm bây giờ”'])}</b><span className="note">${P(['ページのいちばん上の太い枠です。ターンごとに中身が変わります','Khung đậm trên cùng trang. Nội dung đổi theo từng lượt'])}</span></div>
+   <div className="st"><span className="n">3</span><${Pic} k="g-call"/><b>${P(['投稿して、返事を待つ','Đăng bài và chờ trả lời'])}</b><span className="note">${P(['部長や同僚（どちらも講師）の返事は、右の「チームの記録」に出ます','Trả lời của trưởng phòng hoặc đồng nghiệp (đều là giảng viên) hiện ở “Nhật ký của đội” bên phải'])}</span></div>
+  </div>
+
+  <div className="sech sec"><h2>${P(['ターンの流れ','Diễn biến các lượt'])}</h2><span className="note">${P(['講師がターンを進めます。画面上の帯に「いまここ」が出ます','Giảng viên chuyển lượt. Thanh trên cùng hiện “Đang ở đây”'])}</span></div>
+  <div className="flow">${TURNS.map((tn,i)=>html`<div className="tr" key=${tn.code}>
+   <${Pic} k=${MISSION[i].img}/>
+   <div><${Space} wrap><${Tag} color="#0f2044">${tn.code}<//><${Tag}>${tx(tn.t)}<//><${Tag}>${tx(['目安','Khoảng'])} ${tn.min}${tx(['分',' phút'])}<//>${tn.fmt?html`<${Tag} color="geekblue">${tx(FMT[tn.fmt])}<//>`:null}<//>
+   <h3 style=${{fontSize:'19px',fontWeight:800,marginTop:'6px'}}>${P(MISSION[i].t)}</h3>
+   <${HowSteps} items=${MISSION[i].how}/></div></div>`)}</div>
+
+  <div className="sech sec"><h2>${P(['画面の見かた','Cách đọc màn hình'])}</h2></div>
+  <div className="mock">
+   <div className="bx main"><span className="lbl">${tx(['ここだけ見ればOK','Chỉ cần nhìn chỗ này'])}</span><b>${P(['いまやること','Việc cần làm bây giờ'])}</b><p className="note">${P(['ターンのやることと、入力欄と、投稿ボタンがここにまとまっています','Việc của lượt, ô nhập và nút đăng đều ở đây'])}</p></div>
+   <div className="bx"><span className="lbl" style=${{background:'#0f2044'}}>${tx(['返事はここ','Trả lời ở đây'])}</span><b>${P(['チームの記録','Nhật ký của đội'])}</b><p className="note">${P(['投稿と、講師からの返事が新しい順に並びます','Bài đăng và trả lời của giảng viên, mới nhất ở trên'])}</p></div>
+   <div className="bx"><span className="lbl" style=${{background:'#6b7280'}}>${tx(['数字の確認','Xem số liệu'])}</span><b>${P(['予算オーバー度・予備・キャンセル料','Mức vượt, dự phòng, phí hủy'])}</b><p className="note">${P(['入力すると自動で計算されます','Tự tính khi nhập'])}</p></div>
+   <div className="bx"><span className="lbl" style=${{background:'#6b7280'}}>${tx(['くわしく','Chi tiết'])}</span><b>${P(['計画の詳細','Chi tiết kế hoạch'])}</b><p className="note">${P(['予算の内訳や見こみ日数を細かく直したい人向け。開かなくても遊べます','Cho ai muốn sửa chi tiết ngân sách, số ngày. Không mở cũng chơi được'])}</p></div>
+  </div>
+
+  <div className="sech sec"><h2>${P(['ルールは3つ','3 luật chơi'])}</h2></div>
+  <div className="rules">
+   <div className="rule"><span className="num">1</span><div>${P(['同僚（講師）への質問は、チームごとに3回まで','Mỗi đội hỏi đồng nghiệp (giảng viên) tối đa 3 lần'])}</div></div>
+   <div className="rule"><span className="num">2</span><div>${P(['部長への相談は、期限の前なら選択肢がもらえる。期限のあとは同情だけ','Bàn với trưởng phòng trước hạn thì có phương án. Sau hạn chỉ có sự cảm thông'])}</div></div>
+   <div className="rule"><span className="num">3</span><div>${P(['点数はつけない。楽しく、Day1の道具を試す場','Không chấm điểm. Đây là nơi vui vẻ thử công cụ của Day1'])}</div></div>
+  </div>
+
+  <div className="sech sec"><h2>${P(['よく出ることば','Từ hay gặp'])}</h2></div>
+  <div className="gl">${glossary.map(([a,b],i)=>html`<div className="g" key=${i}><b>${P(a)}</b><p className="note" style=${{marginTop:'4px'}}>${P(b)}</p></div>`)}</div>
+
+  <div className="sech sec"><h2>${P(['困ったとき','Khi gặp khó'])}</h2></div>
+  <${Collapse} items=${faq.map(([q,a],i)=>({key:String(i),label:html`<b>${I(q)}</b>`,children:html`<p>${P(a)}</p>`}))}/>
+
+  <div className="sech sec"><h2>${P(['講師（部長・同僚）がすること','Giảng viên làm gì'])}</h2></div>
+  <${Card}><p>${P(['URLの最後に #host を付けて開き、Googleでログインします。ターンを進める、タイマーを動かす、トラブルカードを配る、質問と相談に返事する、の4つです。最後に各チームへ主賓としてひとこと感想を書きます。','Mở URL có #host ở cuối và đăng nhập Google. Chuyển lượt, chạy hẹn giờ, phát thẻ sự cố, trả lời câu hỏi và đề nghị. Cuối cùng viết một lời nhận xét cho mỗi đội với vai khách mời.'])}</p><//>
+ </div></div>`;
 }
 
 /* ---------- 全体 ---------- */
-function allHTML(){
- const g=G(),tn=TURNS[g.turn]||TURNS[0];
+function Overview(){
+ const g=G(),m=MISSION[g.turn]||MISSION[0],tn=TURNS[g.turn]||TURNS[0];
  const dealtNow=(g.dealt||[]).filter(c=>c.turn===g.turn);
- const track=[1,2,3,4].map(n=>`<div class="stop ${g.turn===n?'on':g.turn>n?'done':''}"><i></i><b>${TURNS[n].code}</b>${P(DAYL[TURNS[n].d])}</div>`).join('');
- let h=`<section class="band hero"><div class="wrap hero-in"><div>
- <p class="eyebrow">${tn.code}${tn.fmt?'｜'+I(FMT[tn.fmt]):''}</p><h1>${P(tn.t)}</h1>
- <ol class="steps">${tn.steps.map((s,i)=>`<li data-key="st-${g.turn}-${i}"><div>${P(s)}</div></li>`).join('')}</ol></div>
- <div>${g.timer?`<p class="small">${I(['のこり時間','Thời gian còn lại'])}</p><div class="bigclock" data-clock>--:--</div>`:''}<p class="small" style="opacity:.8">${I(['このターンの目安','Thời lượng dự kiến của lượt'])} ${tn.min}${tx(['分',' phút'])}</p></div></div>
- <div class="wrap"><div class="track">${track}</div></div></section>`;
- if(g.turn===0)h+=`<section class="band"><div class="wrap grid2"><div class="card sec"><h2>${P(['今日のルール','Luật hôm nay'])}</h2><div class="rules">
- <p>${P(['今日は全員が幹事団です。本物の店は予約しません。判断は本物です。','Hôm nay mọi người là ban tổ chức. Không đặt quán thật, nhưng quyết định là thật.'])}</p>
- <p>${P(['主賓をよく知る同僚（講師）に、チームごとに3回まで質問できます。','Mỗi đội được hỏi đồng nghiệp hiểu rõ khách mời (giảng viên) tối đa 3 lần.'])}</p>
- <p>${P(['部長（これも講師）は予算を持っています。期限の前に相談すれば選択肢を出します。期限のあとは、同情しか出せません。','Trưởng phòng (cũng là giảng viên) giữ ngân sách. Bàn trước hạn thì có phương án. Sau hạn thì chỉ còn sự cảm thông.'])}</p>
- <p>${P(['点数は場を盛りあげる道具です。研修の評価には使いません。','Điểm chỉ để không khí vui hơn, không dùng để đánh giá khóa học.'])}</p></div></div>
- <div class="card sec"><h2>${P(['Day1の3つのフォーマットを、ここで使う','Dùng 3 khuôn mẫu của Day1 ở đây'])}</h2>
- ${[[1,'T1'],[2,'T2'],[3,'T3']].map(([n,c])=>`<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="pill p0">${c}</span><div>${P(FMT[n])}</div></div>`).join('')}
- <p class="note">${P(['判定値＝支出の見こみ（使った額＋これから使う額）÷計画の支出。1.1以下なら継続し、1.2以下なら原因と対策を記録し、1.2を超えたら再策定して部長と協議する。','Giá trị đánh giá = chi dự kiến (đã chi + sẽ chi) ÷ chi kế hoạch. ≤1,1 thì tiếp tục; ≤1,2 thì ghi nguyên nhân và đối sách; >1,2 thì lập lại kế hoạch, bàn với trưởng phòng.'])}</p></div></div></section>`;
- if(dealtNow.length)h+=`<section class="band" style="padding-bottom:0"><div class="wrap sec"><h2>${P(['このターンのトラブルカード','Thẻ sự cố lượt này'])}</h2><div class="grid2">${dealtNow.map(cardHTML).join('')}</div></div></section>`;
- if(g.showScores)h+=scoresHTML();
- h+=`<section class="band"><div class="wrap sec"><div class="sech"><h2>${P(['4チームの状況','Tình hình 4 đội'])}</h2></div><div class="grid4">${TEAMS.map(tileHTML).join('')}</div></div></section>`;
- h+=`<section class="band" style="padding-top:0"><div class="wrap sec"><div class="sech"><h2>${P(['期限ボード','Bảng hạn chót'])}</h2><p class="note">${I(['今店を変えると発生するキャンセル料を示す。期限の前に相談すれば、選択肢が残る','Phí hủy nếu đổi quán lúc này. Bàn trước hạn thì vẫn còn phương án'])}</p></div>${feeBoard()}</div></section>`;
  const works=POSTS.filter(p=>p.kind==='WORK');
- if(g.turn===5&&works.length)h+=`<section class="band" style="padding-top:0"><div class="wrap sec"><h2>${P(['ふりかえりを仕事へ','Mang bài học về công việc'])}</h2><div class="grid2">${works.slice().reverse().map(p=>postHTML(p)).join('')}</div></div></section>`;
- const feed=POSTS.filter(p=>p.kind!=='WORK').slice().reverse().slice(0,40);
- h+=`<section class="band" style="padding-top:0"><div class="wrap sec"><h2>${P(['投稿','Bài đăng'])}</h2>${feed.length?`<div class="feed">${feed.map(p=>postHTML(p)).join('')}</div>`:`<div class="empty">${P(['まだ投稿はありません。T1で、各チームが同僚への質問から始めます。','Chưa có bài đăng. Ở T1, các đội bắt đầu bằng câu hỏi cho đồng nghiệp.'])}</div>`}</div></section>`;
- return h;
+ const feed=POSTS.filter(p=>p.kind!=='WORK').slice().reverse().slice(0,30);
+ return html`<div>
+ <section className="hero"><div className="wrap heroin">
+  <${Pic} k=${m.img}/>
+  <div>
+   <${Space} wrap><${Tag} color="#d00a2c" style=${{fontSize:'14px',padding:'2px 10px'}}>${tn.code}｜${tx(tn.t)}<//><${Tag}>${tx(['目安','Khoảng'])} ${tn.min}${tx(['分',' phút'])}<//>${tn.fmt?html`<${Tag} color="geekblue">${tx(FMT[tn.fmt])}<//>`:null}<//>
+   <p className="kicker">${I(['いまやること','Việc cần làm bây giờ'])}</p>
+   <h1 className="mtitle">${P(m.t)}</h1>
+   <${HowSteps} items=${m.how}/>
+   <div className="heromet"><${Clock} big/></div>
+   <p className="kicker">${I(['自分のチームを選ぶ','Chọn đội của bạn'])}</p>
+   <div className="teampick">${TEAMS.map(t=>html`<a key=${t.id} className="pick" href=${'#'+t.id}><span dangerouslySetInnerHTML=${{__html:ICON[t.id]}}/><b>${t.name}</b><small>${tx(t.ev)}</small></a>`)}</div>
+  </div>
+ </div></section>
+ <div className="wrap page">
+  ${g.turn===0?html`<div className="guide"><${Tag} color="#d00a2c">${tx(['はじめての人へ','Lần đầu chơi'])}<//><span>${P(['遊びかたは「あそびかた」のページで2分で読めます','Đọc “Cách chơi” trong 2 phút'])}</span><${Button} size="small" href="#howto">${tx(['あそびかたを見る','Xem cách chơi'])}<//></div>`:null}
+  ${dealtNow.length?html`<div className="sec"><div className="sech"><h2>${P(['このターンのトラブルカード','Thẻ sự cố lượt này'])}</h2></div>${dealtNow.map(c=>html`<div key=${c.id+c.at}><${TroubleCard} c=${c}/><p className="note" style=${{margin:'-4px 0 10px 4px'}}>${tx(['対象','Đội'])}：${(c.teams||[]).map(x=>TEAM[x]?.name||x).join('、')}</p></div>`)}</div>`:null}
+  <div className="sec"><div className="sech"><h2>${P(['4チームのようす','Tình hình 4 đội'])}</h2></div>
+   <div className="grid4">${TEAMS.map(t=>html`<${TeamTile} key=${t.id} t=${t}/>`)}</div></div>
+  ${g.showScores?html`<div className="sec"><div className="sech"><h2>${P(['主賓からのひとこと','Lời của khách mời'])}</h2></div><div className="grid2">${TEAMS.map(t=>{const s=score(t.id);return html`<${Card} key=${t.id} size="small"><div className="tch"><span dangerouslySetInnerHTML=${{__html:ICON[t.id]}}/><b>${t.name}</b></div><p className="pb" style=${{fontSize:'16px'}}>${s.note||'…'}</p><//>`})}</div></div>`:null}
+  ${g.turn===5&&works.length?html`<div className="sec"><div className="sech"><h2>${P(['ふりかえりを仕事へ','Mang bài học về công việc'])}</h2></div><div className="grid2">${works.slice().reverse().map(p=>html`<${PostItem} key=${p.id} p=${p}/>`)}</div></div>`:null}
+  <div className="sec"><${Collapse} items=${[{key:'fb',label:html`<b>${I(['期限ボード：店を変えるとかかるお金','Bảng hạn: tiền mất khi đổi quán'])}</b>`,children:html`<${FeeBoard}/>`}]}/></div>
+  <div className="sec"><div className="sech"><h2>${P(['みんなの投稿','Bài đăng'])}</h2></div>${feed.length?html`<div className="feed">${feed.map(p=>html`<${PostItem} key=${p.id} p=${p} showTeam/>`)}</div>`:html`<${Empty} description=${tx(['まだ投稿はありません','Chưa có bài đăng'])}/>`}</div>
+ </div></div>`;
 }
-function tileHTML(t){
+function TeamTile({t}){
  const c=calc(t.id),rb=rBand(c.ratio),vb=vBand(c.rr),tm=c.tm;
  const st=POSTS.filter(p=>p.team===t.id&&p.kind==='STATUS').slice(-1)[0];
  const qn=POSTS.filter(p=>p.team===t.id&&p.kind==='Q').length;
- return `<a class="tile" href="#${t.id}" data-key="tile-${t.id}"><div class="tile-h"><span class="ico">${ICON[t.id]}</span><div><h3>${esc(t.name)}</h3>${I(t.ev)}</div></div>
- <div class="row" style="justify-content:space-between"><div><p class="muted small">${I(['判定値','Giá trị đánh giá'])}</p><p class="ratio ${rb!=null?'b'+rb:'muted'}">${c.ratio!=null?f2(c.ratio):'-'}</p></div>${st?(()=>{const k=[0,1,2].includes(+(st.f||{}).color)?+st.f.color:0;return`<span class="pill p${k}"><span class="dot bg${k}"></span>${esc(tx(COLORS[k]))}</span>`})():''}</div>
- <dl class="kv"><dt>${tx(['店','Quán'])}</dt><dd>${c.shop?esc(tx(c.shop.name)):'-'}</dd>
- <dt>${tx(['人数','Số người'])}</dt><dd class="${c.over?'b2':''}">${c.heads}${c.shop?' / '+c.shop.cap:''}</dd>
- <dt>${tx(['予備','Dự phòng'])}</dt><dd class="b${vb}">${yen(c.reserve)}（${pc(c.rr)}）</dd>
- <dt>${tx(['未確定','Chưa chốt'])}</dt><dd>${pc(c.undR)}</dd>
- <dt>${tx(['計画','Kế hoạch'])}</dt><dd>${tm.base?tx(['提出済み','Đã nộp'])+(num(tm.base.n)>1?' ×'+num(tm.base.n):''):tx(['未提出','Chưa nộp'])}</dd>
- <dt>${tx(['質問の残り','Câu hỏi còn'])}</dt><dd>${Math.max(0,3-qn)}</dd></dl></a>`;
+ const col=st?([0,1,2].includes(+(st.f||{}).color)?+st.f.color:0):null;
+ return html`<a href=${'#'+t.id} style=${{textDecoration:'none'}}><${Card} hoverable className="tcard">
+  <div className="tch"><span dangerouslySetInnerHTML=${{__html:ICON[t.id]}}/><div><b>${t.name}</b><div className="note">${tx(t.ev)}</div></div></div>
+  <div style=${{display:'flex',justifyContent:'space-between',alignItems:'flex-end',margin:'4px 0 8px'}}>
+   <div><div className="note">${tx(['オーバー度','Mức vượt'])}</div><div className=${'big '+(rb!=null?'b'+rb:'')} style=${rb==null?{color:'#c0c4cc'}:null}>${c.ratio!=null?f2(c.ratio):'-'}</div></div>
+   ${col!=null?html`<${Tag} color=${['blue','orange','red'][col]}>${tx(COLORS[col])}<//>`:null}
+  </div>
+  <dl className="kv"><dt>${tx(['店','Quán'])}</dt><dd>${c.shop?tx(c.shop.name):'-'}</dd>
+  <dt>${tx(['人数','Số người'])}</dt><dd className=${c.over?'b2':''}>${c.heads}${c.shop?' / '+c.shop.cap:''}</dd>
+  <dt>${tx(['予備','Dự phòng'])}</dt><dd className=${'b'+vb}>${yen(c.reserve)}（${pc(c.rr)}）</dd>
+  <dt>${tx(['計画','Kế hoạch'])}</dt><dd>${tm.base?tx(['提出済み','Đã nộp']):tx(['まだ','Chưa'])}</dd>
+  <dt>${tx(['質問の残り','Câu hỏi còn'])}</dt><dd>${Math.max(0,3-qn)}</dd></dl>
+ <//></a>`;
 }
-function scoresHTML(){
- const rows=TEAMS.map(t=>{const s=score(t.id);return{t,s,tot:num(s.host)+num(s.mission)+num(s.time)+num(s.plan)+num(s.report)}}).sort((a,b)=>b.tot-a.tot);
- const cat=[['host',['主賓','Khách mời'],25],['mission',['ミッション','Nhiệm vụ'],25],['time',['期限','Hạn'],20],['plan',['計画','Kế hoạch'],15],['report',['報告','Báo cáo'],15]];
- return `<section class="band" style="padding-bottom:0"><div class="wrap sec"><div class="sech"><h2>${P(['主賓のよろこび','Niềm vui của khách mời'])}</h2><p class="note">${I(['点数は場を盛りあげる道具です。研修の評価には使いません','Điểm chỉ để vui, không dùng để đánh giá'])}</p></div>
- <div class="grid4">${rows.map(({t,s,tot})=>`<div class="card sec" data-key="sc-${t.id}"><div class="tile-h"><span class="ico">${ICON[t.id]}</span><h3>${esc(t.name)}</h3><p class="big" style="margin-left:auto">${tot}</p></div><div class="sbar"><i style="width:${Math.max(0,Math.min(100,tot))}%"></i></div>
- <dl class="kv">${cat.map(([k,l,m])=>`<dt>${tx(l)}</dt><dd>${num(s[k])} / ${m}</dd>`).join('')}</dl>${s.note?`<p class="pb">${esc(s.note)}</p>`:''}</div>`).join('')}</div></div></section>`;
-}
-
-/* ---------- team ---------- */
-function teamHTML(id){
- const t=TEAM[id],c=calc(id),tm=c.tm,g=G(),rb=rBand(c.ratio),vb=vBand(c.rr),dis=ro||canW===false||!db?'disabled':'',roN=ro||canW===false;
- const meters=`<div class="meters">
- <div class="meter key"><span class="lab">${I(['判定値（支出の見こみ÷計画の支出）','Giá trị đánh giá (chi dự kiến ÷ chi kế hoạch)'])}</span><span class="val ${rb!=null?'b'+rb:'muted'}">${c.ratio!=null?f2(c.ratio):'-'}</span><span class="act ${rb!=null?'b'+rb:'muted'}">${rb!=null?I(RB[rb]):I(['計画の提出後に表示する','Hiện sau khi nộp kế hoạch'])}</span></div>
- <div class="meter"><span class="lab">${I(['予備（予算−支出）','Dự phòng (ngân sách − chi)'])}</span><span class="val b${vb}">${yen(c.reserve)}</span><span class="act b${vb}">${pc(c.rr)}｜${I(VB[vb])}</span></div>
- <div class="meter"><span class="lab">${I(['1人あたりの支出','Chi mỗi người'])}</span><span class="val">${yen(c.perHead)}</span><span class="act muted">${I(['会費','Phí'])} ${yen(c.fee)}</span></div>
- <div class="meter"><span class="lab">${I(['未確定の割合','Tỉ lệ chưa chốt'])}</span><span class="val ${c.undR>0.1?'b2':''}">${pc(c.undR)}</span><span class="act muted">${c.und} / ${c.heads}</span></div>
- <div class="meter"><span class="lab">${I(['今店を変えたときのキャンセル料','Phí hủy nếu đổi quán bây giờ'])}</span><span class="val ${c.feeNow?'b2':''}">${c.shop?c.feeNow+'%':'-'}</span><span class="act muted">${c.shop?esc(tx(c.shop.line)):I(['店が未定','Chưa chọn quán'])}</span></div></div>`;
- const head=`<section class="band" style="padding-bottom:10px"><div class="wrap"><div class="thead"><span class="ico">${ICON[id]}</span><div>
- <p class="eyebrow">${esc(t.name)}</p><h1>${P(t.ev)}</h1>
- <div class="grid2" style="margin-top:12px;gap:8px 20px">
- <div><p class="muted small">${I(['主賓','Khách mời'])}</p><p style="font-weight:700">${P(t.guest)}</p></div>
- <div><p class="muted small">${I(['日時','Thời gian'])}</p><p style="font-weight:700">${P(t.when)}</p></div>
- <div><p class="muted small">${I(['ミッション','Nhiệm vụ'])}</p><p style="font-weight:700">${P(t.mission)}</p></div>
- <div><p class="muted small">${I(['最初の人数と会費','Số người và phí ban đầu'])}</p><p style="font-weight:700">${t.heads}${tx(['名',' người'])} × ${yen(t.fee)}</p></div></div></div></div>
- ${meters}${roN?`<p class="ro" style="margin-top:12px">${I(['書きこみができない状態です。再読みこみしても直らない場合は、講師に知らせてください','Hiện không ghi được. Nếu tải lại trang vẫn không được, hãy báo giảng viên'])}</p>`:''}</div></section>`;
- return head+`<section class="band" style="padding-top:12px"><div class="wrap cols"><div class="sec">${shopSec(id,c,dis)}${taskSec(id,c,dis)}${roleSec(id,c,dis)}${critSec(id,c,dis)}${checkSec(id,c,dis)}</div><aside class="side">${sidePanel(id,c,dis)}</aside></div></section>`;
-}
-function shopSec(id,c,dis){
- const tm=c.tm,g=G(),ask=shopAsk[id];
- const tot=Math.max(c.budget,c.spend)||1,w=v=>Math.max(0,v/tot*100);
- const seg=(cls,v,l)=>v>0?`<div class="${cls}" style="width:${w(v)}%" title="${esc(l)}">${w(v)>9?esc(l):''}</div>`:'';
- let askH='';
- if(ask&&SHOP[ask]&&c.shop){const amt=c.feeNow/100*c.shop.price*c.heads;askH=`<div class="ask" data-key="ask-${id}"><p style="font-weight:700">${P([`今店を変えると、${c.shop.name[0]}のキャンセル料${c.feeNow}%（${yen(amt)}）が支出に加わります。変更しますか。`,`Nếu đổi quán bây giờ, phí hủy ${c.feeNow}% của ${c.shop.name[1]} (${yen(amt)}) sẽ cộng vào chi. Vẫn đổi chứ?`])}</p><div class="row"><button class="btn red sm" data-act="shopyes" data-t="${id}">${I(['変更する','Đổi'])}</button><button class="btn ghost sm" data-act="shopno" data-t="${id}">${I(['やめる','Thôi'])}</button></div></div>`}
- return `<div class="card sec" data-key="sec-shop"><div class="sech"><h2>${P(['店と予算','Quán và ngân sách'])}</h2><span class="fmt">MoSCoW</span></div>
- <div class="shops">${SHOPS.map(s=>`<button class="shop" data-act="shop" data-t="${id}" data-v="${s.id}" aria-pressed="${tm.shop===s.id}" ${dis}><div class="sn"><b>${I(s.name)}</b><span class="pr">${yen(s.price)}</span></div><span class="ft">${I(['定員','Sức chứa'])} ${s.cap}｜${P(s.feat)}</span><span class="ft muted">${P(s.line)}</span><div class="minifee">${[1,2,3,4].map(n=>{const p=s.fee(TURNS[n].d);return`<span class="${feeCls(p)} ${g.turn===n?'on':''}">${TURNS[n].code} ${p?p+'%':'0'}</span>`}).join('')}</div></button>`).join('')}</div>
- ${askH}${c.over?`<p class="pill p2">${I([`定員${c.shop.cap}名を${c.heads-c.shop.cap}名超えています`,`Vượt sức chứa ${c.shop.cap} người ${c.heads-c.shop.cap} người`])}</p>`:''}
- <div class="nums">${[['heads',['参加人数','Số người tham dự']],['undecided',['うち未確定','Trong đó chưa chốt']],['fee',['会費（1人）','Phí mỗi người']],['subsidy',['部長の補助','Hỗ trợ của trưởng phòng']]].map(([k,l])=>`<label class="f">${P(l)}<input type="number" inputmode="numeric" min="0" step="${k==='heads'||k==='undecided'?1:500}" data-t="${id}" data-k="${k}" value="${esc(num(tm[k]))}" ${dis}></label>`).join('')}</div>
- <div class="lhead"><span class="ln">${I(['項目','Hạng mục'])}</span><span>${I(['金額','Số tiền'])}</span><span>${I(['区分','Phân loại'])}</span><span></span></div>
- <div class="lrow" data-key="line-shop"><div class="ln"><input readonly value="${esc(c.shop?tx(['店の料金','Tiền quán'])+'（'+c.heads+' × '+yen(c.shop.price)+'）':tx(['店の料金（店を選ぶと自動で入る）','Tiền quán (tự điền khi chọn quán)']))}"></div><input readonly type="text" value="${esc(yen(c.shopCost))}" style="text-align:right"><input readonly value="Must"><span></span></div>
- ${c.lines.map(l=>`<div class="lrow" data-key="line-${esc(l.id)}"><div class="ln"><input data-t="${id}" data-k="lines.${esc(l.id)}.label" data-fk="${id}-l-${esc(l.id)}" value="${esc(l.label)}" placeholder="${esc(tx(['例：送別の品','VD: Quà chia tay']))}" ${dis}></div><input type="number" inputmode="numeric" min="0" step="500" data-t="${id}" data-k="lines.${esc(l.id)}.amt" value="${esc(num(l.amt))}" ${dis}><select data-t="${id}" data-k="lines.${esc(l.id)}.tag" ${dis}>${['M','S','C'].map(k=>`<option value="${k}" ${l.tag===k?'selected':''}>${{M:'Must',S:'Should',C:'Could'}[k]}</option>`).join('')}</select><button class="x" data-act="delline" data-t="${id}" data-v="${esc(l.id)}" aria-label="delete" ${dis}>×</button></div>`).join('')}
- ${c.fees.map(f=>`<div class="lrow" data-key="fee-${esc(f.id)}"><div class="ln"><input readonly value="${esc(tx(['キャンセル料','Phí hủy'])+'：'+tx(SHOP[f.shop]?.name||[f.shop,f.shop])+' '+num(f.pct)+'%（'+(TURNS[f.turn]?.code||'')+'）')}"></div><input readonly value="${esc(yen(num(f.amt)))}" style="text-align:right"><input readonly value="${esc(tx(['確定','Đã phát sinh']))}"><span></span></div>`).join('')}
- <div class="row"><button class="btn ghost sm" data-act="addline" data-t="${id}" ${dis}>${I(['＋ 行を追加','+ Thêm dòng'])}</button></div>
- <label class="f">${P(["Won't（今回はやらない、会費の対象外にするもの）","Won't (lần này không làm, ngoài phí)"])}<input data-t="${id}" data-k="wont" value="${esc(c.tm.wont)}" placeholder="${esc(tx(['例：二次会','VD: Tăng hai']))}" ${dis}></label>
- <div class="stack" aria-label="budget">${seg('sM',c.tag.M,'Must')}${seg('sS',c.tag.S,'Should')}${seg('sC',c.tag.C,'Could')}${seg('sF',c.feeSum,tx(['キャンセル料','Phí hủy']))}${c.reserve>=0?seg('sR',c.reserve,tx(['予備','Dự phòng'])):seg('sD',-c.reserve,tx(['赤字','Thâm hụt']))}</div>
- <div class="nums"><div><p class="muted small">${I(['予算（人数×会費＋補助）','Ngân sách (người × phí + hỗ trợ)'])}</p><p class="big" style="font-size:26px">${yen(c.budget)}</p></div><div><p class="muted small">${I(['支出の見こみ','Chi dự kiến'])}</p><p class="big" style="font-size:26px">${yen(c.spend)}</p></div><div><p class="muted small">${I(['予備','Dự phòng'])}</p><p class="big b${vBand(c.rr)}" style="font-size:26px">${yen(c.reserve)}</p></div><div><p class="muted small">${I(['計画の支出','Chi kế hoạch'])}</p><p class="big muted" style="font-size:26px">${c.tm.base?yen(num(c.tm.base.spend)):'-'}</p></div></div></div>`;
-}
-function taskSec(id,c,dis){
- const roleOpt=v=>`<option value="" ${!v?'selected':''}>${esc(tx(['担当','Phụ trách']))}</option>`+ROLES.map(r=>`<option value="${r.k}" ${v===r.k?'selected':''}>${esc(tx(r.t))}</option>`).join('');
- const gap=c.ev-c.mo;
- return `<div class="card sec" data-key="sec-task"><div class="sech"><h2>${P(['作業と三点見積','Công việc và ước tính ba điểm'])}</h2><span class="fmt">WBS</span></div>
- <p class="note">${I(['期待値＝（楽観＋4×最頻＋悲観）÷6。単位は営業日とする。準備・確認・管理の作業は漏れやすい','Kỳ vọng = (lạc quan + 4 × thường gặp + bi quan) ÷ 6, đơn vị ngày làm việc. Việc chuẩn bị, xác nhận, quản lý hay bị sót'])}</p>
- <div class="thd"><span class="tn">${I(['作業','Công việc'])}</span><span>${I(['担当','Phụ trách'])}</span><span>${I(['楽観','LQ'])}</span><span>${I(['最頻','TG'])}</span><span>${I(['悲観','BQ'])}</span><span style="text-align:right">${I(['期待値','KV'])}</span><span></span></div>
- ${c.tasks.map(x=>`<div class="trow" data-key="task-${esc(x.id)}"><div class="tn"><input data-t="${id}" data-k="tasks.${esc(x.id)}.name" data-fk="${id}-t-${esc(x.id)}" value="${esc(x.name)}" placeholder="${esc(tx(['例：アレルギーの確認','VD: Xác nhận dị ứng']))}" ${dis}></div><select data-t="${id}" data-k="tasks.${esc(x.id)}.owner" aria-label="owner" ${dis}>${roleOpt(x.owner)}</select>${['o','m','p'].map(k=>`<input type="number" inputmode="decimal" min="0" step="1" data-t="${id}" data-k="tasks.${esc(x.id)}.${k}" value="${esc(x[k]===''||x[k]==null?'':num(x[k]))}" aria-label="${k}" ${dis}>`).join('')}<span class="ev">${f1(x._ev)}</span><button class="x" data-act="deltask" data-t="${id}" data-v="${esc(x.id)}" aria-label="delete" ${dis}>×</button></div>`).join('')}
- <div class="row"><button class="btn ghost sm" data-act="addtask" data-t="${id}" ${dis}>${I(['＋ 作業を追加','+ Thêm công việc'])}</button></div>
- <div class="nums"><div><p class="muted small">${I(['最頻値の合計','Tổng thường gặp'])}</p><p class="big" style="font-size:26px">${f1(c.mo)}${tx(['日','ng'])}</p></div><div><p class="muted small">${I(['期待値の合計','Tổng kỳ vọng'])}</p><p class="big" style="font-size:26px">${f1(c.ev)}${tx(['日','ng'])}</p></div><div><p class="muted small">${I(['最頻値で約束したときの不足','Thiếu nếu cam kết theo thường gặp'])}</p><p class="big ${gap>0.05?'b2':''}" style="font-size:26px">${f1(gap)}${tx(['日','ng'])}</p></div></div>
- <div class="sec" style="gap:6px"><p class="muted small">${I(['役割ごとの負荷（期待値の合計。3週間は15営業日）','Tải theo vai trò (tổng kỳ vọng; 3 tuần = 15 ngày làm việc)'])}</p><div class="loads">${ROLES.map(r=>{const v=c.load[r.k];return`<div class="load" data-key="ld-${r.k}"><span class="small">${P(r.s||r.t)}</span><span class="tr"><i class="${v>15?'over':''}" style="width:${Math.min(100,v/15*100)}%"></i></span><b class="${v>15?'b2':''}">${f1(v)} / 15</b></div>`}).join('')}</div></div></div>`;
-}
-function roleSec(id,c,dis){
- return `<div class="card sec" data-key="sec-role"><div class="sech"><h2>${P(['役割','Vai trò'])}</h2></div>
- <p class="note">${I(['名前はニックネームでよい。幹事長が抜けても回るように、補佐を決める','Có thể dùng biệt danh. Chọn phó ban để công việc vẫn chạy khi trưởng ban vắng'])}</p>
- <div class="grid2" style="gap:10px">${ROLES.map(r=>`<label class="f">${P(r.t)}<input data-t="${id}" data-k="roles.${r.k}" value="${esc(c.tm.roles?.[r.k]||'')}" ${dis}></label>`).join('')}</div></div>`;
-}
-function critSec(id,c,dis){
- return `<div class="card sec" data-key="sec-crit"><div class="sech"><h2>${P(['成功条件','Điều kiện thành công'])}</h2><span class="fmt">${I(['受入基準','Tiêu chí nghiệm thu'])}</span></div>
- <p class="note">${I(['主賓と部長が「成功だった」と言える条件を書く。同僚への質問で確かめる','Viết điều kiện để khách mời và trưởng phòng nói “thành công”. Kiểm chứng bằng câu hỏi cho đồng nghiệp'])}</p>
- ${['c1','c2','c3'].map((k,i)=>`<label class="f">${tx(['条件','Điều kiện'])} ${i+1}<input data-t="${id}" data-k="crit.${k}" value="${esc(c.tm.crit?.[k]||'')}" placeholder="${esc(i===0?tx(['例：主賓が食べられる料理だけを出す','VD: Chỉ phục vụ món khách mời ăn được']):'')}" ${dis}></label>`).join('')}</div>`;
-}
-function checkSec(id,c,dis){
- const ck=checks(id,c),ok=ck.filter(x=>x.ok).length,tm=c.tm,rb=rBand(c.ratio);
- let lastG=0;
- const list=ck.map((x,i)=>{const g=x.g!==lastG?`<p class="grp" data-key="g-${x.g}">${I(GRP[x.g])}</p>`:'';lastG=x.g;return g+`<div class="chk" data-key="ck-${i}"><span class="yn ${x.ok?'y':'n'}">${x.ok?tx(['はい','Có']):tx(['いいえ','Chưa'])}</span><span class="small">${P(x.t)}</span></div>`}).join('');
- return `<div class="card sec" data-key="sec-check"><div class="sech"><h2>${P(['点検と提出','Kiểm tra và nộp'])}</h2><span class="fmt">${I(FMT[1])}</span></div>
- <p class="note">${I(['判定は入力から自動で決まる。いいえが残っていても提出できる','Kết quả tự động theo dữ liệu nhập. Vẫn nộp được khi còn “Chưa”'])}</p>
- <div>${list}</div>
- <div class="row"><span class="pill ${ok===7?'p0':''}">${ok} / 7 ${tx(['はい','Có'])}</span>
- ${tm.base?`<span class="pill p0">${I(['提出済み','Đã nộp'])} ${esc(TURNS[tm.base.turn]?.code||'')}${num(tm.base.n)>1?' ×'+num(tm.base.n):''}</span><button class="btn ${rb===2?'red':'ghost'} sm" data-act="plan" data-t="${id}" ${dis||busy['plan'+id]?'disabled':''}>${I(['再計画する（今の支出を新しい計画にする）','Lập lại kế hoạch (lấy chi hiện tại làm kế hoạch mới)'])}</button>`:`<button class="btn" data-act="plan" data-t="${id}" ${dis||busy['plan'+id]?'disabled':''}>${I(['計画を提出する','Nộp kế hoạch'])}</button>`}</div>
- ${tm.base&&rb===2?`<p class="note b2">${I(['判定値が1.2を超えた。再計画の前に、ESCALATEで部長と協議する','Giá trị vượt 1,2. Trước khi lập lại kế hoạch, hãy ESCALATE để bàn với trưởng phòng'])}</p>`:''}</div>`;
-}
-function sidePanel(id,c,dis){
- const g=G(),tn=TURNS[g.turn]||TURNS[0],mine=(g.dealt||[]).filter(x=>(x.teams||[]).includes(id)).slice().reverse();
- const k=ktab[id]||REC[g.turn]||'STATUS',d=(draft[id]??={})[k]??={},qn=POSTS.filter(p=>p.team===id&&p.kind==='Q').length;
- const kinds=['STATUS','ESC','Q','FINAL','WORK'];
- const fld=(key,l,ph,area)=>`<label class="f">${P(l)}${area?`<textarea data-d="${id}|${k}|${key}" placeholder="${esc(ph?tx(ph):'')}" ${dis}>${esc(d[key]||'')}</textarea>`:`<input data-d="${id}|${k}|${key}" value="${esc(d[key]||'')}" placeholder="${esc(ph?tx(ph):'')}" ${dis}>`}</label>`;
- let form='';
- if(k==='STATUS'){const col=d.color;form=`<div class="colors" role="group">${COLORS.map((x,i)=>`<button data-act="color" data-t="${id}" data-v="${i}" aria-pressed="${String(col)===String(i)}" ${dis}><span class="dot bg${i}"></span>${I(x)}</button>`).join('')}</div>
- <div class="hints"><span class="pill">${tx(['判定値','Giá trị'])} ${c.ratio!=null?f2(c.ratio):'-'}</span><span class="pill">${tx(['予備','Dự phòng'])} ${pc(c.rr)}</span><span class="pill ${c.undR>0.1?'p2':''}">${tx(['未確定','Chưa chốt'])} ${pc(c.undR)}</span></div>
- ${fld('act',['このターンにしたこと（1行）','Việc đã làm trong lượt này (1 dòng)'],['例：店をビアホールCに変更し、人数を22名で確定した','VD: Đổi sang Bia hơi C, chốt 22 người'])}`}
- if(k==='ESC'){const two=String(d.a||'').trim()&&String(d.b||'').trim(),tz=/JST|ICT|日本時間|ベトナム時間|giờ/i.test(d.req||'');form=`<p class="note">${I(FMT[3])}</p>
- ${fld('sit',['状況','Tình hình'],['例：参加が22名になり、居酒屋Aの定員20名を超えた','VD: Số người lên 22, vượt sức chứa 20 của Izakaya A'],1)}
- ${fld('imp',['影響','Tác động'],['例：このままでは2名が入れない。人数の確定は3日前','VD: 2 người sẽ không có chỗ. Chốt số người trước 3 ngày'])}
- ${fld('a',['案A','Phương án A'],['例：レストランBに変更する（補助¥8,000）','VD: Đổi sang Nhà hàng B (hỗ trợ ¥8.000)'])}
- ${fld('b',['案B','Phương án B'],['例：ビアホールCに変更する（予備内）','VD: Đổi sang Bia hơi C (trong dự phòng)'])}
- ${fld('req',['判断の依頼（いつまでに。時間帯も書く）','Đề nghị quyết định (hạn chót, ghi múi giờ)'],['例：明日10:00 JST（8:00 ICT）までに、AかBかを決めてください','VD: Xin quyết A hay B trước 10:00 JST (8:00 ICT) ngày mai'])}
- <div class="hints"><span class="pill ${two?'p0':''}">${two?'✓':'·'} ${tx(['2案以上','≥2 phương án'])}</span><span class="pill ${tz?'p0':''}">${tz?'✓':'·'} ${tx(['期限に時間帯','Hạn có múi giờ'])}</span><span class="pill ${c.feeNow?'p2':'p0'}">${c.shop?(c.feeNow?tx(['キャンセル料の線を越えている','Đã qua mốc phí hủy']):tx(['まだ期限の前','Vẫn trước hạn'])):tx(['店が未定','Chưa chọn quán'])}</span></div>`}
- if(k==='Q')form=`<p class="note">${I([`同僚（講師）に、主賓のことを聞く。質問できるのは、あと${Math.max(0,3-qn)}回`,`Hỏi đồng nghiệp (giảng viên) về khách mời. Còn ${Math.max(0,3-qn)} lần`])}</p>${fld('q',['質問','Câu hỏi'],['例：主賓が苦手な食べものはありますか','VD: Khách mời có món nào không ăn được không?'],1)}`;
- if(k==='FINAL')form=`${fld('flow',['当夜の段取り（乾杯から締めまで）','Trình tự đêm tiệc (từ nâng ly đến kết thúc)'],['例：19:00開始、19:30乾杯（主賓の到着後）、20:50締め','VD: 19:00 bắt đầu, 19:30 nâng ly (sau khi khách mời đến), 20:50 kết thúc'],1)}${fld('end',['解散時刻（終電の30分前まで）','Giờ giải tán (trước chuyến tàu cuối 30 phút)'],['例：21:00','VD: 21:00'])}`;
- if(k==='WORK'){const opts=[...new Set((g.dealt||[]).map(x=>x.id))];form=`<p class="note">${I(['1人1件投稿する。ゲームを自分の案件につなぐ','Mỗi người 1 bài. Nối trò chơi với dự án của mình'])}</p><label class="f">${P(['いちばん効いたトラブルカード','Thẻ sự cố tác động nhất'])}<select data-d="${id}|${k}|card" ${dis}><option value="" ${!d.card?'selected':''}>-</option>${opts.map(o=>`<option value="${esc(o)}" ${d.card===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>${fld('word',['自分の案件で、それに当たるもの（1語）','Điều tương ứng trong dự án của bạn (1 từ)'],['例：仕様変更','VD: Thay đổi yêu cầu'])}${fld('line',['自分の案件の確定期限を1つ','Một hạn chốt trong dự án của bạn'],['例：結合テスト開始の2営業日前','VD: 2 ngày làm việc trước kiểm thử tích hợp'])}`}
- const qlock=k==='Q'&&qn>=3;
- const thread=POSTS.filter(p=>p.team===id).slice().reverse();
- return `<div class="card sec" data-key="side-turn"><p class="eyebrow">${tn.code}${tn.fmt?'｜'+I(FMT[tn.fmt]):''}</p><h2>${P(tn.t)}</h2><ol class="steps" style="margin-top:4px">${tn.steps.map((s,i)=>`<li data-key="sst-${g.turn}-${i}"><div>${P(s)}</div></li>`).join('')}</ol></div>
- ${mine.length?`<div class="sec" data-key="side-cards"><h3>${P(['届いたトラブルカード','Thẻ sự cố đã nhận'])}</h3>${mine.map(cardHTML).join('')}</div>`:''}
- <div class="card sec" data-key="side-post"><h3>${P(['投稿する','Đăng bài'])}</h3>
- <div class="tabs" role="group">${kinds.map(x=>`<button data-act="ktab" data-t="${id}" data-v="${x}" aria-pressed="${x===k}" class="${x===REC[g.turn]?'rec':''}">${esc(tx(KIND[x]))}</button>`).join('')}</div>
- <div class="sec" data-key="form-${k}" style="gap:10px">${form}</div>
- <button class="btn" data-act="post" data-t="${id}" data-v="${k}" ${dis||qlock||busy['post'+id]?'disabled':''}>${qlock?I(['質問は3回まで使った','Đã dùng hết 3 câu hỏi']):I(['投稿する','Đăng'])}</button></div>
- <div class="sec" data-key="side-thread"><h3>${P(['このチームの投稿','Bài đăng của đội'])}</h3>${thread.length?`<div class="feed">${thread.map(p=>postHTML(p,false)).join('')}</div>`:`<div class="empty">${P(['まだ投稿はありません','Chưa có bài đăng'])}</div>`}</div>`;
-}
-
-/* ---------- 講師 ---------- */
-function hostHTML(){
+function FeeBoard(){
  const g=G();
- const turnB=TURNS.map((t,i)=>`<button data-act="turn" data-v="${i}" aria-pressed="${g.turn===i}"><b>${t.code}</b> ${I(t.t)}</button>`).join('');
- const cards=SEC?.cards||[];
- const dealtIds=new Set((g.dealt||[]).map(x=>x.id));
- const sel=c=>dealSel[c.id]??=new Set(c.target==='ALL'?TEAMS.map(t=>t.id):TEAM[c.target]?[c.target]:[]);
- const tsel=(cid,set,act)=>`<div class="tsel">${TEAMS.map(t=>`<label><input type="checkbox" data-act="${act}" data-c="${esc(cid)}" data-v="${t.id}" ${set.has?(set.has(t.id)?'checked':''):(set.includes(t.id)?'checked':'')}>${esc(t.id)}</label>`).join('')}</div>`;
- const cardList=!secLoaded?`<p class="note">${I(['読みこみ中','Đang tải'])}</p>`:!cards.length?`<div class="sec" data-key="secset" style="gap:8px"><p class="note">${I(['カードと隠し情報が未登録です。配布されたJSONを貼りつけて登録する。下の自由カードは登録なしで使える','Chưa có thẻ và thông tin ẩn. Dán JSON được cung cấp rồi đăng ký. Thẻ tự do bên dưới vẫn dùng được'])}</p><textarea data-secret="1" placeholder='{"hidden":{...},"cards":[...]}'>${esc(secretDraft)}</textarea><div class="row"><button class="btn sm" data-act="savesecret">${I(['登録する','Đăng ký'])}</button></div></div>`:cards.map(c=>`<div class="tc" data-key="hc-${esc(c.id)}"><div class="tid"><b>${esc(c.id)}</b><span class="muted small">${esc(TURNS[c.turn]?.code||'')}｜${esc(TEAM[c.target]?.name||(c.target==='ALL'?tx(['全チーム','Tất cả đội']):c.target))}</span>${dealtIds.has(c.id)?`<span class="pill p0">${I(['配布済み','Đã phát'])}</span>`:''}</div><p style="font-weight:700">${L(esc(c.ja),esc(c.vi))}</p><p class="note">${I(['期待する動き','Hành động mong đợi'])}：${esc(c.hint||'')}</p>${tsel(c.id,sel(c),'dealsel')}<div class="row"><button class="btn sm" data-act="deal" data-c="${esc(c.id)}">${I(['配る','Phát'])}</button></div></div>`).join('');
- const dealt=(g.dealt||[]).map((x,i)=>`<div class="row" data-key="dl-${i}-${esc(x.id)}" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px"><span class="small"><b>${esc(x.id)}</b> ${esc(TURNS[x.turn]?.code||'')}｜${(x.teams||[]).map(esc).join('、')}</span><button class="btn ghost sm" data-act="undeal" data-v="${i}">${I(['取りけす','Hủy'])}</button></div>`).join('');
- const inbox=POSTS.filter(p=>['Q','ESC','PLAN'].includes(p.kind)&&!REP[p.id]);
- const hid=SEC?.hidden||{};
- const inboxH=inbox.length?inbox.map(p=>{const s=p.snap||{},sug=p.kind==='ESC'?(s.fee?'sym':'opt'):p.kind==='PLAN'?'ok':'';
-  const hf=p.kind==='Q'?(hid[p.team]||[]).map((h,i)=>`<button class="btn ghost sm" data-act="tplhid" data-id="${esc(p.id)}" data-v="${i}">${esc(tx(h))}</button>`).join(''):'';
-  return `<div class="sec" data-key="ib-${esc(p.id)}" style="gap:8px;border-top:1px solid var(--line);padding-top:10px">${postHTML(p)}
-  <div class="row">${p.kind==='ESC'?`<button class="btn ${sug==='opt'?'':'ghost'} sm" data-act="tpl" data-id="${esc(p.id)}" data-v="opt">${I(['選択肢の返し','Trả lời có phương án'])}</button><button class="btn ${sug==='sym'?'':'ghost'} sm" data-act="tpl" data-id="${esc(p.id)}" data-v="sym">${I(['同情の返し','Trả lời cảm thông'])}</button><span class="pill ${s.fee?'p2':'p0'}">${s.fee?tx(['期限後','Sau hạn'])+' '+s.fee+'%':tx(['期限前','Trước hạn'])}</span>`:''}${p.kind==='PLAN'?`<button class="btn sm" data-act="tpl" data-id="${esc(p.id)}" data-v="ok">${I(['承認の返し','Phê duyệt'])}</button>`:''}${hf}</div>
-  <textarea data-r="${esc(p.id)}" placeholder="${esc(tx(['返答（日本語とベトナム語）','Trả lời (tiếng Nhật và tiếng Việt)']))}">${esc(rdraft[p.id]||'')}</textarea>
-  <div class="row"><button class="btn sm" data-act="reply" data-id="${esc(p.id)}" ${busy['r'+p.id]?'disabled':''}>${I(['返答する','Trả lời'])}</button></div></div>`}).join(''):`<div class="empty">${P(['返答待ちの投稿はありません','Không có bài chờ trả lời'])}</div>`;
- const cat=[['host',['主賓','Khách mời'],0,25],['mission',['ミッション','Nhiệm vụ'],0,25],['time',['期限','Hạn'],-10,20],['plan',['計画','Kế hoạch'],0,15],['report',['報告','Báo cáo'],-10,15]];
- const scoreH=TEAMS.map(t=>{const s=score(t.id),c=calc(t.id),tot=cat.reduce((a,[k])=>a+num(s[k]),0),ps=POSTS.filter(p=>p.team===t.id);
-  const names=c.tasks.map(x=>String(x.name||'')).join(' ');
-  const hk=[['食','ăn',/食|アレルギ|ăn|dị ứng/i],['精算','quyết toán',/精算|領収|quyết toán|hóa đơn/i],['引きつぎ','bàn giao',/引きつ|引継|引き継|bàn giao/i],['席次','chỗ ngồi',/席|受付|chỗ ngồi|lễ tân/i]].map(([a,b,re])=>`${re.test(names)?'✓':'·'}${tx([a,b])}`).join(' ');
-  const stc=ps.filter(p=>p.kind==='STATUS').length,esc0=ps.filter(p=>p.kind==='ESC'&&!(p.snap||{}).fee).length,esc1=ps.filter(p=>p.kind==='ESC'&&(p.snap||{}).fee).length;
-  return `<div class="card sec" data-key="hs-${t.id}"><div class="tile-h"><span class="ico">${ICON[t.id]}</span><h3>${esc(t.name)}</h3><p class="big" style="margin-left:auto;font-size:32px">${tot}</p></div>
-  <p class="note">${esc(tx(['計画','Kế hoạch']))}：${esc(hk)}｜${esc(tx(['予備','Dự phòng']))} ${c.tm.base?pc(num(c.tm.base.budget)?(num(c.tm.base.budget)-num(c.tm.base.spend))/num(c.tm.base.budget):0):'-'}<br>${esc(tx(['報告','Báo cáo']))}：STATUS ${stc}｜ESCALATE ${esc(tx(['期限前','trước hạn']))} ${esc0}・${esc(tx(['期限後','sau hạn']))} ${esc1}｜${esc(tx(['キャンセル料','Phí hủy']))} ${c.fees.length?yen(c.feeSum):'-'}</p>
-  <div class="score">${cat.map(([k,l,mn,mx])=>`<label class="f">${tx(l)} ${mx}<input type="number" min="${mn}" max="${mx}" step="1" data-s="${t.id}" data-k="${k}" value="${esc(num(s[k]))}"></label>`).join('')}</div>
-  <label class="f">${P(['講評（主賓になりきって一言）','Nhận xét (nói như khách mời)'])}<input data-s="${t.id}" data-k="note" value="${esc(s.note||'')}" placeholder="${esc(tx(['例：辛いもの好きの私に、しゃぶしゃぶの名店。気持ちはうれしい','VD: Tôi thích đồ cay mà lại đến quán shabu nổi tiếng. Vẫn vui vì tấm lòng']))}"></label></div>`}).join('');
- return `<section class="band" style="padding-bottom:0"><div class="wrap"><p class="ro">${I(['このタブには主賓の隠し情報が出る。画面共有は「全体」タブで行う','Tab này hiện thông tin ẩn về khách mời. Hãy chia sẻ màn hình bằng tab “Tổng quan”'])}</p></div></section><section class="band"><div class="wrap hostgrid">
- <div class="sec">
- <div class="card sec" data-key="h-turn"><div class="row" style="justify-content:space-between"><h2>${P(['ターンと時間','Lượt và thời gian'])}</h2><button class="btn ghost sm" data-act="logout">${I(['講師のログアウト','Đăng xuất'])}</button></div><div class="turnbtns">${turnB}</div>
- <div class="row"><span class="clock" data-clock style="color:var(--ind)">--:--</span>${[4,5,6,12].map(m=>`<button class="btn ghost sm" data-act="timer" data-v="${m}">${m}${tx(['分',' phút'])}</button>`).join('')}<button class="btn ghost sm" data-act="timer" data-v="0">${I(['止める','Dừng'])}</button></div>
- <div class="row"><button class="btn ${g.showScores?'':'ghost'} sm" data-act="showsc">${g.showScores?I(['採点を隠す','Ẩn điểm']):I(['採点を全体に表示する','Hiện điểm cho mọi người'])}</button></div></div>
- <div class="card sec" data-key="h-cards"><h2>${P(['トラブルカード','Thẻ sự cố'])}</h2>${cardList}
- <div class="tc" data-key="hc-free"><div class="tid"><b>FREE</b><span class="muted small">${I(['自由カード','Thẻ tự do'])}</span></div><input data-free="ja" value="${esc(free.ja)}" placeholder="日本語"><input data-free="vi" value="${esc(free.vi)}" placeholder="Tiếng Việt">${tsel('FREE',free.teams,'freesel')}<div class="row"><button class="btn sm" data-act="dealfree">${I(['配る','Phát'])}</button></div></div>
- ${dealt?`<div class="sec" style="gap:6px"><h3>${P(['配布済み','Đã phát'])}</h3>${dealt}</div>`:''}</div>
- <div class="card sec" data-key="h-hidden"><h2>${P(['主賓の隠し情報','Thông tin ẩn về khách mời'])}</h2><p class="note">${I(['質問されたら、1問につき1つ答える','Mỗi câu hỏi, trả lời 1 điều'])}</p>${TEAMS.map(t=>`<div data-key="hid-${t.id}"><h3>${esc(t.name)}｜${esc(tx(t.ev))}</h3><ul class="hid">${(hid[t.id]||[]).map(h=>`<li>${L(esc(h[0]),esc(h[1]))}</li>`).join('')||`<li class="muted">-</li>`}</ul></div>`).join('')}</div>
- </div>
- <div class="sec">
- <div class="card sec" data-key="h-inbox"><h2>${P(['返答待ち','Chờ trả lời'])} <span class="pill ${inbox.length?'p2':''}">${inbox.length}</span></h2>${inboxH}</div>
- <div class="sec" data-key="h-score"><h2>${P(['採点（主賓のよろこび100点）','Chấm điểm (niềm vui của khách mời, 100 điểm)'])}</h2><p class="note">${I(['配点は、主賓25、ミッション25、期限20（キャンセル料は−10）、計画15、報告15（STATUS 5、期限前のESCALATE 10、無言の破綻は−10）とする','Thang điểm: khách mời 25, nhiệm vụ 25, hạn 20 (phí hủy −10), kế hoạch 15, báo cáo 15 (STATUS 5, ESCALATE trước hạn 10, im lặng rồi đổ vỡ −10)'])}</p>${scoreH}</div>
- <div class="card sec" data-key="h-reset"><h2>${P(['リハーサル後の初期化','Khởi tạo lại sau buổi tập'])}</h2>
- ${resetAsk?`<div class="ask"><p style="font-weight:700">${P(['投稿、返答、採点、チームの入力、トラブルカードの配布がすべて消えます。元には戻せません。初期化しますか。','Mọi bài đăng, trả lời, điểm, dữ liệu của đội và thẻ đã phát sẽ bị xóa, không khôi phục được. Khởi tạo lại?'])}</p><div class="row"><button class="btn red sm" data-act="resetyes" ${busy.reset?'disabled':''}>${I(['初期化する','Khởi tạo lại'])}</button><button class="btn ghost sm" data-act="resetno">${I(['やめる','Thôi'])}</button></div></div>`:`<button class="btn ghost sm" data-act="reset" ${busy.reset?'disabled':''}>${busy.reset?I(['初期化しています','Đang khởi tạo']):I(['ゲームを初期化する','Khởi tạo lại trò chơi'])}</button>`}</div>
- </div></div></section>`;
+ return html`<div><p className="note" style=${{marginBottom:'6px'}}>${P(['店を変えたときのキャンセル料。早く決めるほど、選択肢が残ります','Phí hủy khi đổi quán. Quyết càng sớm, càng nhiều lựa chọn'])}</p><div className="fb"><table><thead><tr><th></th>${[1,2,3,4].map(n=>html`<th key=${n} style=${g.turn===n?{color:'#d00a2c'}:null}>${TURNS[n].code}<br/>${tx(DAYL[TURNS[n].d])}</th>`)}</tr></thead><tbody>
+ ${SHOPS.map(s=>html`<tr key=${s.id}><td className="sh">${tx(s.name)}<br/><span className="note">${yen(s.price)}｜${tx(['定員','Sức chứa'])} ${s.cap}</span></td>${[1,2,3,4].map(n=>{const p=s.fee(TURNS[n].d);return html`<td key=${n} className=${'f'+p+(g.turn===n?' cur':'')}>${p?p+'%':tx(['無料','Miễn phí'])}</td>`})}</tr>`)}
+ </tbody></table></div></div>`;
+}
+function PostItem({p,showTeam}){
+ const r=REP[p.id],who=p.kind==='Q'?['同僚','Đồng nghiệp']:['部長','Trưởng phòng'],needs=['Q','ESC','PLAN'].includes(p.kind),f=p.f||{};
+ const t=new Date(p.at||0).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+ const row=(lab,v)=>v?[html`<dt key=${lab[0]+'t'}>${tx(lab)}</dt>`,html`<dd key=${lab[0]+'d'}>${v}</dd>`]:null;
+ let body=null;
+ if(p.kind==='Q')body=html`<p className="pb">${f.q}</p>`;
+ else if(p.kind==='STATUS'){const c=[0,1,2].includes(+f.color)?+f.color:0,s=p.snap||{};body=html`<div><${Space} size=${4} wrap><${Tag} color=${['blue','orange','red'][c]}>${tx(COLORS[c])}<//>${s.ratio!=null?html`<${Tag}>${tx(['オーバー度','Mức vượt'])} ${f2(s.ratio)}<//>`:null}<${Tag}>${tx(['予備','Dự phòng'])} ${pc(s.rr||0)}<//><${Tag}>${tx(['未確定','Chưa chốt'])} ${pc(s.und||0)}<//><//>${f.act?html`<p className="pb" style=${{marginTop:'4px'}}>${f.act}</p>`:null}</div>`}
+ else if(p.kind==='ESC')body=html`<dl className="pf">${row(['状況','Tình hình'],f.sit)}${row(['影響','Tác động'],f.imp)}${row(['案A','PA A'],f.a)}${row(['案B','PA B'],f.b)}${row(['判断の依頼','Đề nghị'],f.req)}</dl>`;
+ else if(p.kind==='PLAN'){const s=p.snap||{};body=html`<p>${f.n>1?tx(['計画を立てなおした','Lập lại kế hoạch']):tx(['計画を提出した','Đã nộp kế hoạch'])}｜${tx(['点検','Kiểm tra'])} ${f.ok}/${f.of}｜${tx(['支出','Chi'])} ${yen(s.spend)}｜${tx(['予備','Dự phòng'])} ${pc(s.rr||0)}</p>`}
+ else if(p.kind==='FINAL')body=html`<dl className="pf">${row(['流れ','Trình tự'],f.flow)}${row(['解散','Giải tán'],f.end)}</dl>`;
+ else if(p.kind==='WORK')body=html`<dl className="pf">${row(['効いたカード','Thẻ'],f.card)}${row(['自分の仕事では','Trong công việc'],f.word)}${row(['確定期限','Hạn chốt'],f.line)}</dl>`;
+ return html`<div className="post"><div className="ph">${showTeam?html`<b>${TEAM[p.team]?.name||p.team}</b>`:null}<${Tag} color=${KCOL[p.kind]||'default'}>${tx(KIND[p.kind]||[p.kind,p.kind])}<//><span className="note">${TURNS[p.turn]?.code||''}</span><time>${t}</time></div>${body}
+ ${r?html`<div className="reply"><b>${tx(who)}</b>${r.text}</div>`:needs?html`<p className="wait">${tx([who[0]+'の返事を待っています',who[1]+' sẽ trả lời'])}</p>`:null}</div>`;
 }
 
-/* ---------- 講師ログイン ---------- */
-function loginHTML(){
- let body;
- if(status==='setup')body=`<p>${P(['Firebaseの設定値がまだ入っていません。','Chưa nhập cấu hình Firebase.'])}</p>`;
- else if(!ME||ME.isAnonymous)body=`<p>${P(['講師の操作には、Googleアカウントでのログインが必要です。','Thao tác của giảng viên cần đăng nhập bằng tài khoản Google.'])}</p><div class="row"><button class="btn" data-act="login">${I(['Googleでログインする','Đăng nhập bằng Google'])}</button></div>`;
- else if(hostUid===undefined)body=`<p>${I(['確認しています','Đang kiểm tra'])}</p>`;
- else if(!hostUid)body=`<p>${P(['講師がまだ登録されていません。このアカウントを講師として登録すると、ほかのアカウントは講師になれません。','Chưa có giảng viên. Khi đăng ký tài khoản này làm giảng viên, tài khoản khác sẽ không thể làm giảng viên.'])}</p><div class="row"><button class="btn" data-act="claimhost">${I(['このアカウントを講師として登録する','Đăng ký tài khoản này làm giảng viên'])}</button><button class="btn ghost" data-act="logout">${I(['ログアウト','Đăng xuất'])}</button></div>`;
- else body=`<p>${P(['このアカウントは講師として登録されていません。','Tài khoản này không phải giảng viên.'])}</p><div class="row"><button class="btn ghost" data-act="logout">${I(['ログアウト','Đăng xuất'])}</button></div>`;
- return `<section class="band"><div class="wrap"><div class="card sec" style="max-width:640px"><h2>${P(['講師ログイン','Đăng nhập giảng viên'])}</h2>${body}</div></div></section>`;
+/* ---------- examples ---------- */
+const EX={
+ status:['店に定員を確認して、今日中に人数を確定する','Hỏi quán về sức chứa và chốt số người trong hôm nay'],
+ esc:{sit:['参加が7名増えて22名になった。予約した居酒屋Aの定員は20名','Thêm 7 người, tổng 22 người. Sức chứa của Izakaya A là 20'],
+  imp:['このままだと2名が座れない。今日店を変えるとキャンセル料が50%かかる','Nếu để vậy, 2 người không có chỗ. Đổi quán hôm nay mất phí hủy 50%'],
+  a:['店はそのまま。隣の席を追加で借りる（+¥8,000）','Giữ quán. Thuê thêm bàn bên cạnh (+¥8.000)'],
+  b:['ビアホールCに変える。キャンセル料は予備から出す','Đổi sang Bia hơi C. Phí hủy lấy từ dự phòng'],
+  req:['明日12時までに、AかBを決めてほしい','Xin quyết A hoặc B trước 12 giờ ngày mai']},
+ final:{flow:['19:00 乾杯（部長）\n19:10 食事と歓談\n20:10 主賓のひとこと\n20:20 集合写真\n20:30 締めの挨拶','19:00 Nâng ly (trưởng phòng)\n19:10 Ăn uống, trò chuyện\n20:10 Khách mời phát biểu\n20:20 Chụp ảnh chung\n20:30 Lời kết'],
+  end:['20:45 解散。二次会は自由参加','20:45 giải tán. Tăng hai tự do']},
+ work:{word:['仕様の凍結','Đóng băng đặc tả'],line:['仕様はリリースの3週間前に凍結し、それ以降の変更は課長に相談する','Đóng băng đặc tả trước 3 tuần, thay đổi sau đó thì bàn với trưởng nhóm']}
+};
+const ui={};const uget=t=>ui[t]??={step:0,redo:0,q:false};
+const ownerOpts=()=>[{value:'',label:tx(['未定','Chưa có'])},...ROLES.map(r=>({value:r.k,label:tx(r.t)}))];
+const fillAll=(t,k,o)=>{for(const f in o)dget(t,k)[f]=fx(o[f]);emit()};
+
+/* ---------- team page ---------- */
+function Meters({t}){
+ const c=calc(t),rb=rBand(c.ratio),vb=vBand(c.rr),amt=c.shop?c.feeNow/100*c.shop.price*c.heads:0;
+ return html`<div className="meters">
+  <div className="meter"><p className="lab">${I(['予算オーバー度','Mức vượt ngân sách'])}</p><p className=${'val '+(rb!=null?'b'+rb:'')} style=${rb==null?{color:'#c0c4cc'}:null}>${c.ratio!=null?f2(c.ratio):'-'}</p><div className=${'act '+(rb!=null?'b'+rb:'')}>${c.ratio!=null?P(RB[rb]):P(['計画を提出すると出ます。1.00が計画どおり','Hiện sau khi nộp kế hoạch. 1,00 là đúng kế hoạch'])}</div></div>
+  <div className="meter"><p className="lab">${I(['予備（残るお金）','Dự phòng (tiền còn lại)'])}</p><p className=${'val b'+vb}>${yen(c.reserve)}</p><div className=${'act b'+vb}>${P([pc(c.rr)+'｜'+VB[vb][0],pc(c.rr)+' | '+VB[vb][1]])}</div></div>
+  <div className="meter"><p className="lab">${I(['いま店を変えると','Nếu đổi quán bây giờ'])}</p><p className=${'val '+(c.shop&&c.feeNow?'b2':'b0')}>${c.shop?(c.feeNow?c.feeNow+'%':'0%'):'-'}</p><div className="act">${c.shop?P(c.feeNow?['キャンセル料 '+yen(amt),'Phí hủy '+yen(amt)]:['キャンセル料はかからない','Không mất phí hủy']):P(['店がまだ決まっていない','Chưa chọn quán'])}</div></div>
+ </div>`;
+}
+function TeamHead({t}){
+ const T=TEAM[t],c=calc(t);
+ return html`<div className="thead"><span dangerouslySetInnerHTML=${{__html:ICON[t]}}/>
+  <div><h1>${T.name}</h1><p style=${{fontWeight:700}}>${P([T.ev[0]+'｜主賓：'+T.guest[0],T.ev[1]+' | Khách mời: '+T.guest[1]])}</p>
+   <div className="facts">
+    <div><p className="l">${I(['日時','Thời gian'])}</p><div className="v">${P(T.when)}</div></div>
+    <div><p className="l">${I(['ミッション','Nhiệm vụ'])}</p><div className="v">${P(T.mission)}</div></div>
+    <div><p className="l">${I(['予算','Ngân sách'])}</p><div className="v">${c.heads}${tx(['名',' người'])} × ${yen(c.fee)}${c.sub?' + '+yen(c.sub):''} = ${yen(c.budget)}</div></div>
+   </div></div>
+  ${G().turn>0?html`<${Meters} t=${t}/>`:null}
+ </div>`;
+}
+function MissionCard({t}){
+ const g=G(),m=MISSION[g.turn]||MISSION[0],tn=TURNS[g.turn]||TURNS[0],cards=dealtFor(t,g.turn);
+ const Act=[T0Action,PlanWizard,T2Action,T3Action,T4Action,T5Action][g.turn]||T0Action;
+ return html`<${Card} className="mission">
+  <div className="mhead"><${Pic} k=${m.img}/><div>
+   <${Space} wrap size=${4}><${Tag} color="#d00a2c">${tn.code}｜${tx(tn.t)}<//>${tn.fmt?html`<${Tag} color="geekblue">${tx(FMT[tn.fmt])}<//>`:null}<//>
+   <p className="kicker">${I(['いまやること','Việc cần làm bây giờ'])}</p>
+   <h2 className="mtitle mt2">${P(m.t)}</h2>
+   <${HowSteps} items=${m.how}/>
+  </div></div>
+  ${cards.length?html`<div style=${{marginTop:12}}>${cards.map(c=>html`<${TroubleCard} key=${c.id+c.at} c=${c}/>`)}</div>`:[2,3,4].includes(g.turn)?html`<p className="note" style=${{marginTop:10}}>${P(['トラブルカードが届くと、ここに出ます','Thẻ sự cố sẽ hiện ở đây'])}</p>`:null}
+  <${Divider} style=${{margin:'14px 0'}}/>
+  <${Act} t=${t}/>
+ <//>`;
+}
+function RolesForm({t}){return html`<div className="formgrid">${ROLES.map(r=>html`<${Field} key=${r.k} label=${r.t} help=${r.d}><${TInput} t=${t} path=${'roles.'+r.k} ph=${['名前','Tên']}/><//>`)}</div>`}
+function QForm({t,onSent}){
+ const used=POSTS.filter(p=>p.team===t&&p.kind==='Q').length,left=Math.max(0,3-used);
+ const sug=[['主賓の好きな料理は何ですか','Khách mời thích món gì?'],['主賓が苦手なことはありますか','Khách mời có điều gì không thích không?'],['主賓は、会で何をしてもらうとうれしいですか','Khách mời vui khi được làm gì trong buổi tiệc?']];
+ return html`<div>
+  <${Space} wrap size=${6} style=${{marginBottom:8}}><${Tag} color=${left?'gold':'default'}>${tx(['質問の残り','Còn'])} ${left}/3<//>${sug.map((s,i)=>html`<${Button} key=${i} size="small" onClick=${()=>dset(t,'Q','q',fx(s))} disabled=${!canInput()||!left}>${tx(s)}<//>`)}<//>
+  <${DInput} t=${t} k="Q" f="q" area ph=${['同僚への質問を1つ','1 câu hỏi cho đồng nghiệp']}/>
+  <div style=${{marginTop:8}}><${Button} type="primary" onClick=${async()=>{if(await sendPost(t,'Q'))onSent&&onSent()}} disabled=${!canInput()||!left} loading=${!!busy['post'+t]}>${tx(left?['同僚に質問する','Hỏi đồng nghiệp']:['質問は3回まで使いました','Đã dùng hết 3 câu hỏi'])}<//></div>
+ </div>`;
+}
+function T0Action({t}){return html`<div>
+ <p className="flab">${P(['1. 役割を決めて、名前を入れる','1. Chia vai trò và nhập tên'])}</p>
+ <${RolesForm} t=${t}/>
+ <p className="flab" style=${{marginTop:16}}>${P(['2. 主賓について、同僚に1つ質問する（チームで3回まで）','2. Hỏi đồng nghiệp 1 câu về khách mời (tối đa 3 lần mỗi đội)'])}</p>
+ <${QForm} t=${t}/>
+ <${Alert} style=${{marginTop:14}} type="info" showIcon message=${tx(['終わったら、講師がT1に進めるのを待ちます','Xong thì chờ giảng viên chuyển sang T1'])}/>
+</div>`}
+
+function ShopPicker({t}){
+ const tm=team(t),c=calc(t);
+ return html`<div><p className="note" style=${{marginBottom:8}}>${P(['参加は'+c.heads+'名です。定員と値段を見て、店を1つ押します','Có '+c.heads+' người. Xem sức chứa và giá rồi bấm chọn 1 quán'])}</p>
+ <div className="shops">${SHOPS.map(s=>{const on=tm.shop===s.id,over=c.heads>s.cap;return html`<button key=${s.id} type="button" className=${'shop'+(on?' on':'')} onClick=${()=>canInput()&&chooseShop(t,s.id)} disabled=${!canInput()}>
+  <${Pic} k=${s.img}/>${on?html`<span className="chk">✓</span>`:null}
+  <div className="shopb"><div className="shopt"><b>${I(s.name)}</b><span className="price">${yen(s.price)}<small>${tx(['/人','/người'])}</small></span></div>
+   <div className="tags"><${Tag} color=${over?'red':'blue'}>${tx(['定員','Sức chứa'])} ${s.cap}${over?' '+tx(['足りない','Không đủ']):''}<//>${s.tags.map((x,i)=>html`<${Tag} key=${i}>${tx(x)}<//>`)}</div>
+   <div className="note">${P(s.line)}</div>
+   <div><p className="note" style=${{fontSize:'12px'}}>${tx(['あとで変えたときのキャンセル料','Phí hủy nếu đổi sau'])}</p><div className="feerow">${[21,7,1,0].map(d=>{const p=s.fee(d);return html`<span key=${d} className=${'fee f'+p}>${L(DAYL[d][0],DAYL[d][1])}${p?p+'%':'0%'}</span>`})}</div></div>
+   <p style=${{fontWeight:800}}>${tx(['店の代金','Tiền quán'])} ${yen(s.price*c.heads)}</p>
+  </div></button>`})}</div></div>`;
+}
+function TaskQuick({t}){
+ const c=calc(t);
+ const sug=[['アレルギーと苦手な食べ物の確認','Hỏi dị ứng, món không ăn được'],['集合写真の係','Người chụp ảnh chung'],['会場までの道案内','Chỉ đường đến quán'],['領収書の受けとり','Nhận hóa đơn'],['ノンアルコールの準備','Chuẩn bị đồ không cồn']];
+ return html`<div>
+  <p className="note">${P(['作業ごとに担当を選びます。かかる日数は「計画の詳細」で直せます','Chọn người phụ trách từng việc. Số ngày sửa ở “Chi tiết kế hoạch”'])}</p>
+  ${c.tasks.map(x=>html`<div className="taskr" key=${x.id}>
+   ${x.added&&!x.sug?html`<${Input} value=${x.name} placeholder=${tx(['作業の名前','Tên công việc'])} onChange=${e=>patch('teams/'+t,{tasks:{[x.id]:{name:e.target.value}}},900)} disabled=${!canInput()}/>`:html`<span>${nm(x.name)}${x.added?html` <${Tag} color="green">${tx(['追加','Thêm'])}<//>`:null}</span>`}
+   <${Select} value=${x.owner||''} options=${ownerOpts()} onChange=${v=>patch('teams/'+t,{tasks:{[x.id]:{owner:v}}},0)} disabled=${!canInput()} status=${x.owner?'':'warning'}/>
+   <span className="note" style=${{textAlign:'right'}}>${f1(x._ev)}${tx(['日',' ngày'])}</span></div>`)}
+  <p className="flab" style=${{marginTop:14}}>${P(['忘れがちな作業を1つ以上足す','Thêm ít nhất 1 việc hay bị quên'])}</p>
+  <${Space} wrap size=${6}>${sug.map((s,i)=>html`<${Button} key=${i} size="small" onClick=${()=>addTask(t,s[0]+'｜'+s[1],1)} disabled=${!canInput()}>+ ${tx(s)}<//>`)}<${Button} size="small" type="dashed" onClick=${()=>addTask(t,'')} disabled=${!canInput()}>+ ${tx(['自分で書く','Tự viết'])}<//><//>
+  <p className="flab" style=${{marginTop:16}}>${P(['役割の名前（T0で入れていれば、そのままでOK）','Tên các vai trò (đã nhập ở T0 thì giữ nguyên)'])}</p>
+  <${RolesForm} t=${t}/>
+ </div>`;
+}
+const CRIT_PH=[['例：主賓が全員と1回は話せた','VD: Khách mời nói chuyện với mọi người ít nhất 1 lần'],['例：予算内で終わり、予備が残った','VD: Xong trong ngân sách, còn dự phòng'],['例：20:45に全員が解散できた','VD: Mọi người giải tán lúc 20:45']];
+function CheckList({t}){
+ const ck=checks(t),okn=ck.filter(x=>x.ok).length;
+ return html`<div>
+  <div style=${{display:'flex',gap:16,alignItems:'center',flexWrap:'wrap'}}><${Progress} type="circle" size=${72} percent=${Math.round(okn/ck.length*100)} format=${()=>okn+'/'+ck.length} strokeColor="#1e3a72"/>
+   <div><b>${P(['提出前の点検（フォーマット1）','Kiểm tra trước khi nộp (Khuôn mẫu 1)'])}</b><div className="note">${P(['全部そろわなくても提出できます。足りない点は部長が聞きます','Chưa đủ hết vẫn nộp được. Trưởng phòng sẽ hỏi điểm còn thiếu'])}</div></div></div>
+  <div style=${{marginTop:8}}>${ck.map((x,i)=>html`<div className="chkl" key=${i}><span className=${x.ok?'y':'n'}>${x.ok?'✓':'・'}</span><span>${P(x.t)}</span></div>`)}</div>
+ </div>`;
+}
+function SubmitBtn({t,after}){
+ const tm=team(t);
+ return html`<${Button} type="primary" size="large" block style=${{marginTop:12}} loading=${!!busy['plan'+t]} disabled=${!canInput()} onClick=${async()=>{await submitPlan(t);after&&after()}}>${tm.base?tx(['計画を立てなおして提出する','Nộp lại kế hoạch mới']):tx(['計画を提出する','Nộp kế hoạch'])}<//>`;
+}
+function CritSubmit({t}){
+ const u=uget(t);
+ return html`<div>
+  <p className="flab">${P(['成功条件：会が終わったとき、どうなっていれば成功ですか（2つ以上）','Điều kiện thành công: khi tiệc kết thúc, thế nào là thành công? (từ 2 điều)'])}</p>
+  <${Space} direction="vertical" style=${{width:'100%'}}>${['c1','c2','c3'].map((k,i)=>html`<${TInput} key=${k} t=${t} path=${'crit.'+k} ph=${CRIT_PH[i]}/>`)}<//>
+  <${Divider}/>
+  <${CheckList} t=${t}/>
+  <${SubmitBtn} t=${t} after=${()=>{u.redo=0;u.step=0;emit()}}/>
+ </div>`;
+}
+function PlanWizard({t}){
+ const tm=team(t),u=uget(t);
+ if(tm.base&&!u.redo)return html`<${Result} status="success" style=${{padding:'12px 0'}} title=${tx(['計画を提出しました','Đã nộp kế hoạch'])} subTitle=${tx(['部長（講師）の返事は「チームの記録」に出ます。次のターンを待ちましょう','Trả lời của trưởng phòng hiện ở “Nhật ký của đội”. Chờ lượt tiếp theo nhé'])} extra=${html`<${Button} onClick=${()=>{u.redo=1;u.step=0;emit()}}>${tx(['計画を直す','Sửa kế hoạch'])}<//>`}/>`;
+ const steps=[['店を選ぶ','Chọn quán'],['作業と担当','Việc và người làm'],['成功条件と提出','Điều kiện và nộp']];
+ return html`<div>
+  <${Steps} current=${u.step} onChange=${v=>{u.step=v;emit()}} size="small" responsive=${false} items=${steps.map((s,i)=>({title:html`<span className="stt">${tx(s)}</span>`}))}/>
+  <div style=${{marginTop:16}}>${u.step===0?html`<${ShopPicker} t=${t}/>`:u.step===1?html`<${TaskQuick} t=${t}/>`:html`<${CritSubmit} t=${t}/>`}</div>
+  <div style=${{display:'flex',justifyContent:'space-between',marginTop:16,gap:8}}>
+   <${Button} disabled=${u.step===0} onClick=${()=>{u.step--;emit();scrollMission()}}>${tx(['戻る','Quay lại'])}<//>
+   ${u.step<2?html`<${Button} type="primary" onClick=${()=>{u.step++;emit();scrollMission()}}>${tx(['次へ','Tiếp'])} (${u.step+2}/3)<//>`:null}
+  </div>
+ </div>`;
+}
+function scrollMission(){setTimeout(()=>{const el=document.querySelector('.mission .ant-steps');if(el&&el.getBoundingClientRect().top<120)el.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+function StatusForm({t}){
+ const d=dget(t,'STATUS');
+ return html`<div>
+  <${Radio.Group} optionType="button" buttonStyle="solid" value=${d.color==null||d.color===''?null:+d.color} onChange=${e=>dset(t,'STATUS','color',e.target.value)} disabled=${!canInput()}
+   options=${COLORS.map((c,i)=>({value:i,label:html`<span><span style=${{color:['#4a6fb5','#e08a00','#d00a2c'][i]}}>● </span>${tx(c)}</span>`}))}/>
+  <div style=${{marginTop:8}}><${DInput} t=${t} k="STATUS" f="act" area ph=${['次にやること（1行）','Việc tiếp theo (1 dòng)']}/></div>
+  <${Space} wrap style=${{marginTop:8}}><${Button} type="primary" onClick=${()=>sendPost(t,'STATUS')} disabled=${!canInput()} loading=${!!busy['post'+t]}>${tx(['状況を報告する','Gửi báo cáo'])}<//><${ExampleBtn} onClick=${()=>dset(t,'STATUS','act',fx(EX.status))}/><//>
+ </div>`;
+}
+function T2Action({t}){
+ const c=calc(t),rb=rBand(c.ratio),vb=vBand(c.rr);
+ return html`<div>
+  <p className="flab">${P(['1. カードに合わせて、数字を直す','1. Sửa số liệu theo thẻ sự cố'])}</p>
+  <div className="formgrid four">
+   <${Field} label=${['参加人数','Số người']}><${TNum} t=${t} path="heads" min=${1}/><//>
+   <${Field} label=${['まだ返事がない人数','Số người chưa trả lời']}><${TNum} t=${t} path="undecided"/><//>
+   <${Field} label=${['会費（1人）','Phí (1 người)']}><${TNum} t=${t} path="fee" step=${500}/><//>
+   <${Field} label=${['部長の補助','Hỗ trợ của trưởng phòng']}><${TNum} t=${t} path="subsidy" step=${1000}/><//>
+  </div>
+  <div style=${{marginTop:10,maxWidth:460}}><${Field} label=${['店','Quán']}><${Select} value=${c.tm.shop||undefined} placeholder=${tx(['店を選ぶ','Chọn quán'])} options=${SHOPS.map(s=>({value:s.id,label:tx(s.name)+'｜'+yen(s.price)+'｜'+tx(['定員','Sức chứa'])+' '+s.cap}))} onChange=${v=>chooseShop(t,v)} disabled=${!canInput()}/><//></div>
+  ${c.over?html`<${Alert} type="error" showIcon style=${{marginTop:10}} message=${tx(['人数が店の定員を超えています','Số người vượt sức chứa của quán'])}/>`:null}
+  <p className="flab" style=${{marginTop:16}}>${P(['2. 上のメーター（オーバー度と予備）を見る','2. Xem đồng hồ ở trên (mức vượt và dự phòng)'])}</p>
+  ${rb===2||vb===2?html`<${Alert} type="error" showIcon message=${tx(['部長に相談しよう','Hãy bàn với trưởng phòng'])} description=${tx(['数字が大きく外れています。状況報告で「相談したい」を選び、次のターンで4項目の相談を出しましょう','Số liệu lệch nhiều. Chọn “Cần bàn” khi báo cáo, rồi gửi đề nghị 4 mục ở lượt sau'])}/>`
+   :rb===1||vb===1?html`<${Alert} type="warning" showIcon message=${tx(['少し外れています。理由と対策を1行で書きましょう','Hơi lệch. Viết lý do và cách xử lý trong 1 dòng'])}/>`
+   :html`<${Alert} type="success" showIcon message=${tx(['計画の範囲内です','Trong phạm vi kế hoạch'])}/>`}
+  <p className="flab" style=${{marginTop:16}}>${P(['3. 色を選んで、1行で報告する','3. Chọn màu và báo cáo 1 dòng'])}</p>
+  <${StatusForm} t=${t}/>
+ </div>`;
+}
+function T3Action({t}){
+ const F=[['sit',['1. 状況：何が起きたか','1. Tình hình: chuyện gì xảy ra']],['imp',['2. 影響：このままだとどうなるか','2. Tác động: nếu để vậy thì sao']],['a',['3. 案A','3. Phương án A']],['b',['3. 案B','3. Phương án B']],['req',['4. 判断の依頼：いつまでに何を決めてほしいか','4. Đề nghị: cần quyết gì, trước khi nào']]];
+ return html`<div>
+  <${Alert} type="info" showIcon style=${{marginBottom:12}} message=${tx(['期限の前に相談すると、部長は選択肢をくれます','Bàn trước hạn thì trưởng phòng sẽ đưa ra lựa chọn'])} description=${tx(['案は2つ以上。どちらを選んでも困らない案にします','Ít nhất 2 phương án, chọn cái nào cũng ổn'])}/>
+  <div className="formgrid">${F.map(([f,l])=>html`<div key=${f} style=${f==='sit'||f==='imp'||f==='req'?{gridColumn:'1/-1'}:null}><${Field} label=${l}><${DInput} t=${t} k="ESC" f=${f} area/><//></div>`)}</div>
+  <${Space} wrap style=${{marginTop:10}}><${Button} type="primary" danger onClick=${()=>sendPost(t,'ESC')} disabled=${!canInput()} loading=${!!busy['post'+t]}>${tx(['部長に相談する','Gửi cho trưởng phòng'])}<//><${ExampleBtn} onClick=${()=>fillAll(t,'ESC',EX.esc)}/><//>
+  <p className="note" style=${{marginTop:10}}>${P(['相談のあとで数字が変わったら、上の「計画の詳細」で直して、計画を立てなおします','Sau khi bàn, nếu số liệu đổi thì sửa ở “Chi tiết kế hoạch” và lập lại kế hoạch'])}</p>
+ </div>`;
+}
+function T4Action({t}){return html`<div>
+ <${Field} label=${['当夜の流れ（乾杯から締めまで、時刻つき）','Trình tự đêm tiệc (từ nâng ly đến kết thúc, có giờ)']}><${DInput} t=${t} k="FINAL" f="flow" area rows=${5}/><//>
+ <div style=${{marginTop:10}}><${Field} label=${['解散の時刻と、そのあと','Giờ giải tán và sau đó']}><${DInput} t=${t} k="FINAL" f="end"/><//></div>
+ <${Space} wrap style=${{marginTop:10}}><${Button} type="primary" onClick=${()=>sendPost(t,'FINAL')} disabled=${!canInput()} loading=${!!busy['post'+t]}>${tx(['段取りを投稿する','Đăng trình tự'])}<//><${ExampleBtn} onClick=${()=>fillAll(t,'FINAL',EX.final)}/><//>
+</div>`}
+function T5Action({t}){
+ const cards=dealtFor(t);const opts=[...cards.map(c=>({value:c.id+' '+(lang==='vi'?c.vi:c.ja),label:c.id+'｜'+(lang==='vi'?c.vi:c.ja)})),{value:tx(['その他','Khác']),label:tx(['その他','Khác'])}];
+ const d=dget(t,'WORK');
+ return html`<div>
+  <${Alert} type="info" showIcon style=${{marginBottom:12}} message=${tx(['1人1件。自分の端末から投稿してOKです','Mỗi người 1 bài. Đăng từ máy của mình cũng được'])}/>
+  <div className="formgrid">
+   <${Field} label=${['いちばん効いたトラブルカード','Thẻ sự cố tác động nhất']}><${Select} value=${d.card||undefined} placeholder=${tx(['選ぶ','Chọn'])} options=${opts} onChange=${v=>dset(t,'WORK','card',v)} disabled=${!canInput()}/><//>
+   <${Field} label=${['自分の仕事で、似ていること（1語）','Điều tương tự trong công việc (1 từ)']}><${DInput} t=${t} k="WORK" f="word" ph=${['例：仕様の凍結','VD: đóng băng đặc tả']}/><//>
+  </div>
+  <div style=${{marginTop:10}}><${Field} label=${['その確定期限は、いつで、誰が決める？','Hạn chốt là khi nào, ai quyết định?']}><${DInput} t=${t} k="WORK" f="line" area/><//></div>
+  <${Space} wrap style=${{marginTop:10}}><${Button} type="primary" onClick=${()=>sendPost(t,'WORK')} disabled=${!canInput()} loading=${!!busy['post'+t]}>${tx(['ふりかえりを投稿する','Đăng bài nhìn lại'])}<//><${ExampleBtn} onClick=${()=>fillAll(t,'WORK',EX.work)}/><//>
+  ${G().showScores&&score(t).note?html`<div className="reply" style=${{marginTop:14}}><b>${tx(['主賓からのひとこと','Lời của khách mời'])}</b>${score(t).note}</div>`:null}
+ </div>`;
+}
+function Record({t}){
+ const ps=POSTS.filter(p=>p.team===t).slice().reverse(),u=uget(t),left=Math.max(0,3-POSTS.filter(p=>p.team===t&&p.kind==='Q').length);
+ return html`<${Card} size="small" className="rec" title=${I(['チームの記録','Nhật ký của đội'])}>
+  <${Button} block style=${{marginBottom:10}} onClick=${()=>{u.q=true;emit()}} disabled=${!canInput()||!left}>${tx(['同僚に質問する','Hỏi đồng nghiệp'])}（${left}/3）<//>
+  ${ps.length?html`<div className="feed">${ps.map(p=>html`<${PostItem} key=${p.id} p=${p}/>`)}</div>`:html`<${Empty} image=${Empty.PRESENTED_IMAGE_SIMPLE} description=${tx(['投稿と、講師からの返事がここに並びます','Bài đăng và trả lời của giảng viên hiện ở đây'])}/>`}
+  <${Modal} open=${!!u.q} onCancel=${()=>{u.q=false;emit()}} footer=${null} title=${tx(['同僚（講師）に質問する','Hỏi đồng nghiệp (giảng viên)'])} destroyOnClose>
+   <p className="note" style=${{marginBottom:8}}>${P(['主賓のことを知っている同僚が答えます。チームで3回まで','Đồng nghiệp hiểu khách mời sẽ trả lời. Tối đa 3 lần mỗi đội'])}</p>
+   <${QForm} t=${t} onSent=${()=>{u.q=false;emit()}}/>
+  <//>
+ <//>`;
+}
+function Stack({c}){
+ const B=Math.max(c.budget,c.spend,1);
+ const seg=[['sM',c.tag.M,'Must'],['sS',c.tag.S,'Should'],['sC',c.tag.C,'Could'],['sF',c.feeSum,tx(['キャンセル料','Phí hủy'])],...(c.reserve>=0?[['sR',c.reserve,tx(['予備','Dự phòng'])]]:[])];
+ return html`<div><div className="stack">${seg.filter(s=>s[1]>0).map(s=>html`<div key=${s[0]} className=${s[0]} style=${{width:(s[1]/B*100)+'%'}} title=${s[2]+' '+yen(s[1])}>${s[1]/B>0.1?s[2]:''}</div>`)}</div>
+  ${c.reserve<0?html`<p className="b2" style=${{fontWeight:800,marginTop:4}}>${tx(['赤字','Thâm hụt'])} ${yen(-c.reserve)}</p>`:null}</div>`;
+}
+function PlanDetails({t}){
+ const c=calc(t),tm=c.tm,T='teams/'+t,dis=!canInput();
+ const tagOpts=[{value:'M',label:'Must'},{value:'S',label:'Should'},{value:'C',label:'Could'}];
+ const addLine=()=>{const ord=Math.max(0,...sorted(tm.lines).map(x=>num(x.ord)))+1;patch(T,{lines:{[nid('l')]:{label:'',amt:0,tag:'C',ord}}},0)};
+ return html`<div className="details">
+  <h3>${I(['お金','Tiền'])}</h3>
+  <p className="note">${P(['店の代金はMust（ないと会が成り立たない）に自動で入ります。お金が足りないときはCouldから削ります','Tiền quán tự vào Must (không có thì không thành tiệc). Thiếu tiền thì cắt Could trước'])}</p>
+  <${Stack} c=${c}/>
+  <dl className="kv" style=${{maxWidth:420,marginTop:8}}><dt>${tx(['予算','Ngân sách'])}</dt><dd>${yen(c.budget)}</dd><dt>${tx(['店の代金','Tiền quán'])}</dt><dd>${yen(c.shopCost)}</dd><dt>${tx(['その他','Khác'])}</dt><dd>${yen(c.tag.S+c.tag.C+c.tag.M-c.shopCost)}</dd><dt>${tx(['キャンセル料','Phí hủy'])}</dt><dd>${yen(c.feeSum)}</dd><dt>${tx(['支出の合計','Tổng chi'])}</dt><dd>${yen(c.spend)}</dd><dt>${tx(['1人あたり','Mỗi người'])}</dt><dd>${yen(c.perHead)}</dd></dl>
+  ${c.lines.map(l=>html`<div className="liner" key=${l.id}>
+   <${Input} value=${l.label} placeholder=${tx(['項目','Mục'])} onChange=${e=>patch(T,{lines:{[l.id]:{label:e.target.value}}},900)} disabled=${dis}/>
+   <${InputNumber} value=${num(l.amt)} min=${0} step=${1000} style=${{width:'100%'}} onChange=${v=>patch(T,{lines:{[l.id]:{amt:v??0}}},500)} disabled=${dis}/>
+   <${Select} value=${l.tag||'C'} options=${tagOpts} onChange=${v=>patch(T,{lines:{[l.id]:{tag:v}}},0)} disabled=${dis}/>
+   <${Button} type="text" onClick=${()=>patch(T,{lines:{[l.id]:{del:true}}},0)} disabled=${dis} aria-label="delete">✕<//></div>`)}
+  <${Button} size="small" type="dashed" onClick=${addLine} disabled=${dis} style=${{marginTop:6}}>+ ${tx(['項目を足す','Thêm mục'])}<//>
+  ${c.fees.length?html`<div style=${{marginTop:10}}>${c.fees.map(f=>html`<p key=${f.id} className="b2" style=${{fontSize:'13px'}}>${TURNS[f.turn]?.code||''}｜${tx(SHOP[f.shop]?.name||['',''])}｜${tx(['キャンセル料','Phí hủy'])} ${f.pct}%｜${yen(f.amt)}</p>`)}</div>`:null}
+  <${Divider}/>
+  <h3>${I(['作業と日数','Công việc và số ngày'])}</h3>
+  <p className="note">${P(['早い・ふつう・遅いの日数を入れると、見こみ日数（三点見積）が出ます','Nhập số ngày nhanh, thường, chậm để có số ngày dự kiến (ước tính ba điểm)'])}</p>
+  <div className="taskh note"><span>${tx(['作業','Việc'])}</span><span>${tx(['早い','Nhanh'])}</span><span>${tx(['ふつう','Thường'])}</span><span>${tx(['遅い','Chậm'])}</span><span>${tx(['担当','Người làm'])}</span><span>${tx(['見こみ','Dự kiến'])}</span><span></span></div>
+  ${c.tasks.map(x=>html`<div className="taskd" key=${x.id}>
+   ${x.added&&!x.sug?html`<${Input} value=${x.name} onChange=${e=>patch(T,{tasks:{[x.id]:{name:e.target.value}}},900)} disabled=${dis}/>`:html`<span className="tn">${nm(x.name)}</span>`}
+   ${['o','m','p'].map(k=>html`<${InputNumber} key=${k} value=${x[k]===''?null:num(x[k])} min=${0} style=${{width:'100%'}} onChange=${v=>patch(T,{tasks:{[x.id]:{[k]:v??''}}},500)} disabled=${dis}/>`)}
+   <${Select} value=${x.owner||''} options=${ownerOpts()} onChange=${v=>patch(T,{tasks:{[x.id]:{owner:v}}},0)} disabled=${dis}/>
+   <span className="note" style=${{textAlign:'right'}}>${f1(x._ev)}</span>
+   <${Button} type="text" onClick=${()=>patch(T,{tasks:{[x.id]:{del:true}}},0)} disabled=${dis} aria-label="delete">✕<//></div>`)}
+  <p className="note" style=${{marginTop:6}}>${P(['見こみの合計 '+f1(c.ev)+'日（ふつうの合計 '+f1(c.mo)+'日）','Tổng dự kiến '+f1(c.ev)+' ngày (tổng mức thường '+f1(c.mo)+' ngày)'])}</p>
+  <div className="loads">${ROLES.map(r=>html`<${Tag} key=${r.k}>${tx(r.t)} ${f1(c.load[r.k]||0)}${tx(['日',' ngày'])}<//>`)}</div>
+  <${Button} size="small" type="dashed" onClick=${()=>addTask(t,'')} disabled=${dis} style=${{marginTop:6}}>+ ${tx(['作業を足す','Thêm việc'])}<//>
+  <${Divider}/>
+  <h3>${I(['成功条件','Điều kiện thành công'])}</h3>
+  <${Space} direction="vertical" style=${{width:'100%',marginTop:6}}>${['c1','c2','c3'].map((k,i)=>html`<${TInput} key=${k} t=${t} path=${'crit.'+k} ph=${CRIT_PH[i]}/>`)}<//>
+  <${Divider}/>
+  <${CheckList} t=${t}/>
+  <${SubmitBtn} t=${t} after=${()=>{const u=uget(t);u.redo=0;emit()}}/>
+  ${tm.base?html`<p className="note" style=${{marginTop:6}}>${P(['提出済み（'+num(tm.base.n)+'回目）。立てなおすと、オーバー度は1.00に戻ります','Đã nộp (lần '+num(tm.base.n)+'). Lập lại thì mức vượt về 1,00'])}</p>`:null}
+ </div>`;
+}
+function TeamPage({t}){
+ const T=TEAM[t];if(!T)return null;
+ return html`<div className="wrap page">
+  <${TeamHead} t=${t}/>
+  <div className="tgrid">
+   <div className="tmain"><${MissionCard} t=${t}/>
+    <${Collapse} style=${{marginTop:14,background:'#fff'}} items=${[{key:'d',label:html`<b>${I(['計画の詳細（お金・作業・日数）','Chi tiết kế hoạch (tiền, việc, số ngày)'])}</b>`,children:html`<${PlanDetails} t=${t}/>`}]}/>
+   </div>
+   <div className="tside"><${Record} t=${t}/></div>
+  </div>
+ </div>`;
 }
 
-/* ---------- Firebase adapter（共有データの読み書き） ---------- */
+/* ---------- host ---------- */
+const H={sec:'',secOpen:false,dealSel:{},free:{ja:'',vi:'',teams:[]},rdraft:{},filter:'open',cf:'turn'};
+async function login(){if(!AUTH)return;try{await signInWithPopup(AUTH,new GoogleAuthProvider())}catch(e){say(['ログインできませんでした','Không đăng nhập được'],'error')}}
+async function logout(){if(!AUTH)return;owner=false;try{await signOut(AUTH)}catch(e){}emit()}
+async function claim(){if(!db||!ME||ME.isAnonymous)return;try{await db.doc('config/host').set({uid:ME.uid,at:Date.now()})}catch(e){say(['登録できませんでした。別の講師がすでに登録している可能性があります','Không đăng ký được. Có thể đã có giảng viên khác'],'error')}}
+function HostLogin(){
+ const gl=!!ME&&!ME.isAnonymous;
+ return html`<div className="wrap page"><${Card} style=${{maxWidth:640,margin:'0 auto'}}>
+  <h2 style=${{fontSize:'22px',fontWeight:800,marginBottom:8}}>${P(['講師ログイン','Đăng nhập giảng viên'])}</h2>
+  ${status==='setup'?html`<${Alert} type="warning" showIcon message=${tx(['Firebaseの設定がまだです','Chưa cấu hình Firebase'])} description=${tx(['index.html の FIREBASE_CONFIG に設定値を貼ると、ログインできるようになります。設定前でも、練習モードで画面を試せます','Dán giá trị vào FIREBASE_CONFIG trong index.html thì đăng nhập được. Trước đó có thể thử ở chế độ luyện tập'])} action=${html`<${Button} size="small" href="?demo=1#host">${tx(['練習モード','Luyện tập'])}<//>`}/>`
+  :!gl?html`<div><p style=${{marginBottom:12}}>${P(['Googleアカウントでログインします。最初に登録した1人が講師になります','Đăng nhập bằng Google. Người đăng ký đầu tiên sẽ là giảng viên'])}</p><${Button} type="primary" size="large" onClick=${login}>${tx(['Googleでログイン','Đăng nhập Google'])}<//></div>`
+  :hostUid===undefined?html`<p>${tx(['確認しています…','Đang kiểm tra…'])}</p>`
+  :hostUid===null?html`<div><p style=${{marginBottom:12}}>${P(['このアカウントを講師として登録します。登録は1回だけで、あとから変更できません','Đăng ký tài khoản này làm giảng viên. Chỉ đăng ký 1 lần, không đổi được'])}</p><${Popconfirm} title=${tx(['講師として登録しますか','Đăng ký làm giảng viên?'])} onConfirm=${claim} okText=${tx(['登録する','Đăng ký'])} cancelText=${tx(['やめる','Thôi'])}><${Button} type="primary" size="large">${tx(['講師として登録する','Đăng ký làm giảng viên'])}<//><//></div>`
+  :html`<div><${Alert} type="warning" showIcon message=${tx(['このアカウントは講師として登録されていません','Tài khoản này chưa được đăng ký giảng viên'])} description=${tx(['最初に登録したGoogleアカウントでログインしなおしてください','Hãy đăng nhập lại bằng tài khoản Google đã đăng ký'])}/><${Button} style=${{marginTop:10}} onClick=${logout}>${tx(['ログアウト','Đăng xuất'])}<//></div>`}
+ <//></div>`;
+}
+function HostTurn(){
+ const g=G();
+ return html`<${Card} title=${I(['1. ターンとタイマー','1. Lượt và hẹn giờ'])}>
+  <${Radio.Group} optionType="button" buttonStyle="solid" value=${g.turn} onChange=${e=>patch('game/state',{turn:e.target.value},0)} options=${TURNS.map((tn,i)=>({value:i,label:tn.code+' '+tx(tn.short)}))}/>
+  <div style=${{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap',marginTop:14}}>
+   ${[3,5,10,12,15,20].map(m=>html`<${Button} key=${m} onClick=${()=>patch('game/state',{timer:{end:Date.now()+m*60000,min:m}},0)}>${m}${tx(['分',' phút'])}<//>`)}
+   <${Button} danger onClick=${()=>patch('game/state',{timer:null},0)}>${tx(['タイマーを止める','Dừng hẹn giờ'])}<//>
+   <${Clock} big/>
+  </div>
+  <div style=${{display:'flex',gap:10,alignItems:'center',marginTop:14}}><${Switch} checked=${!!g.showScores} onChange=${v=>patch('game/state',{showScores:v},0)}/><span>${I(['全体画面とチーム画面に「主賓からのひとこと」を出す','Hiện “Lời của khách mời” cho mọi người'])}</span></div>
+  <p className="note" style=${{marginTop:6}}>${P(['目安：T0 6分、T1 12分、T2〜T4 各11分、T5 20分','Gợi ý: T0 6 phút, T1 12 phút, T2 đến T4 mỗi lượt 11 phút, T5 20 phút'])}</p>
+ <//>`;
+}
+function HostCards(){
+ const g=G(),all=SEC?.cards||[],dealtIds=new Set((g.dealt||[]).map(x=>x.id));
+ const cards=H.cf==='turn'?all.filter(c=>c.turn===g.turn):all;
+ const sel=c=>H.dealSel[c.id]??=(c.target==='ALL'?TEAMS.map(x=>x.id):[c.target]);
+ const deal=(c,list)=>{if(!list.length){say(['配るチームを選んでください','Hãy chọn đội nhận thẻ'],'warning');return false}
+  patch('game/state',{dealt:[...(G().dealt||[]),{id:c.id,turn:G().turn,teams:TEAMS.map(x=>x.id).filter(x=>list.includes(x)),ja:c.ja,vi:c.vi||'',at:Date.now()}]},0);say(['カードを配りました','Đã phát thẻ']);return true};
+ const topts=TEAMS.map(x=>({value:x.id,label:x.name}));
+ return html`<${Card} title=${I(['2. トラブルカード','2. Thẻ sự cố'])} extra=${html`<${Segmented} size="small" value=${H.cf} onChange=${v=>{H.cf=v;emit()}} options=${[{value:'turn',label:tx(['このターン','Lượt này'])},{value:'all',label:tx(['すべて','Tất cả'])}]}/>`}>
+  ${!secLoaded?html`<p className="note">${tx(['読みこみ中','Đang tải'])}</p>`:!all.length?html`<${Alert} type="info" showIcon message=${tx(['カードと隠し情報が未登録です','Chưa đăng ký thẻ và thông tin ẩn'])} description=${tx(['下の「5. データ」で、配布されたJSONを貼りつけて登録します。自由カードは登録なしで使えます','Dán JSON ở mục “5. Dữ liệu” bên dưới. Thẻ tự do dùng được ngay'])}/>`:null}
+  ${all.length&&!cards.length?html`<p className="note">${P(['このターンに配るカードはありません','Lượt này không có thẻ'])}</p>`:null}
+  <div className="grid2">${cards.map(c=>html`<div key=${c.id} className="hcard">
+   <div style=${{display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}}><${Tag} color="#d00a2c">${c.id}<//><span className="note">${TURNS[c.turn]?.code||''}｜${TEAM[c.target]?.name||tx(['全チーム','Tất cả đội'])}</span>${dealtIds.has(c.id)?html`<${Tag} color="green">${tx(['配布済み','Đã phát'])}<//>`:null}</div>
+   <p style=${{fontWeight:700,margin:'6px 0'}}>${L(c.ja,c.vi||'')}</p>
+   <p className="note">${tx(['期待する動き','Hành động mong đợi'])}：${c.hint||''}</p>
+   <div style=${{marginTop:6}}><${Checkbox.Group} options=${topts} value=${sel(c)} onChange=${v=>{H.dealSel[c.id]=v;emit()}}/></div>
+   <${Button} type="primary" size="small" style=${{marginTop:6}} onClick=${()=>deal(c,sel(c))}>${tx(['配る','Phát'])}<//>
+  </div>`)}</div>
+  <${Divider} orientation="left" plain>${tx(['自由カード','Thẻ tự do'])}<//>
+  <div className="formgrid"><${TextArea} value=${H.free.ja} placeholder="日本語" autoSize=${{minRows:2}} onChange=${e=>{H.free.ja=e.target.value;emit()}}/><${TextArea} value=${H.free.vi} placeholder="Tiếng Việt" autoSize=${{minRows:2}} onChange=${e=>{H.free.vi=e.target.value;emit()}}/></div>
+  <div style=${{marginTop:6}}><${Checkbox.Group} options=${topts} value=${H.free.teams} onChange=${v=>{H.free.teams=v;emit()}}/></div>
+  <${Button} size="small" style=${{marginTop:6}} onClick=${()=>{if(!H.free.ja.trim()){say(['カードの文面を入れてください','Hãy nhập nội dung thẻ'],'warning');return}const n=(G().dealt||[]).filter(x=>String(x.id).startsWith('FREE')).length+1;if(deal({id:'FREE'+n,ja:H.free.ja.trim(),vi:H.free.vi.trim()},H.free.teams))H.free={ja:'',vi:'',teams:[]};emit()}}>${tx(['自由カードを配る','Phát thẻ tự do'])}<//>
+  ${(g.dealt||[]).length?html`<div><${Divider} orientation="left" plain>${tx(['配布済み','Đã phát'])}<//>${(g.dealt||[]).map((x,i)=>html`<div key=${i} className="dl"><${Tag}>${TURNS[x.turn]?.code||''}<//><b>${x.id}</b><span className="note">${(x.teams||[]).map(y=>TEAM[y]?.name||y).join('、')}</span><span style=${{flex:1}}>${x.ja}</span><${Popconfirm} title=${tx(['このカードを取り消しますか','Hủy thẻ này?'])} onConfirm=${()=>{const a=[...(G().dealt||[])];a.splice(i,1);patch('game/state',{dealt:a},0)}}><${Button} size="small" type="text" danger>${tx(['取り消す','Hủy'])}<//><//></div>`)}</div>`:null}
+ <//>`;
+}
+function tpl(p,kind,i){
+ const f=p.f||{},s=p.snap||{};
+ if(kind==='hid'){const h=(SEC?.hidden?.[p.team]||[])[i];return h?`${h[0]}。\n${h[1]}.`:''}
+ if(kind==='opt')return `了解しました。選べる手は2つあります。案A「${f.a||''}」か、案B「${f.b||''}」か。今日決めれば、どちらも間に合います。どちらにしますか。\nĐã rõ. Có 2 cách: A “${f.a||''}” hoặc B “${f.b||''}”. Quyết trong hôm nay thì cả hai đều kịp. Các bạn chọn cách nào?`;
+ if(kind==='sym')return `昨日なら、どうにでもなりました。${s.fee?`今日はキャンセル料が${s.fee}%かかります。`:'今日は、選べる手がほとんど残っていません。'}出せるもので、最高の会にしてください。\nHôm qua thì còn nhiều cách. ${s.fee?`Hôm nay phí hủy là ${s.fee}%.`:'Hôm nay gần như không còn lựa chọn.'} Hãy làm buổi tiệc tuyệt nhất với những gì đang có.`;
+ if(kind==='ok')return '計画を受けとりました。このまま進めてください。\nĐã nhận kế hoạch. Cứ tiến hành như vậy.';
+ if(kind==='miss')return `計画を受けとりました。点検で足りない項目があります。${(p.f?.of||7)-(p.f?.ok||0)}つ埋めてから、もう一度出してください。\nĐã nhận kế hoạch. Còn ${(p.f?.of||7)-(p.f?.ok||0)} mục kiểm tra chưa đạt. Hãy bổ sung rồi nộp lại.`;
+ return '';
+}
+function HostInbox(){
+ const need=p=>['Q','ESC','PLAN'].includes(p.kind)&&!REP[p.id];
+ const n=POSTS.filter(need).length;
+ const list=POSTS.slice().reverse().filter(p=>H.filter==='all'||need(p));
+ const send=async id=>{const txt=String(H.rdraft[id]||'').trim();if(!txt||busy['r'+id])return;busy['r'+id]=1;emit();try{await db.doc('replies/'+id).set({text:txt,at:Date.now()});delete H.rdraft[id];say(['返信しました','Đã trả lời'])}catch(e){werr(e)}busy['r'+id]=0;emit()};
+ return html`<${Card} title=${I(['3. 受信箱','3. Hộp thư'])} extra=${html`<${Segmented} size="small" value=${H.filter} onChange=${v=>{H.filter=v;emit()}} options=${[{value:'open',label:tx(['未返信','Chưa trả lời'])+' '+n},{value:'all',label:tx(['すべて','Tất cả'])}]}/>`}>
+  ${list.length?html`<div className="feed">${list.map(p=>{const hid=p.kind==='Q'?(SEC?.hidden?.[p.team]||[]):[];const bt=(k,l,i)=>html`<${Button} key=${k+(i??'')} size="small" onClick=${()=>{H.rdraft[p.id]=tpl(p,k,i);emit()}}>${l}<//>`;
+   return html`<div key=${p.id} className="inbox"><${PostItem} p=${p} showTeam/>
+    <${Space} wrap size=${4} style=${{margin:'6px 0'}}>${hid.map((h,i)=>bt('hid',tx(['隠し情報','Ẩn'])+' '+(i+1)+'：'+h[0],i))}${p.kind==='ESC'?[bt('opt',tx(['選択肢を出す','Đưa lựa chọn'])),bt('sym',tx(['期限後の同情','Cảm thông sau hạn']))]:null}${p.kind==='PLAN'?[bt('ok',tx(['受けとった','Đã nhận'])),bt('miss',tx(['点検が足りない','Thiếu mục']))]:null}<//>
+    <${TextArea} value=${H.rdraft[p.id]??''} autoSize=${{minRows:2,maxRows:6}} placeholder=${tx(['返信','Trả lời'])} onChange=${e=>{H.rdraft[p.id]=e.target.value;emit()}}/>
+    <${Button} type="primary" size="small" style=${{marginTop:6}} loading=${!!busy['r'+p.id]} onClick=${()=>send(p.id)}>${REP[p.id]?tx(['返信を書きなおす','Sửa trả lời']):tx(['返信する','Trả lời'])}<//>
+   </div>`})}</div>`:html`<${Empty} image=${Empty.PRESENTED_IMAGE_SIMPLE} description=${tx(['返信待ちはありません','Không có tin chờ trả lời'])}/>`}
+ <//>`;
+}
+function HostTeams(){
+ return html`<${Card} title=${I(['4. 隠し情報と、主賓からのひとこと','4. Thông tin ẩn và lời của khách mời'])}>
+  <p className="note" style=${{marginBottom:10}}>${P(['点数はつけません。最後に主賓として、各チームへひとこと感想を書きます。上のスイッチを入れると全員に見えます','Không chấm điểm. Cuối buổi, với vai khách mời, viết một lời nhận xét cho mỗi đội. Bật công tắc ở trên thì mọi người thấy'])}</p>
+  <div className="grid2">${TEAMS.map(T=>{const c=calc(T.id),hid=SEC?.hidden?.[T.id]||[];return html`<div key=${T.id} className="hcard">
+   <div className="tch"><span dangerouslySetInnerHTML=${{__html:ICON[T.id]}}/><div><b>${T.name}</b><div className="note">${tx(T.ev)}｜${c.shop?tx(c.shop.name):tx(['店は未定','Chưa có quán'])}｜${tx(['予備','Dự phòng'])} ${pc(c.rr)}</div></div></div>
+   ${hid.length?html`<ul className="hid">${hid.map((h,i)=>html`<li key=${i}>${L(h[0],h[1])}</li>`)}</ul>`:null}
+   <${TextArea} value=${score(T.id).note||''} autoSize=${{minRows:2,maxRows:5}} placeholder=${tx(['主賓からのひとこと','Lời của khách mời'])} onChange=${e=>patch('scores/'+T.id,{note:e.target.value},800)}/>
+  </div>`})}</div>
+ <//>`;
+}
+async function resetAll(){
+ busy.reset=1;emit();
+ try{for(const k in Qw){clearTimeout(Qw[k].t);Qw[k].pending={}}
+  for(const p of POSTS)await db.doc('posts/'+p.id).delete();
+  for(const id in REP)await db.doc('replies/'+id).delete();
+  for(const x of TEAMS){await db.doc('scores/'+x.id).delete();await db.doc('teams/'+x.id).set(defTeam(x.id))}
+  await db.doc('game/state').set(defGame());for(const k in ui)delete ui[k];for(const k in draft)delete draft[k];say(['初期化しました','Đã khởi tạo lại'])}catch(e){werr(e)}
+ busy.reset=0;emit();
+}
+async function saveSecret(){
+ let o;try{o=JSON.parse(H.sec)}catch(e){say(['JSONの形式が正しくありません','JSON không đúng định dạng'],'error');return}
+ if(!o||!isObj(o.hidden)||!Array.isArray(o.cards)){say(['hidden と cards が必要です','Cần có hidden và cards'],'error');return}
+ try{await db.doc('host/secret').set(o);H.sec='';H.secOpen=false;say(['登録しました','Đã đăng ký'])}catch(e){werr(e)}emit();
+}
+function HostData(){
+ const has=!!(SEC&&(SEC.cards||[]).length);
+ return html`<${Card} title=${I(['5. データ','5. Dữ liệu'])}>
+  <p style=${{fontWeight:700}}>${I(['カードと隠し情報','Thẻ và thông tin ẩn'])}：${has?tx(['登録済み','Đã đăng ký'])+'（'+SEC.cards.length+tx(['枚',' thẻ'])+'）':tx(['未登録','Chưa đăng ký'])}</p>
+  ${has&&!H.secOpen?html`<${Button} size="small" style=${{marginTop:6}} onClick=${()=>{H.secOpen=true;emit()}}>${tx(['登録しなおす','Đăng ký lại'])}<//>`:html`<div style=${{marginTop:6}}><p className="note">${P(['配布された day2_cards_hidden.json の中身を、全部コピーして貼りつけます','Sao chép toàn bộ nội dung day2_cards_hidden.json rồi dán vào'])}</p><${TextArea} value=${H.sec} autoSize=${{minRows:4,maxRows:10}} placeholder='{"hidden":{...},"cards":[...]}' onChange=${e=>{H.sec=e.target.value;emit()}}/><${Button} type="primary" size="small" style=${{marginTop:6}} onClick=${saveSecret}>${tx(['登録する','Đăng ký'])}<//></div>`}
+  <${Divider}/>
+  <${Popconfirm} title=${tx(['すべての投稿・返信・チームの入力を消して、T0に戻しますか','Xóa mọi bài đăng, trả lời, dữ liệu đội và về T0?'])} description=${tx(['元に戻せません','Không thể hoàn tác'])} okText=${tx(['初期化する','Khởi tạo lại'])} cancelText=${tx(['やめる','Thôi'])} okButtonProps=${{danger:true}} onConfirm=${resetAll}><${Button} danger loading=${!!busy.reset}>${tx(['ゲームを初期化する','Khởi tạo lại trò chơi'])}<//><//>
+  <p className="note" style=${{marginTop:6}}>${P(['本番の前に、リハーサルのデータを消すときに使います。カードと隠し情報は残ります','Dùng để xóa dữ liệu tập dượt trước buổi thật. Thẻ và thông tin ẩn được giữ lại'])}</p>
+ <//>`;
+}
+function HostPage(){
+ if(!owner)return html`<${HostLogin}/>`;
+ return html`<div className="wrap page hostp">
+  <div className="sech"><h2>${P(['講師の画面','Màn hình giảng viên'])}</h2>${DEMO?html`<${Tag} color="orange">${tx(['練習モード','Chế độ luyện tập'])}<//>`:html`<${Button} size="small" onClick=${logout}>${tx(['ログアウト','Đăng xuất'])}<//>`}</div>
+  <div className="hstack"><${HostTurn}/><${HostCards}/><${HostInbox}/><${HostTeams}/><${HostData}/></div>
+ </div>`;
+}
+
+/* ---------- data adapters ---------- */
 function mkDb(fs){
  const mapE=e=>({code:e?.code==='permission-denied'?'invalid_argument':e?.code==='unavailable'?'unavailable':(e?.code||'unavailable'),message:e?.message||''});
  const wd=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
@@ -655,157 +988,68 @@ function mkDb(fs){
   onSnapshot:(n,er)=>fSnap(c,q=>n({docs:q.docs.map(wd),size:q.size,empty:q.empty,metadata:q.metadata}),e=>er&&er(mapE(e)))}};
  return{doc:docRef,collection:colRef};
 }
-
-/* ---------- writes ---------- */
-function patch(path,obj,delay=700){
- if(!db||ro)return;
- const q=Qw[path]??={pending:{},busy:false,t:0};
- q.pending=merge(q.pending,obj);clearTimeout(q.t);q.t=setTimeout(()=>flush(path),delay);render();
-}
-async function flush(path){
- const q=Qw[path];if(!q||q.busy)return;clearTimeout(q.t);
- const body=q.pending;if(!Object.keys(body).length)return;
- q.busy=true;
- try{await write(path,body);q.pending=diffOut(q.pending,body)}catch(e){q.pending={};werr(e)}
- finally{q.busy=false;if(Object.keys(q.pending).length)flush(path);else render()}
-}
-/* drop what was just written, keep edits typed during the write */
-function diffOut(cur,sent){if(cur===sent)return{};const o={};for(const k in cur){if(!(k in sent))o[k]=cur[k];else if(isObj(cur[k])&&isObj(sent[k])){const d=diffOut(cur[k],sent[k]);if(Object.keys(d).length)o[k]=d}else if(cur[k]!==sent[k])o[k]=cur[k]}return o}
-async function write(path,body){
- const ref=db.doc(path);
- try{await ref.update(body)}catch(e){
-  if(e?.code==='unavailable'){await sleep(400+Math.random()*700);return ref.update(body)}
-  if(e?.code!=='invalid_argument')throw e;
-  const s=await ref.get();if(s.exists)throw e;
-  await ref.set(merge(defFor(path),body));
- }
-}
-function werr(e){
- const c=e?.code;
- if(c==='invalid_argument'||c==='not_granted'){ro=true;flash=['書きこみが拒否されました。再読みこみしても直らない場合は、講師に知らせてください','Không ghi được. Nếu tải lại trang vẫn không được, hãy báo giảng viên']}
- else if(c==='quota_exceeded')flash=['保存の上限に達しました。講師に知らせてください','Đã chạm giới hạn lưu. Hãy báo giảng viên'];
- else flash=['保存できませんでした。少し待って、もう一度試してください','Chưa lưu được. Hãy thử lại sau một chút'];
- render();
-}
-const nest=(k,v)=>k.split('.').reduceRight((acc,part)=>({[part]:acc}),v);
-async function addPost(t,kind,f){
- const c=calc(t);
- const snap={ratio:c.ratio,rr:c.rr,reserve:c.reserve,und:c.undR,fee:c.feeNow,shop:c.tm.shop||'',heads:c.heads,spend:c.spend};
- try{await db.collection('posts').add({team:t,turn:G().turn,kind,at:Date.now(),f,snap});return true}catch(e){werr(e);return false}
+/* 練習モード：この端末のブラウザだけに保存する */
+function mkLocalDb(){
+ const KEY='d2demo';let S={};try{S=JSON.parse(ls(KEY)||'{}')||{}}catch(e){S={}}
+ const LS=new Map(),par=p=>p.split('/').slice(0,-1).join('/'),cl=o=>o==null?o:JSON.parse(JSON.stringify(o));
+ const save=()=>ls(KEY,JSON.stringify(S));
+ const fire=p=>{for(const k of [p,par(p)]){const s=LS.get(k);if(s)for(const f of [...s])f()}};
+ const fireAll=()=>{for(const s of LS.values())for(const f of [...s])f()};
+ const sd=p=>({id:p.split('/').pop(),exists:p in S,data:()=>cl(S[p]),metadata:{fromCache:false}});
+ const sc=c=>{const docs=Object.keys(S).filter(k=>par(k)===c).map(sd);return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}}};
+ const on=(p,f)=>{if(!LS.has(p))LS.set(p,new Set());LS.get(p).add(f);setTimeout(f,0);return()=>LS.get(p).delete(f)};
+ addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue||'{}')||{}}catch(x){S={}}fireAll()}});
+ const doc=p=>({get:async()=>sd(p),set:async b=>{S[p]=cl(b);save();fire(p)},update:async b=>{S[p]=merge(S[p]||{},cl(b));save();fire(p)},delete:async()=>{delete S[p];save();fire(p)},onSnapshot:n=>on(p,()=>n(sd(p)))});
+ const collection=c=>({add:async b=>{const id=nid('p');S[c+'/'+id]=cl(b);save();fire(c+'/'+id);return{id}},onSnapshot:n=>on(c,()=>n(sc(c)))});
+ return{doc,collection,clear:()=>{S={};save();fireAll()}};
 }
 
-/* ---------- events ---------- */
-document.addEventListener('input',e=>{
- const el=e.target;
- if(el.dataset.t&&el.dataset.k){const v=el.type==='number'?(el.value===''?'':num(el.value)):el.value;patch('teams/'+el.dataset.t,nest(el.dataset.k,v),el.type==='number'?500:900);return}
- if(el.dataset.d){const [t,k,f]=el.dataset.d.split('|');((draft[t]??={})[k]??={})[f]=el.value;if(k==='ESC'||k==='WORK')render();return}
- if(el.dataset.r!=null){rdraft[el.dataset.r]=el.value;return}
- if(el.dataset.s){const v=el.type==='number'?num(el.value):el.value;patch('scores/'+el.dataset.s,{[el.dataset.k]:v},700);return}
- if(el.dataset.free){free[el.dataset.free]=el.value;return}
- if(el.dataset.secret){secretDraft=el.value;return}
-});
-document.addEventListener('change',e=>{
- const el=e.target;
- if(el.tagName==='SELECT'&&el.dataset.t&&el.dataset.k){patch('teams/'+el.dataset.t,nest(el.dataset.k,el.value),0);return}
- if(el.tagName==='SELECT'&&el.dataset.d){const [t,k,f]=el.dataset.d.split('|');((draft[t]??={})[k]??={})[f]=el.value;return}
- if(el.dataset.act==='dealsel'){const s=dealSel[el.dataset.c];if(s){el.checked?s.add(el.dataset.v):s.delete(el.dataset.v)}return}
- if(el.dataset.act==='freesel'){const s=new Set(free.teams);el.checked?s.add(el.dataset.v):s.delete(el.dataset.v);free.teams=[...s];return}
- if(el.dataset.t&&el.dataset.k&&el.type==='number')flush('teams/'+el.dataset.t);
-});
-document.addEventListener('click',async e=>{
- const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;
- const a=b.dataset.act,t=b.dataset.t,v=b.dataset.v;
- if(a==='lang'){lang=v;ls('d2lang',v);render();return}
- if(a==='noflash'){flash=null;render();return}
- if(a==='ktab'){ktab[t]=v;render();return}
- if(a==='color'){((draft[t]??={}).STATUS??={}).color=v;render();return}
- if(a==='login'){if(!AUTH)return;try{await signInWithPopup(AUTH,new GoogleAuthProvider())}catch(err){flash=['ログインできませんでした','Không đăng nhập được'];render()}return}
- if(a==='logout'){if(!AUTH)return;owner=false;try{await signOut(AUTH)}catch(err){}render();return}
- if(a==='claimhost'){if(!db||!ME||ME.isAnonymous)return;try{await db.doc('config/host').set({uid:ME.uid,at:Date.now()})}catch(err){flash=['登録できませんでした。すでに別の講師が登録されている可能性があります','Không đăng ký được. Có thể đã có giảng viên khác']}render();return}
- if(!db)return;
- if(a==='shop'){const tm=team(t);if(tm.shop===v)return;const cur=SHOP[tm.shop];if(cur&&cur.fee(dOf(G().turn))>0){shopAsk[t]=v;render();return}shopAsk[t]=null;patch('teams/'+t,{shop:v},0);return}
- if(a==='shopno'){shopAsk[t]=null;render();return}
- if(a==='shopyes'){const c=calc(t),to=shopAsk[t];if(!to||!c.shop)return;shopAsk[t]=null;const amt=c.feeNow/100*c.shop.price*c.heads;patch('teams/'+t,{shop:to,fees:{[nid('f')]:{turn:G().turn,shop:c.shop.id,pct:c.feeNow,amt,ord:Date.now()}}},0);return}
- if(a==='addline'){const ord=Math.max(0,...sorted(team(t).lines).map(x=>num(x.ord)))+1,id=nid('l');focusKey=t+'-l-'+id;patch('teams/'+t,{lines:{[id]:{label:'',amt:0,tag:'C',ord}}},0);return}
- if(a==='delline'){patch('teams/'+t,{lines:{[v]:{del:true}}},0);return}
- if(a==='addtask'){const ord=Math.max(0,...sorted(team(t).tasks).map(x=>num(x.ord)))+1,id=nid('x');focusKey=t+'-t-'+id;patch('teams/'+t,{tasks:{[id]:{name:'',o:'',m:'',p:'',owner:'',added:true,ord}}},0);return}
- if(a==='deltask'){patch('teams/'+t,{tasks:{[v]:{del:true}}},0);return}
- if(a==='plan'){if(busy['plan'+t])return;busy['plan'+t]=1;render();const c=calc(t),ck=checks(t,c),n=num(c.tm.base?.n)+1;
-  patch('teams/'+t,{base:{spend:c.spend,budget:c.budget,heads:c.heads,fee:c.fee,turn:G().turn,n,at:Date.now()}},0);await flush('teams/'+t);
-  const ok=await addPost(t,'PLAN',{n,ok:ck.filter(x=>x.ok).length,of:ck.length});busy['plan'+t]=0;if(ok)flash=n>1?['再計画を記録しました。判定値は1.00に戻ります','Đã ghi kế hoạch mới. Giá trị về 1,00']:['計画を提出しました。部長が確認します','Đã nộp kế hoạch. Trưởng phòng sẽ xem'];render();return}
- if(a==='post'){if(busy['post'+t])return;const k=v,d=(draft[t]||{})[k]||{},s=x=>String(d[x]||'').trim();
-  const need={STATUS:d.color!=null&&d.color!=='',ESC:s('sit')&&s('a')&&s('b'),Q:s('q'),FINAL:s('flow'),WORK:s('word')}[k];
-  if(!need){flash={STATUS:['色を1つ選んでください','Hãy chọn 1 màu'],ESC:['状況と案A・案Bを書いてください','Hãy viết tình hình và phương án A, B'],Q:['質問を書いてください','Hãy viết câu hỏi'],FINAL:['段取りを書いてください','Hãy viết trình tự'],WORK:['自分の案件の1語を書いてください','Hãy viết 1 từ về dự án của bạn']}[k];render();return}
-  if(k==='Q'&&POSTS.filter(p=>p.team===t&&p.kind==='Q').length>=3)return;
-  busy['post'+t]=1;render();const f={};for(const x in d)f[x]=k==='STATUS'&&x==='color'?+d[x]:s(x);
-  const ok=await addPost(t,k,f);busy['post'+t]=0;if(ok){draft[t][k]={};flash=['投稿しました','Đã đăng']}render();return}
- /* host */
- if(!owner)return;
- if(a==='turn'){patch('game/state',{turn:+v},0);return}
- if(a==='timer'){patch('game/state',{timer:+v?{end:Date.now()+v*60000,min:+v}:null},0);return}
- if(a==='showsc'){patch('game/state',{showScores:!G().showScores},0);return}
- if(a==='deal'){const c=(SEC?.cards||[]).find(x=>x.id===b.dataset.c);const s=dealSel[b.dataset.c];if(!c||!s||!s.size){flash=['配るチームを選んでください','Hãy chọn đội nhận thẻ'];render();return}
-  patch('game/state',{dealt:[...(G().dealt||[]),{id:c.id,turn:G().turn,teams:TEAMS.map(x=>x.id).filter(x=>s.has(x)),ja:c.ja,vi:c.vi,at:Date.now()}]},0);return}
- if(a==='dealfree'){if(!free.ja.trim()||!free.teams.length){flash=['カードの文面と、配るチームを入れてください','Hãy nhập nội dung thẻ và chọn đội'];render();return}
-  const n=(G().dealt||[]).filter(x=>String(x.id).startsWith('FREE')).length+1;
-  patch('game/state',{dealt:[...(G().dealt||[]),{id:'FREE'+n,turn:G().turn,teams:TEAMS.map(x=>x.id).filter(x=>free.teams.includes(x)),ja:free.ja.trim(),vi:free.vi.trim(),at:Date.now()}]},0);free={ja:'',vi:'',teams:[]};return}
- if(a==='undeal'){const arr=[...(G().dealt||[])];arr.splice(+v,1);patch('game/state',{dealt:arr},0);return}
- if(a==='tpl'||a==='tplhid'){const p=POSTS.find(x=>x.id===b.dataset.id);if(!p)return;const f=p.f||{},s=p.snap||{};let txt='';
-  if(a==='tplhid'){const h=(SEC?.hidden?.[p.team]||[])[+v];if(h)txt=`${h[0]}。\n${h[1]}.`}
-  else if(v==='opt')txt=`了解しました。選べる手は2つあります。案A「${f.a||''}」か、案B「${f.b||''}」か。今日決めれば、どちらも間に合います。どちらにしますか。\nĐã rõ. Có 2 cách: A “${f.a||''}” hoặc B “${f.b||''}”. Quyết trong hôm nay thì cả hai đều kịp. Các bạn chọn cách nào?`;
-  else if(v==='sym')txt=`昨日なら、どうにでもなりました。${s.fee?`今日はキャンセル料${s.fee}%です。`:'今日は、選べる手がほとんど残っていません。'}出せるもので、最高の会にしてください。\nHôm qua thì còn nhiều cách. ${s.fee?`Hôm nay phí hủy là ${s.fee}%.`:'Hôm nay gần như không còn lựa chọn.'} Hãy làm buổi tiệc tuyệt nhất với những gì đang có.`;
-  else if(v==='ok')txt='計画を受けとりました。このまま進めてください。\nĐã nhận kế hoạch. Cứ tiến hành như vậy.';
-  rdraft[p.id]=txt;render();return}
- if(a==='reply'){const id=b.dataset.id,txt=String(rdraft[id]||'').trim();if(!txt||busy['r'+id])return;busy['r'+id]=1;render();
-  try{await db.doc('replies/'+id).set({text:txt,at:Date.now()});delete rdraft[id]}catch(err){werr(err)}busy['r'+id]=0;render();return}
- if(a==='savesecret'){let o;try{o=JSON.parse(secretDraft)}catch(err){flash=['JSONの形式が正しくありません','JSON không đúng định dạng'];render();return}
-  if(!o||!isObj(o.hidden)||!Array.isArray(o.cards)){flash=['hiddenとcardsが必要です','Cần có hidden và cards'];render();return}
-  try{await db.doc('host/secret').set(o);secretDraft='';flash=['登録しました','Đã đăng ký']}catch(err){werr(err)}render();return}
- if(a==='reset'){resetAsk=true;render();return}
- if(a==='resetno'){resetAsk=false;render();return}
- if(a==='resetyes'){resetAsk=false;busy.reset=1;render();
-  try{for(const k in Qw){clearTimeout(Qw[k].t);Qw[k].pending={}}
-   for(const p of POSTS)await db.doc('posts/'+p.id).delete();
-   for(const id in REP)await db.doc('replies/'+id).delete();
-   for(const x of TEAMS){await db.doc('scores/'+x.id).delete();await db.doc('teams/'+x.id).set(defTeam(x.id))}
-   await db.doc('game/state').set(defGame());flash=['初期化しました','Đã khởi tạo lại']}catch(err){werr(err)}
-  busy.reset=0;render();return}
-});
-function route(){const h=decodeURIComponent(location.hash.slice(1));view=h==='host'||h==='all'||TEAM[h]?h:'all';try{window.scrollTo(0,0)}catch(e){}}
-addEventListener('hashchange',()=>{route();render()});
+/* ---------- app shell ---------- */
+const DEMO=new URLSearchParams(location.search).has('demo');
+function Footer(){return html`<footer className="foot"><div className="wrap">${P(['Day2 幹事ゲーム v1.2｜本物の店は予約しません。判断は本物です','Trò chơi ban tổ chức Day2 v1.2 | Không đặt quán thật. Quyết định là thật'])}${DEMO?html`<div style=${{marginTop:8}}><${Popconfirm} title=${tx(['練習データを消しますか','Xóa dữ liệu luyện tập?'])} onConfirm=${()=>{db.clear();say(['消しました','Đã xóa'])}}><${Button} size="small">${tx(['練習データを消す','Xóa dữ liệu luyện tập'])}<//><//> <a href=${location.pathname+location.hash}>${tx(['練習モードを終える','Thoát luyện tập'])}</a></div>`:null}</div></footer>`}
+function Shell(){
+ useStore();
+ const page=view==='howto'?html`<${HowTo}/>`:view==='all'?html`<${Overview}/>`:view==='host'?html`<${HostPage}/>`:html`<${TeamPage} t=${view}/>`;
+ return html`<${React.Fragment}><${Bridge}/><${Header}/>${view!=='howto'?html`<${TurnStrip}/>`:null}<main key=${view}>${page}</main><${Footer}/><//>`;
+}
+function route(){const h=decodeURIComponent(location.hash.slice(1));view=['howto','all','host'].includes(h)||TEAM[h]?h:'howto';try{window.scrollTo(0,0)}catch(e){}emit()}
+addEventListener('hashchange',route);
 addEventListener('pagehide',()=>{for(const p in Qw)flush(p)});
 
 /* ---------- boot ---------- */
 let subscribed=false;
 function subscribe(){
  subscribed=true;
- let live=false;const to=setTimeout(()=>{if(!live){status='stale';render()}},10000);
+ let live=false;const to=setTimeout(()=>{if(!live){status='stale';emit()}},10000);
  const ok=m=>{if(m&&!m.fromCache&&!live){live=true;clearTimeout(to);status='live'}};
- const bad=e=>{clearTimeout(to);status='error';render()};
- db.doc('config/host').onSnapshot(s=>{hostUid=s.exists?(s.data().uid||null):null;setOwner();render()},()=>{hostUid=null;render()});
- db.doc('game/state').onSnapshot(s=>{G0=merge(defGame(),s.exists?s.data():{});ok(s.metadata);render()},bad);
- db.collection('teams').onSnapshot(q=>{const o={};for(const x of q.docs)o[x.id]=x.data();TD=o;ok(q.metadata);render()},bad);
- db.collection('posts').onSnapshot(q=>{POSTS=q.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));render()},bad);
- db.collection('replies').onSnapshot(q=>{const o={};for(const x of q.docs)o[x.id]=x.data();REP=o;render()},bad);
- db.collection('scores').onSnapshot(q=>{const o={};for(const x of q.docs)o[x.id]=x.data();SC=o;render()},bad);
+ const bad=e=>{clearTimeout(to);status='error';emit()};
+ db.doc('config/host').onSnapshot(s=>{hostUid=s.exists?(s.data().uid||null):null;setOwner();emit()},()=>{hostUid=null;emit()});
+ db.doc('game/state').onSnapshot(s=>{G0=merge(defGame(),s.exists?s.data():{});ok(s.metadata);emit()},bad);
+ db.collection('teams').onSnapshot(q=>{const o={};for(const x of q.docs)o[x.id]=x.data();TD=o;ok(q.metadata);emit()},bad);
+ db.collection('posts').onSnapshot(q=>{POSTS=q.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));emit()},bad);
+ db.collection('replies').onSnapshot(q=>{const o={};for(const x of q.docs)o[x.id]=x.data();REP=o;emit()},bad);
+ db.collection('scores').onSnapshot(q=>{const o={};for(const x of q.docs)o[x.id]=x.data();SC=o;emit()},bad);
 }
 function setOwner(){
  owner=!!ME&&!ME.isAnonymous&&!!hostUid&&hostUid===ME.uid;
- if(owner&&!secSub)secSub=db.doc('host/secret').onSnapshot(s=>{SEC=s.exists?s.data():null;secLoaded=true;render()},()=>{secLoaded=true;render()});
+ if(owner&&!secSub)secSub=db.doc('host/secret').onSnapshot(s=>{SEC=s.exists?s.data():null;secLoaded=true;emit()},()=>{secLoaded=true;emit()});
  if(!owner&&secSub){secSub();secSub=null;SEC=null;secLoaded=false}
 }
 function start(){
- lang=ls('d2lang')||'both';if(!['both','ja','vi'].includes(lang))lang='both';
- route();draw();
- if(!FIREBASE_CONFIG.projectId){status='setup';render();return}
+ lang=ls('d2lang')||'both';if(!['both','ja','vi'].includes(lang))lang='both';document.documentElement.dataset.lang=lang;
+ route();
+ const theme={token:{colorPrimary:'#1e3a72',colorError:'#d00a2c',colorWarning:'#d48806',borderRadius:10,fontFamily:'"Noto Sans JP","Be Vietnam Pro",system-ui,sans-serif',fontSize:15},components:{Button:{fontWeight:600},Alert:{colorInfoBg:'#eef3fc',colorInfoBorder:'#c9d6f0'}}};
+ ReactDOM.createRoot(document.getElementById('root')).render(html`<${ConfigProvider} theme=${theme}><${AntApp} message=${{maxCount:2,top:64}}><${Shell}/><//><//>`);
+ if(DEMO){db=mkLocalDb();db.doc('config/host').set({uid:'demo',at:Date.now()});ME={uid:'demo',isAnonymous:false};canW=true;hostUid='demo';status='live';subscribe();setOwner();emit();return}
+ if(!FIREBASE_CONFIG.projectId){status='setup';emit();return}
  let fs;
- try{const app=initializeApp(FIREBASE_CONFIG);fs=getFirestore(app);AUTH=getAuth(app)}catch(e){status='error';render();return}
+ try{const app=initializeApp(FIREBASE_CONFIG);fs=getFirestore(app);AUTH=getAuth(app)}catch(e){status='error';emit();return}
  db=mkDb(fs);
  onAuthStateChanged(AUTH,async u=>{
-  if(!u){ME=null;setOwner();render();try{await signInAnonymously(AUTH)}catch(e){canW=false;flash=['匿名ログインができません。講師に知らせてください','Không đăng nhập ẩn danh được. Hãy báo giảng viên'];render()}return}
+  if(!u){ME=null;setOwner();emit();try{await signInAnonymously(AUTH)}catch(e){canW=false;say(['匿名ログインができません。講師に知らせてください','Không đăng nhập ẩn danh được. Hãy báo giảng viên'],'error');emit()}return}
   ME=u;canW=true;ro=false;setOwner();
   if(!subscribed)subscribe();
-  render();
+  emit();
  });
 }
 start();
