@@ -15,20 +15,16 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
-    match /host/{doc} { allow read, write: if isHost(); }
     match /game/{doc} { allow read: if true; allow write: if isHost(); }
-    match /replies/{doc} { allow read: if true; allow write: if isHost(); }
-    match /scores/{doc} { allow read: if true; allow write: if isHost(); }
-    match /teams/{t} {
+    match /votes/{id} {
       allow read: if true;
-      allow write: if isHost() || (signedIn() && open() && team(t));
-    }
-    match /posts/{id} {
-      allow read: if true;
-      allow create: if signedIn() && open()
+      allow create, update: if signedIn() && open()
+        && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.r + '_' + request.auth.uid
+        && request.resource.data.r in ['J', 'R0', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6']
         && team(request.resource.data.team)
-        && request.resource.data.kind in ['Q', 'STATUS', 'ESC', 'PLAN', 'FINAL', 'WORK'];
-      allow update, delete: if isHost();
+        && request.resource.data.c is int && request.resource.data.c >= 0 && request.resource.data.c < 6;
+      allow delete: if isHost();
     }
   }
 }
