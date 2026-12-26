@@ -100,8 +100,12 @@ a{color:inherit}
 .guest{margin-top:12px;background:#fffaf0;border:1px solid #f1d9a6;border-radius:14px;padding:14px 16px}
 .guest .txt{font-size:17px;font-weight:700}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.steps3 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps3>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
 .steps3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;margin-right:6px}
+.steps3.shots{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.4fr)}
+.shot{margin-top:8px}
+.shot .ant-image{display:block;width:100%}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 /* screen */
 .scr .q{font-size:clamp(26px,3.2vw,40px)}
 .scr .sit{font-size:18px}
@@ -127,7 +131,7 @@ a{color:inherit}
 .sheet{border-collapse:collapse;width:100%}
 .foot{border-top:1px solid var(--line);padding:16px 0 26px;font-size:12px;color:var(--mute);background:#fff;margin-top:30px}
 @media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.picks,.cols,.steps3{grid-template-columns:minmax(0,1fr)}.rhead{grid-template-columns:minmax(0,1fr)}.rhead .pic{display:none}.brand small{display:none}.opt{font-size:16px;padding:12px}}
+@media(max-width:640px){.picks,.cols,.steps3,.steps3.shots{grid-template-columns:minmax(0,1fr)}.shot.team,.shot.vote{max-width:240px;margin-left:auto;margin-right:auto}.rhead{grid-template-columns:minmax(0,1fr)}.rhead .pic{display:none}.brand small{display:none}.opt{font-size:16px;padding:12px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -147,7 +151,7 @@ const FIREBASE_CONFIG={apiKey:"AIzaSyD6nvwiwXbvZAckkiUOD4kiEXojBB1KwUM",authDoma
 const {React,ReactDOM,antd,htm}=window;
 const html=htm.bind(React.createElement);
 const {useState,useEffect,useSyncExternalStore}=React;
-const {ConfigProvider,App:AntApp,Button,Tag,Segmented,Popconfirm,Alert}=antd;
+const {ConfigProvider,App:AntApp,Button,Tag,Segmented,Popconfirm,Alert,Image:AntImage}=antd;
 
 /* ---------- content ---------- */
 const TEAMS=[
@@ -395,10 +399,14 @@ function Join(){
   <${Steps3}/>
  </div>`;
 }
-function Steps3(){return html`<div className="steps3">
- <div><i>1</i>${P(['チームを選ぶ','Chọn đội'])}</div>
- <div><i>2</i>${P(['質問が出たら、ボタンを1つ押す','Khi có câu hỏi, bấm 1 nút'])}</div>
- <div><i>3</i>${P(['大きい画面で、結果を見る','Xem kết quả trên màn hình lớn'])}</div></div>`}
+/* sample screens: practice-mode captures, one per language setting [width, height] */
+const SHOT={team:{both:[780,1349],ja:[780,1090],vi:[780,1100]},vote:{both:[780,1288],ja:[780,1050],vi:[780,1117]},result:{both:[1280,826],ja:[1280,596],vi:[1280,607]}};
+function Shot({k,alt}){const [w,h]=SHOT[k][lang];
+ return html`<div className=${'shot '+k}><${AntImage} key=${lang} src=${'img-s-'+k+'-'+lang+'.webp'} alt=${tx(alt)} style=${{aspectRatio:w+'/'+h}} preview=${{mask:tx(['拡大する','Phóng to'])}}/></div>`}
+function Steps3({shots}){return html`<div className=${'steps3'+(shots?' shots':'')}>
+ <div><i>1</i>${P(['チームを選ぶ','Chọn đội'])}${shots?html`<${Shot} k="team" alt=${['画面の見本：4つのチームのボタンが並んでいる','Màn hình mẫu: nút của 4 đội']}/>`:null}</div>
+ <div><i>2</i>${P(['質問が出たら、ボタンを1つ押す','Khi có câu hỏi, bấm 1 nút'])}${shots?html`<${Shot} k="vote" alt=${['画面の見本：4つの答えからBを押したところ','Màn hình mẫu: đã bấm B trong 4 câu trả lời']}/>`:null}</div>
+ <div><i>3</i>${P(['大きい画面で、結果を見る','Xem kết quả trên màn hình lớn'])}${shots?html`<${Shot} k="result" alt=${['画面の見本：答えごとの票数が棒グラフで出ている','Màn hình mẫu: biểu đồ số phiếu của từng câu trả lời']}/>`:null}</div></div>`}
 function TeamBar(){const t=TEAM[myTeam];
  return html`<div className="tbar"><${Ico} t=${t.id}/><div style=${{flex:1}}><b>${t.name}</b><div className="note">${P([t.ev[0]+'｜主賓：'+t.guest[0],t.ev[1]+' | Khách mời: '+t.guest[1]])}</div></div><a className="chg" onClick=${()=>{myTeam='';ls('d2team','');emit()}}>${I(['変える','Đổi'])}</a></div>`}
 function Secret({t}){const T=TEAM[t];
@@ -478,7 +486,8 @@ function HowTo(){
  return html`<div className="wrap page"><div className="card">
   <p className="kicker">${I(['あそびかた','Cách chơi'])}</p>
   <h1 className="q">${P(['あなたのチームは、飲み会の幹事です。押すのはボタン1つだけ','Đội của bạn là ban tổ chức tiệc. Chỉ cần bấm 1 nút'])}</h1>
-  <${Steps3}/>
+  <${Steps3} shots/>
+  <p className="note" style=${{marginTop:'8px'}}>${P(['画像は画面の見本です。押すと大きくなります','Ảnh là màn hình mẫu. Bấm vào ảnh để phóng to'])}</p>
   <p className="sit" style=${{marginTop:'14px'}}>${P(['質問は7つです。どの答えにも正解はありません。チームでいちばん多かった答えで、物語が進みます','Có 7 câu hỏi. Không câu nào có đáp án đúng. Câu trả lời nhiều nhất của đội sẽ quyết định câu chuyện'])}</p>
   <p className="sit">${P(['誰も押さなかったチームは「決めなかった」ことになります。決めないことも、決定のうちです','Đội không ai bấm được coi là “không quyết định”. Không quyết định cũng là một quyết định'])}</p>
   <p className="sit">${P(['点数はつけません。最後に主賓から、チームへひとことが届きます','Không chấm điểm. Cuối cùng khách mời gửi một lời nhắn cho đội'])}</p>

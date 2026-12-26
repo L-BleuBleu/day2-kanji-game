@@ -29,5 +29,6 @@ URLに `?demo=1` を付けると練習モードになります。そのブラウ
 ## 構成
 
 - index.html 1ファイル（React 18、Ant Design 5、htm を CDN から読みこみ）
-- 挿絵：img-*.webp
+- 挿絵：img-g-*.webp、img-h-*.webp、img-shop-*.webp
+- あそびかたの画面の見本：img-s-*.webp（練習モードの画面。日越、日本語、ベトナム語の3種類。画面の文言を変えたら撮りなおす）
 - データ：Cloud Firestore（game、votes、config）
