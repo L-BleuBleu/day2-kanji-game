@@ -106,6 +106,10 @@ a{color:inherit}
 .shot{margin-top:8px}
 .shot .ant-image{display:block;width:100%}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.simbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.simbar .ant-btn{min-height:44px;min-width:44px}
+.simbox{margin-top:12px;border:2px dashed #b9c6e4;border-radius:16px;padding:12px;background:var(--soft)}
+.simtag{font-size:14px;font-weight:800;color:var(--deep);margin-bottom:8px}
 /* screen */
 .scr .q{font-size:clamp(26px,3.2vw,40px)}
 .scr .sit{font-size:18px}
@@ -283,7 +287,11 @@ let G0={r:-1,phase:'lobby',voteEnd:null,voteSec:90,auto:true},VOTES=[];
 let view='play',lang='both',myTeam=ls('d2team')||'';if(!TEAMS.some(t=>t.id===myTeam))myTeam='';
 const PEND={};
 const DEMO=new URLSearchParams(location.search).has('demo');
-const G=()=>G0;
+/* SIM holds sample votes only while the host's sample panel builds its picture. Nothing in it is ever written to the database */
+let SIM=null;
+const G=()=>SIM?SIM.g:G0;
+const VS=()=>SIM?SIM.votes:VOTES;
+const withSim=(sim,fn)=>{SIM=sim;try{return fn()}finally{SIM=null}};
 const say=(p,type='success')=>{MSG&&MSG.open({type,content:tx(p)})};
 const rd=()=>ROUNDS[G().r];
 
@@ -293,7 +301,7 @@ function tally(ri){
  const n=r.perTeam?3:r.opts.length;
  const team={};for(const t of TEAMS)team[t.id]=new Array(r.perTeam?r.team[t.id].opts.length:n).fill(0);
  const all=new Array(r.opts?r.opts.length:3).fill(0);
- for(const v of VOTES){if(v.r!==r.id)continue;if(team[v.team]&&v.c<team[v.team].length)team[v.team][v.c]++;if(r.opts&&v.c<all.length)all[v.c]++}
+ for(const v of VS()){if(v.r!==r.id)continue;if(team[v.team]&&v.c<team[v.team].length)team[v.team][v.c]++;if(r.opts&&v.c<all.length)all[v.c]++}
  return{team,all};
 }
 const majority=arr=>{let m=-1,b=0;arr.forEach((x,i)=>{if(x>b){b=x;m=i}});return m};
@@ -438,7 +446,7 @@ function Guest({t}){const T=TEAM[t];const e=T.end[endTier(t)];
  return html`<div className="guest"><p className="kicker" style=${{color:'#a15c00'}}>${I(['主賓からのひとこと','Lời của khách mời'])}</p><div className="txt">${P(e)}</div></div>`}
 
 /* ---------- big screen ---------- */
-function Screen(){
+function screenBody(){
  const g=G(),r=rd(),url=location.origin+location.pathname+(DEMO?'?demo=1':'');
  let body;
  if(g.phase==='lobby'||!r){const j=joined();
@@ -450,7 +458,7 @@ function Screen(){
  else{
   const ri=g.r,tl=tally(ri),voting=g.phase==='vote';
   body=html`<div className="card">
-   <div className="rhead"><${Pic} k=${r.img}/><div><p className="kicker">${I(r.t)}</p>${r.perTeam?null:html`<p className="sit">${P(r.sit)}</p>`}<h1 className="q">${P(r.q)}</h1><div style=${{marginTop:'6px'}}><${Clock} big/></div></div></div>
+   <div className="rhead"><${Pic} k=${r.img}/><div><p className="kicker">${I(r.t)}</p>${r.perTeam?null:html`<p className="sit">${P(r.sit)}</p>`}<h1 className="q">${P(r.q)}</h1>${voting?html`<div style=${{marginTop:'6px'}}><${Clock} big/></div>`:null}</div></div>
    ${r.kind==='all'?html`<div>
      ${r.final?html`<div className="cols">${TEAMS.map(t=>html`<div key=${t.id} className="col"><div className="colh"><${Ico} t=${t.id}/><b>${t.name}</b></div><div style=${{fontWeight:700}}>${P(TEAM[t.id].end[endTier(t.id)])}</div></div>`)}</div>`:null}
      <div style=${{marginTop:'14px'}}><${Bars} big labels=${r.opts} counts=${tl.all} win=${voting?-1:majority(tl.all)}/></div>
@@ -465,8 +473,9 @@ function Screen(){
      ${!voting&&!r.perTeam?html`<${Tool} p=${r.tool}/>`:null}
      ${!voting&&r.id==='R2'?html`<div className="out t1"><div className="txt">${P(['実は…','Thật ra…'])}</div>${TEAMS.map(t=>html`<p key=${t.id} style=${{marginTop:'4px'}}><b>${t.name}</b>：${tx([t.hidden.map(h=>h[0]).join('、'),t.hidden.map(h=>h[1]).join(', ')])}</p>`)}</div>`:null}`}
   </div>`}
- return html`<div className="scr"><div className="wrap page">${body}</div>${owner?html`<${Controls}/>`:null}</div>`;
+ return body;
 }
+function Screen(){return html`<div className="scr"><div className="wrap page">${screenBody()}</div>${owner?html`<${Controls}/>`:null}</div>`}
 function Controls(){
  const g=G();
  const lab=g.phase==='lobby'?['ゲームを始める','Bắt đầu trò chơi']:g.phase==='vote'?['結果を見せる','Xem kết quả']:g.phase==='reveal'?(g.r<ROUNDS.length-1?['次のラウンドへ','Vòng tiếp theo']:['おわりにする','Kết thúc']):['おわり','Kết thúc'];
@@ -507,6 +516,41 @@ const SHEET=[
  ['11:26','R6 主賓のひとことと、明日使う道具','R6 Lời của khách mời và công cụ dùng từ mai'],
  ['11:35','質疑とアンケート。12:00 終了','Hỏi đáp và khảo sát. 12:00 kết thúc']
 ];
+/* sample results: 22 people, one winning answer per team and round (null = nobody pressed) */
+const SIM_N={NABE:6,YAKI:6,LAU:5,BIA:5};
+const SIM_SETS=[
+ {id:'mix',t:['チームごとに分かれる','Mỗi đội một kiểu'],R0:[4,9,6,3],R6:[4,6,3,2,7],
+  win:{NABE:[1,1,0,0,0],YAKI:[0,0,1,1,1],LAU:[2,2,1,2,2],BIA:[null,3,1,null,null]}},
+ {id:'good',t:['うまくいく','Suôn sẻ'],R0:[4,9,6,3],R6:[4,6,3,2,7],
+  win:{NABE:[1,1,0,0,0],YAKI:[1,3,0,1,0],LAU:[1,1,0,0,0],BIA:[1,3,0,1,0]}},
+ {id:'none',t:['誰も押さない','Không ai bấm'],R0:[0,0,0,0],R6:[0,0,0,0,0],
+  win:{NABE:[],YAKI:[],LAU:[],BIA:[]}}
+];
+function simVotes(set){
+ const out=[],add=(r,team,c,k)=>{for(let i=0;i<k;i++)out.push({r,team,c})};
+ for(const id of ['R0','R6'])set[id].forEach((k,c)=>add(id,'',c,k));
+ for(const t of TEAMS)for(let i=RID.R1;i<=RID.R5;i++){
+  const w=set.win[t.id][i-RID.R1];if(w==null)continue;
+  const n=SIM_N[t.id],m=optsFor(ROUNDS[i],t.id).length,top=Math.ceil(n*.6);
+  add(ROUNDS[i].id,t.id,w,top);for(let k=0;k<n-top;k++)add(ROUNDS[i].id,t.id,(w+1+k%(m-1))%m,1);
+ }
+ return out;
+}
+function Samples(){
+ const [sid,setSid]=useState('mix'),[ri,setRi]=useState(0),last=ROUNDS.length;
+ const set=SIM_SETS.find(x=>x.id===sid);
+ const g=ri<last?{r:ri,phase:'reveal',voteEnd:null}:{r:last-1,phase:'end',voteEnd:null};
+ const body=withSim({g,votes:simVotes(set)},screenBody);
+ const go=i=>{setRi(i);const c=document.getElementById('samples'),top=document.querySelector('.top');if(c)window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-(top?top.offsetHeight:0)-12)};
+ return html`<div className="card" id="samples" style=${{marginTop:'14px'}}>
+  <p className="kicker">${I(['シミュレーション結果のサンプル','Kết quả mô phỏng mẫu'])}</p>
+  <p className="sit">${P(['22人が参加した想定で、大きい画面に出る結果を先に見られます。本番の票と進行は変わりません','Xem trước kết quả trên màn hình lớn, giả định có 22 người tham gia. Không ảnh hưởng đến phiếu và tiến trình thật'])}</p>
+  <div className="simbar"><span className="note">${tx(['想定','Giả định'])}</span>${SIM_SETS.map(x=>html`<${Button} key=${x.id} type=${sid===x.id?'primary':'default'} aria-pressed=${sid===x.id} onClick=${()=>setSid(x.id)}>${tx(x.t)}<//>`)}</div>
+  <div className="simbar"><span className="note">${tx(['質問','Câu hỏi'])}</span>${ROUNDS.map((x,i)=>html`<${Button} key=${x.id} type=${ri===i?'primary':'default'} aria-pressed=${ri===i} onClick=${()=>setRi(i)}>${x.id}<//>`)}<${Button} type=${ri===last?'primary':'default'} aria-pressed=${ri===last} onClick=${()=>setRi(last)}>${tx(['おわり','Kết thúc'])}<//></div>
+  <div className="scr simbox"><p className="simtag">${tx(['サンプル','Mẫu'])}${ri<last?'｜'+ROUNDS[ri].id:''}｜${tx(set.t)}</p>${body}</div>
+  <div className="simbar"><${Button} disabled=${ri===0} onClick=${()=>go(ri-1)}>${tx(['前の結果','Kết quả trước'])}<//><${Button} type="primary" disabled=${ri===last} onClick=${()=>go(ri+1)}>${tx(['次の結果','Kết quả tiếp theo'])}<//>${DEMO?null:html`<span className="note" style=${{marginLeft:'auto'}}>${tx(['講師だけに見えています','Chỉ giảng viên thấy'])}</span>`}</div>
+ </div>`;
+}
 function Host(){
  const gl=!!ME&&!ME.isAnonymous;
  return html`<div className="wrap page">
@@ -529,6 +573,7 @@ function Host(){
    <p className="note" style=${{marginBottom:'8px'}}>${P(['講師が押すのは「次へ」だけです。投票は時間が来ると自動で締まり、結果が出ます','Giảng viên chỉ bấm “Tiếp”. Hết giờ, bình chọn tự đóng và hiện kết quả'])}</p>
    <table className="sheet"><tbody>${SHEET.map((s,i)=>html`<tr key=${i}><td style=${{width:'70px',fontWeight:800}}>${s[0]}</td><td>${L(s[1],s[2])}</td></tr>`)}</tbody></table>
   </div>
+  ${owner?html`<${Samples}/>`:null}
  </div>`;
 }
 
